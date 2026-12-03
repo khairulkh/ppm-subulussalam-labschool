@@ -1,0 +1,62 @@
+---
+// Satu tabel untuk semua daftar berbaris: prestasi, berita, syarat, guru. Judul kolom data-driven.
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+  kolom: string[];
+  baris: (string | number)[][];
+  aksi?: { label: string; href: string };
+}
+const { judul, deskripsi, kolom, baris, aksi } = Astro.props;
+---
+
+{judul && (
+  <div class="tabel__head">
+    <div>
+      <h2 class="tabel__title">{judul}</h2>
+      {deskripsi && <p class="tabel__desc">{deskripsi}</p>}
+    </div>
+    {aksi && <a class="tabel__aksi" href={aksi.href}>{aksi.label}</a>}
+  </div>
+)}
+
+<div class="tabel__wrap" role="region" tabindex="0" aria-label={judul || 'Tabel data'}>
+  <table class="tabel">
+    <thead>
+      <tr>
+        {kolom.map((k) => <th scope="col">{k}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {baris.map((b) => (
+        <tr>
+          {b.map((sel, i) => i === 0
+            ? <th scope="row">{sel}</th>
+            : <td>{sel}</td>
+          )}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tabel__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
+  .tabel__title { font-size: var(--fs-xl); font-weight: 700; margin: 0; }
+  .tabel__desc { margin: var(--s-2) 0 0; color: var(--c-muted); font-size: var(--fs-sm); }
+  .tabel__aksi { font-size: 0.875rem; font-weight: 600; color: var(--c-sky); white-space: nowrap; }
+
+  /* Di mobile, tabel bisa digeser sendiri — halaman tidak ikut melebar. */
+  .tabel__wrap { overflow-x: auto; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); }
+  .tabel { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); min-width: 34rem; }
+  .tabel th, .tabel td { padding: var(--s-4) var(--s-5); text-align: left; border-bottom: 1px solid var(--c-border); vertical-align: top; }
+  .tabel thead th { background: var(--c-surface); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted-2); white-space: nowrap; }
+  .tabel tbody th { font-weight: 600; color: var(--c-text-strong); }
+  .tabel tbody td { color: var(--c-muted); }
+  .tabel tbody tr:last-child th, .tabel tbody tr:last-child td { border-bottom: 0; }
+  .tabel tbody tr:hover { background: color-mix(in oklab, var(--c-sky) 4%, transparent); }
+
+  @media (max-width: 640px) {
+    .tabel th, .tabel td { padding: var(--s-3) var(--s-4); }
+  }
+</style>

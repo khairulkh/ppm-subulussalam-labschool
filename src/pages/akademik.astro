@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Prose from '../components/ui/Prose.astro';
+import Feature from '../components/ui/Feature.astro';
+import Ikon from '../components/ui/Ikon.astro';
+import Table from '../components/ui/Table.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import akademik from '../data/akademik.json';
+import { url } from '../lib/url.js';
+
+const mapelBaris = akademik.mataPelajaran.flatMap((g) =>
+  g.mapel.map((m) => [g.kelompok, m.nama, m.ket])
+);
+---
+
+<BaseLayout
+  judul="Akademik"
+  deskripsi="Kurikulum akademik: Kurikulum Merdeka, penguatan STEAM, persiapan UTBK, jenjang MTs/MA/MA Plus, dan Kurikulum Kepondokan PPM Subulussalam."
+>
+  <PageHero
+    eyebrow="Akademik"
+    judul="Kurikulum Akademik & Kepondokan"
+    deskripsi={akademik.sekilas}
+    gambar={url('images/foto/madrasah-banner.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Akademik' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Landasan" judul="Tiga landasan" judulAksen="kurikulum" />
+      <div class="landasan__grid">
+        {akademik.landasan.map((l, i) => (
+          <Feature judul={l.judul} teks={l.teks} class="labs-rise" style={`--delay: ${i * 100}ms`}>
+            <Ikon slot="ikon" nama={['book','spark','cap'][i] || 'book'} />
+          </Feature>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Mata Pelajaran" judul="Struktur" judulAksen="pembelajaran" deskripsi="Kombinasi mata pelajaran wajib nasional, pilihan MIPA/IPS, dan penguatan bahasa Arab–Inggris." />
+      <Table kolom={['Kelompok', 'Mata Pelajaran', 'Catatan']} baris={mapelBaris} judul="Daftar Mata Pelajaran" />
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="03" label="Kepondokan" judul="Kurikulum" judulAksen="Kepondokan" deskripsi="Empat blok materi pondok yang menjadikan santri PPM Subulussalam berkarakter Rabbani dan mandiri." />
+      <div class="blok__list">
+        {akademik.kepondokan.map((b, i) => (
+          <article class="blok labs-rise" style={`--delay: ${i * 100}ms`}>
+            <span class="blok__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="blok__body">
+              <h3 class="blok__judul">{b.blok}</h3>
+              <ul class="blok__butir">
+                {b.butir.map((bi) => (
+                  <li>
+                    <strong>{bi.nama}</strong>
+                    <span>{bi.ket}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="04" label="Jenjang" judul="Pilihan" judulAksen="jenjang" deskripsi="Santri memilih jenjang yang sesuai dengan kemampuan hafalan dan target akademiknya." />
+      <div class="jenjang__grid">
+        {akademik.jenjang.map((j, i) => (
+          <article class="card-jenjang labs-rise" style={`--delay: ${i * 100}ms`}>
+            <h3 class="card-jenjang__nama">{j.nama}</h3>
+            <span class="card-jenjang__usia">{j.usia}</span>
+            <p class="card-jenjang__target">{j.target}</p>
+            <p class="card-jenjang__ket">{j.ket}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .landasan__grid { display: grid; gap: var(--s-5); }
+  @media (min-width: 768px) { .landasan__grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .blok__list { display: grid; gap: var(--s-5); }
+  @media (min-width: 768px) { .blok__list { grid-template-columns: 1fr 1fr; } }
+  .blok { display: flex; gap: var(--s-5); padding: var(--s-6); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); }
+  .blok__no { font-size: 1.5rem; font-weight: 800; color: var(--c-sky); line-height: 1; }
+  .blok__judul { font-size: var(--fs-lg); font-weight: 700; margin: 0 0 var(--s-4); }
+  .blok__butir { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .blok__butir li { display: grid; gap: 0.25rem; }
+  .blok__butir strong { font-size: 0.9375rem; font-weight: 600; color: var(--c-text-strong); }
+  .blok__butir span { font-size: 0.8125rem; color: var(--c-muted); line-height: 1.6; }
+
+  .jenjang__grid { display: grid; gap: var(--s-5); }
+  @media (min-width: 768px) { .jenjang__grid { grid-template-columns: repeat(3, 1fr); } }
+  .card-jenjang { padding: var(--s-6); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); }
+  .card-jenjang__nama { font-size: var(--fs-lg); font-weight: 700; margin: 0 0 var(--s-2); }
+  .card-jenjang__usia { display: inline-block; padding: 0.125rem 0.625rem; border-radius: var(--radius-pill); background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; margin-bottom: var(--s-4); }
+  .card-jenjang__target { font-size: 0.9375rem; font-weight: 600; color: var(--c-text-strong); margin: 0 0 var(--s-3); }
+  .card-jenjang__ket { font-size: 0.8125rem; color: var(--c-muted); margin: 0; line-height: 1.6; }
+</style>

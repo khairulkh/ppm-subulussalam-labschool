@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Feature from '../components/ui/Feature.astro';
+import Card from '../components/ui/Card.astro';
+import Stat from '../components/ui/Stat.astro';
+import Ikon from '../components/ui/Ikon.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import site from '../data/site.json';
+import navigasi from '../data/navigation.json';
+import program from '../data/program.json';
+import keunggulan from '../data/keunggulan.json';
+import kegiatan from '../data/kegiatan.json';
+import fasilitas from '../data/fasilitas.json';
+import prestasi from '../data/prestasi.json';
+import pimpinan from '../data/pimpinan.json';
+import { url } from '../lib/url.js';
+
+const tahun = new Date().getFullYear();
+---
+
+<BaseLayout title="Beranda">
+  <Hero
+    eyebrow="Pondok Modern · Subulussalam, Sumatera Barat"
+    judulA="Pondok Pesantren Modern"
+    judulB="Subulussalam"
+    subjudul="Belajar, Beribadah, Berprestasi."
+    deskripsi="Terpadu kurikulum diniyah, akademik, dan life skill. Tahfidz 3–30 Juz, bilingual Arab & Inggris, dalam lingkungan pondok yang aman, hijau, dan penuh teladan."
+    gambar="images/foto/hero-kampus.webp"
+    gambarAlt="Area masjid dan lingkungan Pondok Pesantren Modern Subulussalam"
+    video="video/hero-loop.mp4"
+    videoPoster="images/hero-poster.webp"
+    ctaLabel="Daftar Online"
+    ctaHref="form-pendaftaran/"
+    cta2Label="Konsultasi WhatsApp"
+    cta2Href={site.waLink}
+    stats={[
+      { angka: '350+', label: 'Santri aktif MI, MTs & MA' },
+      { angka: '3–30', label: 'Juz target hafalan' },
+      { angka: '60+', label: 'Ustadz & guru' },
+    ]}
+    chips={['Terakreditasi', 'Berizin Kemenag', 'Bilingual Arab & Inggris']}
+  />
+
+  <!-- Agenda & Kegiatan Harian: timeline rutinitas 03.50–22.00 -->
+  <section class="section section--navy" id="kegiatan-harian">
+    <div class="container-custom">
+      <SectionHead
+        label="Rutinitas Santri"
+        judul="Kegiatan Harian Terstruktur di Pondok"
+        judulAksen="03.50 – 22.00"
+        deskripsi="Hari santri PPM Subulussalam penuh ibadah, tahfidz, sekolah, ekstrakurikuler, dan konseling — disiplin waktu yang membentuk mandiri dan berkarakter."
+        ctaLabel="Lihat detail kegiatan"
+        ctaHref="kegiatan-harian/"
+      />
+      <div class="agenda">
+        {kegiatan.map((k) => (
+          <article class="agenda__item">
+            <span class="agenda__time">{k.waktu}</span>
+            <span class="agenda__dot" aria-hidden="true"></span>
+            <div class="agenda__body">
+              <h3 class="agenda__name">{k.nama}</h3>
+              <p class="agenda__cat">{k.cat}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Program: 3 pilar besar PPM -->
+  <section class="section section--alt" id="program">
+    <div class="container-custom">
+      <SectionHead
+        nomor="01"
+        label="Program"
+        judul="Tiga Pilar Pendidikan Kami"
+        judulAksen="Terpadu"
+        deskripsi="Kepesantrenan, madrasah, dan lingkungan pondok tumbuh bersama. Santri lulus tidak hanya cerdas, tapi berakhlak dan mandiri."
+      />
+      <div class="grid grid-3">
+        {program.map((p, i) => (
+          <div class="progcard labs-rise" style={`--delay: ${i * 100}ms`}>
+            <span class="progcard__icon"><Ikon nama={p.ikon} /></span>
+            <h3 class="progcard__title">{p.judul}</h3>
+            <p class="progcard__text">{p.teks}</p>
+            <a class="progcard__link" href={url(p.href)}>
+              Lihat program
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan: grid 10 poin, 2 kolom -->
+  <section class="section" id="keunggulan">
+    <div class="container-custom">
+      <SectionHead
+        nomor="02"
+        label="Kenapa PPM Subulussalam"
+        judul="Keunggulan yang Membentuk"
+        judulAksen="Generasi Mandiri"
+        deskripsi="Sepuluh keunggulan terintegrasi — dari tauhid hingga kewirausahaan — membuat santri sakinah, cakap, dan siap menghadapi masa depan."
+        ctaLabel="Semua keunggulan"
+        ctaHref="keunggulan/"
+      />
+      <div class="grid grid-2 gap-4">
+        {keunggulan.slice(0, 6).map((k, i) => (
+          <Feature judul={k.judul} teks={k.teks} href="keunggulan/" linkLabel="Lihat keunggulan" class="labs-rise" style={`--delay: ${i * 100}ms`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dampak / Statistik santri -->
+  <section class="section section--navy" id="dampak">
+    <div class="container-custom">
+      <SectionHead
+        label="Angka Kami"
+        judul="Pribadi Pondok dalam Angka"
+        judulAksen="terverifikasi"
+        deskripsi="Kami tumbuh dengan skala sehat, bukan besar-ketumbuhan. Fokus pada mutu pembinaan setiap santri."
+      />
+      <dl class="grid grid-4">
+        <Stat angka="350+" label="Santri aktif seluruh jenjang" class="labs-rise" style="--delay: 0ms" />
+        <Stat angka="60+" label="Ustadz & guru pengajar" class="labs-rise" style="--delay: 100ms" />
+        <Stat angka="30" label="Juz target hafalan tertinggi" class="labs-rise" style="--delay: 200ms" />
+        <Stat angka="15+" label="Prestasi akademik & non-akademik (2024–2025)" class="labs-rise" style="--delay: 300ms" />
+      </dl>
+    </div>
+  </section>
+
+  <!-- Fasilitas -->
+  <section class="section section--alt" id="fasilitas">
+    <div class="container-custom">
+      <SectionHead
+        nomor="03"
+        label="Fasilitas"
+        judul="Lingkungan Aman, Nyaman,"
+        judulAksen="dan Terpadu"
+        deskripsi="Asrama, masjid, lab, halaqah, lapangan, area hidroponik — semua dirancang untuk membina santri 24 jam."
+        ctaLabel="Lihat semua fasilitas"
+        ctaHref="fasilitas/"
+      />
+      <div class="grid grid-3">
+        {fasilitas.slice(0, 6).map((f, i) => (
+          <Feature judul={f.nama} teks={f.teks} href="fasilitas/" linkLabel="Lihat fasilitas" class="labs-rise" style={`--delay: ${i * 100}ms`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Prestasi terbaru -->
+  <section class="section" id="prestasi">
+    <div class="container-custom">
+      <SectionHead
+        nomor="04"
+        label="Prestasi"
+        judul="Santri Kami Berprestasi"
+        judulAksen="2024–2025"
+        deskripsi="Medali nasional & internasional, di bidang akademik, Qur'an, olahraga, dan kepemimpinan."
+        ctaLabel="Semua prestasi"
+        ctaHref="prestasi/"
+      />
+      <div class="grid grid-3">
+        {prestasi.slice(0, 6).map((p, i) => (
+          <Card
+            judul={p.nama}
+            meta={`${p.kelompok} · ${p.tahun}`}
+            ringkasan={`Tingkat: ${p.tingkat}`}
+            href="prestasi/"
+            class="labs-rise"
+            style={`--delay: ${i * 100}ms`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sambutan -->
+  <section class="section section--alt" id="sambutan">
+    <div class="container-custom">
+      <SectionHead
+        nomor="05"
+        label="Sambutan"
+        judul="Kata Pengantar"
+        judulAksen="Pimpinan Pondok"
+        deskripsi="Dua pemimpin yayasan dan pondok membagikan arah dan harapan bagi keluarga PPM Subulussalam."
+        ctaLabel="Tentang kami"
+        ctaHref="tentang-kami/"
+      />
+      <div class="grid grid-2">
+        {pimpinan.map((p) => (
+          <article class="sambut">
+            <div class="sambut__portrait">
+              <img src={url(p.foto)} alt={`Foto ${p.nama}`} loading="lazy" decoding="async" width="480" height="480" />
+            </div>
+            <blockquote class="sambut__quote">
+              <p>{p.kutipan}</p>
+            </blockquote>
+            <figcaption class="sambut__who">
+              <span class="sambut__name">{p.nama}</span>
+              <span class="sambut__jab">{p.jabatan}</span>
+            </figcaption>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri preview -->
+  <section class="section" id="galeri">
+    <div class="container-custom">
+      <SectionHead
+        nomor="06"
+        label="Galeri"
+        judul="Momen di"
+        judulAksen="PPM Subulussalam"
+        deskripsi="Suasana tahfidz, sekolah, asrama, dan kegiatan santri hari-hari."
+        ctaLabel="Buka galeri"
+        ctaHref="galeri/"
+      />
+      <div class="grid grid-4 gap-4">
+        {[
+          { img: 'images/arsip/kegiatan-tahfidz.webp', alt: 'Kegiatan halaqah tahfidz santri', label: 'Halaqah Tahfidz' },
+          { img: 'images/arsip/kegiatan-ekstrakurikuler.webp', alt: 'Kegiatan ekstrakurikuler santri', label: 'Ekstrakurikuler' },
+          { img: 'images/arsip/praktik-kulinari.webp', alt: 'Praktik life skill kuliner santri', label: 'Life Skill Kuliner' },
+          { img: 'images/arsip/kegiatan-upacara.webp', alt: 'Upacara bendera di lingkungan pondok', label: 'Upacara Bendera' },
+        ].map((g, i) => (
+          <Card judul={g.label} gambar={g.img} gambarAlt={g.alt} href="galeri/" class="labs-rise" style={`--delay: ${i * 100}ms`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand whatsapp={site.waLink} />
+</BaseLayout>
+
+<style>
+  /* Agenda / timeline */
+  .agenda { position: relative; display: grid; gap: 1px; }
+  @media (min-width: 768px) { .agenda { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1280px) { .agenda { grid-template-columns: 1fr 1fr 1fr; } }
+  .agenda__item { position: relative; display: flex; gap: 1rem; padding: 1.25rem 1rem; border-top: 1px solid rgb(255 255 255 / 0.1); align-items: flex-start; }
+  .agenda__item:hover { background: rgb(255 255 255 / 0.03); }
+  .agenda__time { font-size: 0.875rem; font-weight: 700; color: var(--c-sky-2); white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .agenda__dot { position: relative; flex-shrink: 0; width: 11px; height: 11px; border-radius: 99px; background: var(--c-navy); border: 2px solid var(--c-sky); margin-top: 5px; }
+  .agenda__name { font-size: var(--fs-base); font-weight: 600; margin: 0 0 0.25rem; }
+  .agenda__cat { font-size: 0.875rem; color: rgb(224 242 254 / 0.7); margin: 0; }
+
+  /* Kartu program besar */
+  .progcard { position: relative; overflow: hidden; padding: 2rem; border-radius: var(--radius-lg); background: var(--c-bg); border: 1px solid var(--c-border); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+  .progcard:hover, .progcard:focus-within { border-color: #bae6fd; transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  /* Sheen: sapuan cahaya halus sekali lewat (kanan ke kiri) saat card di-hover/fokus. */
+  .progcard::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
+  .progcard:hover::before, .progcard:focus-within::before { animation: progSheen 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .progcard > * { position: relative; z-index: 1; }
+  .progcard__icon { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: var(--radius); background: linear-gradient(135deg, var(--c-navy), #0c4a8f); color: #fff; margin-bottom: 1.25rem; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .progcard:hover .progcard__icon { transform: translateY(-3px) scale(1.06); }
+  @keyframes progSheen { to { transform: translateX(110%); } }
+  @media (prefers-reduced-motion: reduce) { .progcard::before { animation: none; } }
+  .progcard__icon :global(svg) { width: 24px; height: 24px; }
+  .progcard__title { font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.75rem; }
+  .progcard__text { color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.7; margin-bottom: 1.25rem; }
+  .progcard__link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--c-sky); }
+  .progcard__link:hover { text-decoration: none; }
+  .progcard__link svg { transition: transform 0.2s; }
+  .progcard__link:hover svg { transform: translateX(3px); }
+
+  /* Sambutan */
+  .sambut { position: relative; padding: 2rem; border-radius: var(--radius-lg); background: var(--c-bg); border: 1px solid var(--c-border); display: flex; flex-direction: column; gap: 1.25rem; }
+  .sambut__portrait { width: 6rem; height: 6rem; border-radius: var(--radius-lg); overflow: hidden; background: var(--c-surface); flex-shrink: 0; }
+  .sambut__portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .sambut__quote { position: relative; margin: 0; padding-left: 1.5rem; border-left: 3px solid var(--c-amber); font-size: var(--fs-base); line-height: 1.7; color: var(--c-text-strong); font-weight: 500; }
+  .sambut__who { display: flex; flex-direction: column; gap: 0.25rem; }
+  .sambut__name { font-weight: 700; font-size: var(--fs-lg); }
+  .sambut__jab { font-size: 0.875rem; color: var(--c-muted); }
+</style>

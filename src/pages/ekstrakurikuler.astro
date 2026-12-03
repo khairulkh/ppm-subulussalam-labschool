@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Card from '../components/ui/Card.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import ekskul from '../data/ekskul.json';
+import { url } from '../lib/url.js';
+
+const galeriEkskul = [
+  { img: 'images/galeri/pencak-silat.svg', alt: 'Latihan pencak silat', label: 'Pencak Silat' },
+  { img: 'images/galeri/olahraga-panahan.svg', alt: 'Latihan panahan', label: 'Panahan' },
+  { img: 'images/galeri/futsal.svg', alt: 'Latihan futsal', label: 'Futsal' },
+  { img: 'images/galeri/kaligrafi.svg', alt: 'Seni kaligrafi', label: 'Kaligrafi' },
+  { img: 'images/galeri/seni-nasyid.svg', alt: 'Seni nasyid', label: 'Nasyid' },
+  { img: 'images/galeri/kegiatan-pengajian.svg', alt: 'Kegiatan pengajian', label: 'Pengajian' },
+];
+---
+
+<BaseLayout
+  judul="Ekstrakurikuler"
+  deskripsi="12 ekstrakurikuler PPM Subulussalam: Pramuka, Paskibra, pencak silat, panahan, futsal, kaligrafi, nasyid, robotik, jurnalistik, hingga kewirausahaan santri."
+>
+  <PageHero
+    eyebrow="Setelah Maghrib"
+    judul="Ekstrakurikuler & Organisasi"
+    deskripsi="Setiap santri wajib mengikuti minimal satu kegiatan ekstrakurikuler. Di sinilah bakat diasah, karakter diuji, dan kepemimpinan dibentuk."
+    gambar={url('images/arsip/kegiatan-ekstrakurikuler.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Ekstrakurikuler' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Pilihan" judul="12 Kegiatan" judulAksen="ekstrakurikuler" deskripsi="Dari olahraga, seni, teknologi, hingga kewirausahaan — semuanya dibimbing pelatih atau pembina internal." />
+      <div class="eks__grid">
+        {ekskul.map((e, i) => (
+          <Card judul={e.nama} ringkasan={e.teks} meta="Ekstrakurikuler" class="labs-rise" style={`--delay: ${i * 100}ms`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Suasana" judul="Latihan" judulAksen="& Organisasi" />
+      <Gallery items={galeriEkskul} kolom={3} cellClass="labs-rise" />
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+  .eks__grid { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .eks__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .eks__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

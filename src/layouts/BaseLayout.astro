@@ -1,0 +1,182 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../scripts/scroll-reveal.js';
+import '../scripts/parallax.js';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import Marquee from '../components/sections/Marquee.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url.js';
+
+const { title, description = site.deskripsi, image, noIndex = false } = Astro.props;
+const fullTitle = title && title !== site.nama ? `${title} — ${site.nama}` : site.nama;
+const pageUrl = new URL(Astro.url.pathname, site.website).href;
+const ogImage = image ? new URL(image, site.website).href : new URL(url('images/og-image.jpg'), site.website).href;
+---
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      // Penanda "JS aktif": dipasang SEBELUM body dicat supaya state awal .labs-rise/.labs-pan
+      // (opacity:0) hanya berlaku kalau animasi beneran dikendalikan skrip. Kalau JS mati,
+      // class js tak pernah terpasang dan CSS fallback (html:not(.js)) menampilkan semua konten.
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#070d24" />
+    <link rel="icon" href={url('images/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('images/apple-touch-icon.png')} />
+    <meta property="og:site_name" content={site.nama} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={pageUrl} />
+
+    <!-- Font: Plus Jakarta Sans (mirip Poppins situs Labschool) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'EducationalOrganization',
+      name: site.nama,
+      alternateName: site.namaPanjang,
+      url: site.website,
+      logo: new URL(url('images/logo.svg'), site.website).href,
+      description: site.deskripsi,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.alamat,
+        addressLocality: 'Lubuk Pandan',
+        addressRegion: 'Sumatera Barat',
+        postalCode: '25584',
+        addressCountry: 'ID',
+      },
+      sameAs: [site.instagram, site.youtube, site.facebook].filter(Boolean),
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
+    <div class="scroll-progress" aria-hidden="true"><div data-progress-bar></div></div>
+    <Header />
+    <Marquee />
+    <main id="konten">
+      <slot />
+    </main>
+    <Footer />
+    <!-- FAB WhatsApp: muncul setelah scroll 300px -->
+    <a class="fab-wa" href="https://wa.me/6285356082377" target="_blank" rel="noopener" aria-label="Konsultasi via WhatsApp" title="Konsultasi via WhatsApp">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.9.36 1.78.7 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.27a2 2 0 0 1 2.11-.45c.84.34 1.72.57 2.62.7A2 2 0 0 1 22 16.92z" /></svg>
+    </a>
+    <script type="module" src="/scripts/scroll-reveal.js"></script>
+    <script type="module" src="/scripts/counter.js"></script>
+    <script is:inline>
+      // FAB WhatsApp show/hide on scroll
+      (function () {
+        var fab = document.querySelector('.fab-wa');
+        if (!fab) return;
+        var onScroll = function () {
+          fab.classList.toggle('show', window.scrollY > 300);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+      // Progress bar scroll (tipis, melekat di bawah header) — hint progress membaca halaman.
+      (function () {
+        var bar = document.querySelector('[data-progress-bar]');
+        if (!bar) return;
+        var onScroll = function () {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+      })();
+    </script>
+    <script is:inline>
+      // Lightbox galeri: <dialog> native. Klik thumbnail -> buka, Esc/klik backdrop/tombol X -> tutup.
+      // Navigasi: tombol prev/next, tombol keyboard ArrowLeft/ArrowRight, dan swipe (touch) di mobile.
+      (function () {
+        document.querySelectorAll('[data-gallery-lightbox]').forEach(function (dlg) {
+          var img = dlg.querySelector('.lightbox__img');
+          var cap = dlg.querySelector('.lightbox__caption');
+          var scope = dlg.closest('section') || document;
+          var btns = Array.prototype.slice.call(scope.querySelectorAll('.gallery__open'));
+          var idx = 0;
+          dlg.setAttribute('data-total', String(btns.length));
+
+          function tampil(i) {
+            if (!btns.length) return;
+            idx = (i + btns.length) % btns.length; // wrap: dari terakhir ke pertama
+            var btn = btns[idx];
+            if (!img) return;
+            img.src = btn.getAttribute('data-foto') || '';
+            img.alt = btn.getAttribute('data-alt') || '';
+            if (cap) cap.textContent = btn.getAttribute('data-alt') || '';
+          }
+
+          btns.forEach(function (btn, i) {
+            btn.addEventListener('click', function () {
+              tampil(i);
+              if (typeof dlg.showModal === 'function') dlg.showModal();
+            });
+          });
+
+          dlg.querySelectorAll('[data-close]').forEach(function (b) {
+            b.addEventListener('click', function () { dlg.close(); });
+          });
+          dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+          // Tombol prev/next (+1/-1 lewat data-nav)
+          dlg.querySelectorAll('[data-nav]').forEach(function (b) {
+            b.addEventListener('click', function (e) {
+              e.stopPropagation(); // jangan dianggap klik backdrop
+              tampil(idx + parseInt(b.getAttribute('data-nav'), 10) || 0);
+            });
+          });
+
+          // Keyboard: ← → navigasi, Esc sudah native di <dialog>
+          dlg.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); tampil(idx - 1); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); tampil(idx + 1); }
+          });
+
+          // Swipe mobile: geser kiri = next, geser kanan = prev (threshold 40px)
+          var x0 = null;
+          dlg.addEventListener('touchstart', function (e) {
+            if (e.touches.length === 1) x0 = e.touches[0].clientX;
+          }, { passive: true });
+          dlg.addEventListener('touchend', function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) >= 40) tampil(idx + (dx < 0 ? 1 : -1));
+            x0 = null;
+          }, { passive: true });
+        });
+      })();
+    </script>
+    <!-- Parallax halaman dalam (PageHero media) — lihat src/scripts/parallax.js -->
+    <script type="module" src="/scripts/parallax.js"></script>
+  </body>
+</html>
+
+<style is:global>
+  /* clip (bukan hidden): cegah scroll horizontal TANPA menjadikan body/root scroll container —
+     overflow-x:hidden membuat panel fixed menu mobile ter-clip pendek dan tombolnya tak bisa diklik. */
+  html, body { overflow-x: clip; }
+  /* Anchor yang dituju tidak tertutup header fixed */
+  :target, section[id], [id] { scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: rgb(7 13 36 / 0.06); z-index: 90; }
+  .scroll-progress > div { height: 100%; width: 0; background: linear-gradient(to right, var(--c-sky), #22d3ee); transition: width 0.1s linear; }
+  main { display: block; min-height: 40vh; }
+</style>

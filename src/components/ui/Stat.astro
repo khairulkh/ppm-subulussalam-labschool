@@ -1,0 +1,18 @@
+---
+// Blok angka (glass panel) — dipakai di section dark-nav.
+interface Props { angka: string; label: string; class?: string; style?: string; }
+const { angka, label, class: className = '', style = '' } = Astro.props;
+---
+
+<div class={`stat ${className}`} style={style}>
+  <div class="stat__num">{angka}</div>
+  <div class="stat__label">{label}</div>
+</div>
+
+<style>
+  .stat { padding: var(--s-6); border-radius: var(--radius-lg); border: 1px solid rgb(255 255 255 / 0.1); background: rgb(255 255 255 / 0.06); backdrop-filter: blur(10px); transition: border-color 0.3s, background 0.3s; }
+  @media (min-width: 640px) { .stat { padding: 1.75rem; } }
+  .stat:hover { border-color: rgb(125 211 252 / 0.4); background: rgb(255 255 255 / 0.1); }
+  .stat__num { font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #fff; margin-bottom: 0.5rem; }
+  .stat__label { font-size: 0.875rem; color: rgb(224 242 254 / 0.75); }
+</style>

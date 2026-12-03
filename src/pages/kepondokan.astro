@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Card from '../components/ui/Card.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import akademik from '../data/akademik.json';
+import fasilitas from '../data/fasilitas.json';
+import { url } from '../lib/url.js';
+
+const galeriAsrama = [
+  { img: 'images/foto/asrama-putra.webp', alt: 'Asrama putri/putra PPM Subulussalam', label: 'Asrama' },
+  { img: 'images/foto/masjid.webp', alt: 'Masjid pondok', label: 'Masjid' },
+  { img: 'images/foto/mushala-putri.webp', alt: 'Mushala putri', label: 'Mushala' },
+  { img: 'images/arsip/kegiatan-halaqah.webp', alt: 'Halaqah kepondokan', label: 'Halaqah' },
+  { img: 'images/arsip/kegiatan-tahfidz.webp', alt: 'Kegiatan tahfidz malam', label: 'Tahfidz Malam' },
+  { img: 'images/arsip/lingkungan-2.webp', alt: 'Lingkungan pondok', label: 'Lingkungan' },
+];
+---
+
+<BaseLayout
+  judul="Kurikulum Kepondokan"
+  deskripsi="Kurikulum kepondokan PPM Subulussalam: empat blok — Qur'an & Hadits, Nahwu & Kitab Kuning, Tauhid & Fiqh, serta Adab & Karakter yang dibina setiap hari."
+>
+  <PageHero
+    eyebrow="Kepondokan"
+    judul="Kurikulum Kepondokan"
+    deskripsi="Di samping kurikulum madrasah, santri menjalani kurikulum kepondokan: empat blok kajian yang membentuk iman, pemahaman, dan akhlak."
+    gambar={url('images/foto/kampus-2.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Kurikulum Kepondokan' },
+    ]}
+  />
+
+  {akademik.kepondokan.map((blok, i) => (
+    <section class:list={['blok labs-rise', i % 2 === 1 && 'blok--alt']} style={`--delay: ${i * 100}ms`}>
+      <div class="container-custom">
+        <SectionHead nomor={String(i + 1).padStart(2, '0')} label={`Blok ${i + 1}`} judul={blok.blok} />
+        <div class="blok__grid">
+          {blok.butir.map((b, j) => (
+            <Card judul={b.nama} ringkasan={b.ket} meta="Materi kepondokan" class="labs-rise" style="--delay: {j * 80}ms" />
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="05" label="Asrama" judul="Kehidupan" judulAksen="asrama" deskripsi="Asrama putra dan putri terpisah, dengan pembinaan langsung musyrif/musyrifah." />
+      <Gallery items={galeriAsrama} kolom={3} cellClass="labs-rise" />
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+  .blok--alt { background: var(--c-surface); }
+  .blok__grid { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .blok__grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

@@ -1,0 +1,143 @@
+/* Design token: SATU-SATUNYA tempat mengubah warna, font, jarak, radius.
+   Komponen dilarang menulis warna/ukuran mentah; pakai var(--...).
+   Tema: "Navy Labschool" — adil dari design DNA situs Labschool Jakarta. */
+:root {
+  /* Warna inti */
+  --c-navy: #070d24;        /* dasar gelap: hero, footer */
+  --c-navy-2: #0b1f5c;      /* mid navy (gradien marquee) */
+  --c-navy-3: #0c4a8f;
+  --c-sky: #0284c7;         /* aksen garis/ikon aktif */
+  --c-sky-2: #38bdf8;       /* teks terang di atas gelap */
+  --c-sky-3: #bae6fd;       /* teks redup di atas gelap */
+  --c-amber: #f59e0b;       /* aksen sekunder (hover footer, eta) */
+  --c-primary: var(--c-sky);
+  --c-primary-strong: #0c4a8f;
+
+  /* Permukaan */
+  --c-bg: #ffffff;
+  --c-surface: #f8fafc;     /* slate-50 */
+  --c-text: #0f172a;
+  --c-text-strong: #070d24;
+  --c-muted: #475569;       /* slate-600 */
+  --c-muted-2: #64748b;     /* slate-500 */
+  --c-muted-3: #94a3b8;     /* slate-400 */
+  --c-border: #e2e8f0;
+  --c-slate: #cbd5e1;
+  --c-on-dark: #ffffff;
+  --c-on-dark-muted: #dbeafe;
+  --c-on-dark-dim: #93c5fd;
+
+  /* Tipografi */
+  --font-sans: "Plus Jakarta Sans", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-2xl: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  --lh-tight: 1.05;
+  --lh-body: 1.65;
+
+  /* Jarak (skala 4px) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem;
+  --s-6: 1.5rem; --s-8: 2rem; --s-12: 3rem; --s-16: 4rem; --s-20: 5rem; --s-24: 6rem;
+
+  /* Bentuk */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --shadow: 0 6px 24px rgb(7 13 36 / 0.08);
+  --shadow-lg: 0 22px 60px rgb(7 13 36 / 0.14);
+  --shadow-blue: 0 8px 30px rgb(30 64 175 / 0.1);
+  --container: 80rem;
+
+  /* Struktur */
+  --header-h: 56px;
+  --header-h-sm: 64px;
+  --marquee-h: 3.25rem;
+}
+
+@media (min-width: 640px) {
+  :root { --header-h: var(--header-h-sm); }
+}
+
+/* Focus ring hanya saat keyboard navigation — aksesibilitas + polish */
+:focus-visible {
+  outline: 2px solid var(--c-sky);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Animasi Labschool: rise (muncul saat scroll), pan (zoom pelan hero), marquee (teks berjalan)
+
+   State awal "tersembunyi" HANYA aktif bila <html> punya class .js (dipasang skrip inline
+   di <head>, jalan sebelum body dicat). Tanpa .js (JS mati / skrip gagal) elemen tampil
+   normal — konten tidak pernah hilang permanen. Ini yang mencegah "flicker": elemen tampil
+   dulu, lalu kedip hilang, lalu animasi. */
+.labs-rise { opacity: 0; }
+.labs-rise.is-in { animation: labs-rise 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both; }
+@keyframes labs-rise {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.labs-pan { opacity: 0; }
+.labs-pan.is-in { animation: labs-pan var(--anim-dur, 4s) cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes labs-pan {
+  from { transform: scale(1.12); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Clip-path reveal untuk gambar gallery: muncul dari tengah (circle 0% → 75%) */
+/* PENTING: circle(0%) membuat IntersectionObserver menganggap elemen tak terlihat
+   (hit-test gagal) sehingga .is-in tak pernah masuk — thumbnail galeri hilang permanen.
+   Mulai dari radius kecil (0.01%), bukan 0%, supaya IO tetap beradi. */
+.gallery__img { clip-path: circle(0.01% at center); opacity: 0; transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; }
+.gallery__img.is-in { clip-path: circle(75% at center); opacity: 1; }
+
+/* Bila JS tidak jalan: batalkan SEMUA penyembunyian — konten harus tetap terbaca. */
+html:not(.js) .labs-rise, html:not(.js) .labs-pan, html:not(.js) .gallery__img { opacity: 1; clip-path: none; }
+
+@keyframes labs-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.labs-marquee { animation: labs-marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .labs-marquee { animation: none; }
+  .fab-wa { animation: none; }
+  /* Animasi reveal dimatikan, tapi isi harus terlihat penuh */
+  .labs-rise, .labs-pan { opacity: 1; animation: none; }
+  .gallery__img { clip-path: none; opacity: 1; }
+  .hero__content > *, .hero__stat, .hero__chips li { animation: none; }
+}
+
+/* FAB WhatsApp */
+.fab-wa {
+  position: fixed;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s, box-shadow 0.3s;
+  z-index: 100;
+  text-decoration: none;
+}
+.fab-wa:hover { background: #1ebe5d; box-shadow: 0 12px 30px rgb(37 211 102 / 0.4); }
+.fab-wa:focus-visible { outline: 2px solid var(--c-sky); outline-offset: 3px; }
+.fab-wa.show { opacity: 1; transform: none; }
+@keyframes fab-pulse { 0%,100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.6); } 50% { box-shadow: 0 0 0 14px transparent; } }
+.fab-wa.show { animation: fab-pulse 2.5s ease-out 3s infinite; }

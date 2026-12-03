@@ -1,0 +1,94 @@
+{
+  "sekilas": "PPM Subulussalam memadukan Kurikulum Merdeka + penguatan STEAM + persiapan UTBK/PT & Olimpiade untuk jenjang MTs dan MA, dengan muatan kepondokan sebagai ciri khas pesantren modern.",
+  "landasan": [
+    {
+      "judul": "Kurikulum Merdeka",
+      "teks": "Mengadopsi Kurikulum Merdeka Kemendikbudristek: pembelajaran bermakna, diferensiasi, Pancasila, dan Profil Pelajar Pancasila."
+    },
+    {
+      "judul": "Penguatan STEAM",
+      "teks": "Science, Technology, Engineering, Arts, Mathematics — Lab IPA, Lab Komputer, Robotik, Desain, Matematika Terapan."
+    },
+    {
+      "judul": "Persiapan Perguruan Tinggi",
+      "teks": "Bimbel UTBK/PT intensif, konseling karir, simulasi UTBK berkala, dan program mentoring alumni."
+    }
+  ],
+  "mataPelajaran": [
+    {
+      "kelompok": "Wajib Nasional",
+      "mapel": [
+        { "nama": "Pendidikan Agama Islam & Budi Pekerti", "ket": "Diintegrasikan kepondokan" },
+        { "nama": "Pendidikan Pancasila", "ket": "Profil Pelajar Pancasila" },
+        { "nama": "Bahasa Indonesia", "ket": "Literasi, apresiasi sastra" }
+      ]
+    },
+    {
+      "kelompok": "MIPA & IPS",
+      "mapel": [
+        { "nama": "Matematika", "ket": "+ Matematika Lanjutan (MA IPA)" },
+        { "nama": "IPA (Fisika, Kimia, Biologi)", "ket": "Lab praktik wajib" },
+        { "nama": "IPS (Sejarah, Geografi, Sosiologi, Ekonomi)", "ket": "MA: Pilihan IPS/IPA" }
+      ]
+    },
+    {
+      "kelompok": "Bahasa",
+      "mapel": [
+        { "nama": "Bahasa Inggris", "ket": "Bilingual program" },
+        { "nama": "Bahasa Arab", "ket": "Maharah 4 keterampilan" },
+        { "nama": "Bahasa Daerah (Minang)", "ket": "Pelestarian budaya" },
+        { "nama": "Mandarin (Opsional)", "ket": "Ekstrakurikuler bahasa" }
+      ]
+    }
+  ],
+  "kepondokan": [
+    {
+      "blok": "Blok 1: Qur'an & Hadits (Inti Utama)",
+      "butir": [
+        { "nama": "Tahfidzul Qur'an", "ket": "MTs: target 3 Juz (minimal), berkelanjutan dari Juz 30, 29, 28 · MA: target 4 Juz + Khataman 30 Juz · MA Plus/Takhasus: 10–30 Juz" },
+        { "nama": "Ilmu Al-Qur'an & Hadits", "ket": "Tafsir tematik, musthalah hadits, dan aplikasi kehidupan" }
+      ]
+    },
+    {
+      "blok": "Blok 2: Bahasah & Kitab Kuning",
+      "butir": [
+        { "nama": "Nahwu, Sharaf, Shorof", "ket": "Jurumiyah, Alfiyah, dan Imrithi sebagai pintu masuk" },
+        { "nama": "Kitab Kuning", "ket": "Taqrib, Fathul Muin, Sullam, dan kitab akhlak" }
+      ]
+    },
+    {
+      "blok": "Blok 3: Tauhid & Fiqh",
+      "butir": [
+        { "nama": "Aqidah & Tauhid", "ket": "Tauhid yang lurus dan keberkahan-Nya dalam hidup" },
+        { "nama": "Fiqh Ibadah & Muamalah", "ket": "Ibadah sehari-hari dan muamalah santri" }
+      ]
+    },
+    {
+      "blok": "Blok 4: Adab & Karakter",
+      "butir": [
+        { "nama": "Adab & Tasawuf", "ket": "Ta'lim al-Muta'allim dan kitab akhlak" },
+        { "nama": "Akhlak sosial", "ket": "Penanaman adab kepada guru, sesama, dan masyarakat" }
+      ]
+    }
+  ],
+  "jenjang": [
+    {
+      "nama": "Madrasah Tsanawiyah (MTs)",
+      "usia": "Kelas 7–9",
+      "target": "Hafalan 3 Juz + akademik Kurikulum Merdeka",
+      "ket": "Asrama putra dan putri terpisah, pengawasan ustadz/ah 24 jam."
+    },
+    {
+      "nama": "Madrasah Aliyah (MA)",
+      "usia": "Kelas 10–12",
+      "target": "Hafalan 4 Juz + Khataman 30 Juz",
+      "ket": "Peminatan IPS/IPA, persiapan UTBK, bimbel intensif."
+    },
+    {
+      "nama": "MA Plus / Takhasus",
+      "usia": "Program khusus",
+      "target": "Hafalan 10–30 Juz",
+      "ket": "Kelas takhasus bagi santri berkecepatan hafalan di atas rata-rata."
+    }
+  ]
+}

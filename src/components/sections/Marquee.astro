@@ -1,0 +1,95 @@
+---
+// Marquee: teks berjalan horizontal secepat scroll (infinite, scroll-linked)
+// Dipakai di BaseLayout di bawah header
+import { url } from '../lib/url.js';
+interface Props {
+  text?: string;
+  speed?: number; // base speed multiplier (default 1)
+  paused?: boolean;
+}
+const {
+  text = 'PONDOK MODERN SUBULUSSALAM  ·  TAHFIDZ 3–30 JUZ  ·  BILINGUAL ARAB & INGGRIS  ·  KURIKULUM DINIYAH & AKADEMIK  ·  KE PONDOKAN MODERN  ·  PRESTASI NASIONAL  ·  ',
+  speed = 1,
+  paused = false,
+} = Astro.props;
+// Duplicate text untuk seamless loop
+const fullText = text.repeat(8);
+---
+
+<div class="marquee" data-marquee data-speed={speed} data-paused={paused}>
+  <div class="marquee__track" aria-hidden="true">{fullText}</div>
+  <!-- Duplicate untuk seamless loop -->
+  <div class="marquee__track" aria-hidden="true">{fullText}</div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    background: var(--c-navy);
+    color: var(--c-on-dark);
+    white-space: nowrap;
+    position: relative;
+    z-index: 40;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .marquee__track {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--s-3) 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    will-change: transform;
+    animation: marquee var(--marquee-dur, 20s) linear infinite;
+  }
+  .marquee__track + .marquee__track { margin-left: -2px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+  }
+</style>
+
+<script>
+  // Scroll-linked speed: cepat scroll = durasi pendek (cepat bergerak)
+  // baseDur = 20s default, min 4s, max 60s
+  (function () {
+    var marquee = document.querySelector('[data-marquee]');
+    if (!marquee) return;
+    var track = marquee.querySelector('.marquee__track');
+    if (!track) return;
+    var baseSpeed = parseFloat(marquee.dataset.speed || '1');
+    var baseDur = 20000 / baseSpeed; // ms
+    var minDur = 4000;
+    var maxDur = 60000;
+    var lastScrollY = window.scrollY;
+    var lastTime = performance.now();
+    var currentDur = baseDur;
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    var updateSpeed = function () {
+      var now = performance.now();
+      var deltaY = Math.abs(window.scrollY - lastScrollY);
+      var deltaT = now - lastTime;
+      // velocity px/ms
+      var velocity = deltaT > 0 ? deltaY / deltaT : 0;
+      // Map velocity ke durasi: velocity 0 -> baseDur, velocity tinggi -> minDur
+      var targetDur = Math.max(minDur, Math.min(maxDur, baseDur / (1 + velocity * 15)));
+      // Smooth interpolate
+      currentDur += (targetDur - currentDur) * 0.15;
+      track.style.animationDuration = currentDur + 'ms';
+      lastScrollY = window.scrollY;
+      lastTime = now;
+      requestAnimationFrame(updateSpeed);
+    };
+    requestAnimationFrame(updateSpeed);
+
+    // Pause on hover
+    marquee.addEventListener('mouseenter', function () { track.style.animationPlayState = 'paused'; });
+    marquee.addEventListener('mouseleave', function () { track.style.animationPlayState = 'running'; });
+  })();
+</script>

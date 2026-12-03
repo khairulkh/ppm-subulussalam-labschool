@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Stat from '../components/ui/Stat.astro';
+import Table from '../components/ui/Table.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import prestasi from '../data/prestasi.json';
+import { url } from '../lib/url.js';
+
+// Ringkasan jumlah prestasi per tingkat (dihitung dari data, bukan angka tertulis).
+const tingkat = [...new Set(prestasi.map((p) => p.tingkat))].sort();
+const count = (t: string) => prestasi.filter((p) => p.tingkat === t).length;
+
+const baris = prestasi.map((p) => [p.tahun, p.tingkat, p.kelompok, p.nama]);
+---
+
+<BaseLayout
+  judul="Prestasi Santri"
+  deskripsi="Daftar prestasi santri PPM Subulussalam: Paskibraka, kejuaraan pencak silat, olimpiade sains, English speech contest, hingga Juara lomba Cerdas Qur'an Al Kautsar."
+>
+  <PageHero
+    eyebrow="Capaian"
+    judul="Prestasi Santri"
+    deskripsi="Prestasi bukan tujuan akhir, tetapi buah dari pembiasaan disiplin harian. Berikut capaian terbaru santri di tingkat kabupaten, provinsi, nasional, hingga internasional."
+    gambar={url('images/foto/kampus-2.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Prestasi' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Ringkasan" judul="Prestasi" judulAksen="per tingkat" deskripsi="Jumlah capaian yang tercatat dari periode 2024–2025." />
+      <div class="prestasi__stats">
+        <Stat angka={String(prestasi.length)} label="Total prestasi tercatat" class="labs-rise" style="--delay: 0ms" />
+        {tingkat.map((t, i) => (
+          <Stat angka={String(count(t))} label={`Tingkat ${t}`} class="labs-rise" style="--delay: {(i + 1) * 80}ms" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Daftar" judul="Daftar" judulAksen="prestasi" deskripsi="Data lengkap: tahun, tingkat, jenjang juara, dan nama kegiatan." />
+      <Table
+        judul="Daftar Prestasi Santri"
+        deskripsi={`${prestasi.length} prestasi tercatat, 2024–2025`}
+        kolom={['Tahun', 'Tingkat', 'Jenjang/Kelompok', 'Nama Prestasi']}
+        baris={baris}
+      />
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .prestasi__stats { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .prestasi__stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .prestasi__stats { grid-template-columns: repeat(6, 1fr); } }
+</style>

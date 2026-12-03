@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url.js';
+
+/**
+ * Kebijakan privasi dalam bahasa sederhana.
+ *
+ * Yang perlu dinyatakan terus terang: situs ini statis (Astro, halaman HTML).
+ * Halaman ini tidak memasang cookie, tracker, atau iklan pihak ketiga.
+ * Data yang Anda ketik di form pendaftaran tidak dikirim ke server;
+ * form itu membuka WhatsApp dengan pesan Anda sendiri ke sekretariat.
+ */
+---
+
+<BaseLayout
+  judul="Kebijakan Privasi"
+  deskripsi="Bagaimana PPM Subulussalam menangani data calon santri dan pengunjung situs: tanpa cookie/iklan, data pendaftaran hanya sampai ke WhatsApp sekretariat."
+>
+  <PageHero
+    eyebrow="Legal"
+    judul="Kebijakan Privasi"
+    deskripsi="Laman ini menjelaskan secara sederhana apa yang kami kumpulkan, apa yang tidak, dan cara menghapus data bila diperlukan."
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Kebijakan Privasi' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Sederhana" judul="Ringkasan" judulAksen="isi" deskripsi="Tiga kalimat inti sebelum masuk rincian." />
+      <ol class="ringkas">
+        <li>Situs ini <strong>tidak memasang cookie, pelacak, atau iklan</strong> pihak ketiga.</li>
+        <li>Data yang Anda tulis di form pendaftaran <strong>tidak disimpan di server kami</strong> — form menyusunnya menjadi pesan WhatsApp yang Anda kirim sendiri.</li>
+        <li>Isi halaman dan foto di situs ini tentang kegiatan, fasilitas, dan prestasi pondok.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Rincian" judul="Apa yang" judulAksen="terkumpul" />
+
+      <div class="blok labs-rise" style="--delay: 0ms">
+        <h3 class="blok__judul">1. Data yang Anda kirim sendiri</h3>
+        <p class="blok__teks">
+          Saat menghubungi sekretariat lewat WhatsApp, telepon, email, atau form di halaman <a href={url('form-pendaftaran/')}>Form Pendaftaran</a>, data seperti nama calon santri, nama wali, nomor WhatsApp, dan alamat
+          masuk ke percakapan Anda dengan sekretariat. Sekretariat menyimpannya untuk proses penerimaan santri baru yang Anda ajukan.
+        </p>
+      </div>
+
+      <div class="blok labs-rise" style="--delay: 80ms">
+        <h3 class="blok__judul">2. Data yang dikumpulkan otomatis</h3>
+        <p class="blok__teks">
+          Situs ini tidak memasang Google Analytics, pixel iklan, atau cookie pelacak. Penyedia hosting tempat situs ini dijalankan
+          (misalnya layanan penyedia domain dan hosting situs sekolah) biasanya mencatat permintaan halaman
+          seperti alamat IP, waktu akses, dan jenis peramban untuk keperluan keamanan. Catatan itu milik penyedia hosting, bukan kami.
+        </p>
+      </div>
+
+      <div class="blok labs-rise" style="--delay: 160ms">
+        <h3 class="blok__judul">3. Bagaimana data dipakai</h3>
+        <ul class="pakai">
+          <li>Menghubungi calon wali santri untuk jadwal kunjungan, wawancara, dan matrikulasi.</li>
+          <li>Mengurus administrasi penerimaan santri baru.</li>
+          <li>Memberi informasi kegiatan pondok bila Anda meminta.</li>
+        </ul>
+      </div>
+
+      <div class="blok labs-rise" style="--delay: 240ms">
+        <h3 class="blok__judul">4. Berapa lama disimpan</h3>
+        <p class="blok__teks">
+          Data calon santri yang diterima disimpan selama masa pendidikan serta tuntutan administrasi pondok. Bila pendaftaran dibatalkan atau
+          data tidak lengkap, data dapat kami hapus atas permintaan Anda.
+        </p>
+      </div>
+
+      <div class="blok labs-rise" style="--delay: 320ms">
+        <h3 class="blok__judul">5. Menghapus atau memperbaiki data</h3>
+        <p class="blok__teks">
+          Hubungi sekretariat lewat WhatsApp <a href={site.waLink}>{site.telepon}</a> atau email
+          <a href={`mailto:${site.email}`}>{site.email}</a>. Sertakan data yang ingin diperbaiki atau dihapus.
+          Permintaan data di WhatsApp dapat kami proses dengan menghapus pesan terkait setelah verifikasi singkat.
+        </p>
+      </div>
+
+      <div class="blok labs-rise" style="--delay: 400ms">
+        <h3 class="blok__judul">6. Foto dan video santri</h3>
+        <p class="blok__teks">
+          Foto kegiatan di situs ini berasal dari kegiatan resmi pondok. Bila ada wali yang meminta foto anaknya
+          dilepas dari publikasi, sampaikan ke sekretariat dan akan kami tindaklanjuti.
+        </p>
+      </div>
+
+      <div class="blok labs-rise" style="--delay: 480ms">
+        <h3 class="blok__judul">7. Perubahan kebijakan</h3>
+        <p class="blok__teks">
+          Apabila kebijakan ini berubah — misalnya situs kelak memasang statistik kunjungan — halaman ini akan diperbarui dan tanggal revisinya dicantumkan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="03" label="Lainnya" judul="Situs" judulAksen="pondok" deskripsi="Informasi pendaftaran, alur, dan kontak sekretariat tersedia di halaman masing-masing." />
+      <p class="hubungi">
+        Pertanyaan lain silakan ke halaman <a href={url('hubungi-kami/')}>Hubungi Kami</a>.
+      </p>
+    </div>
+  </section>
+
+  <style>
+    section { padding: var(--s-16) var(--s-4); }
+    section:nth-of-type(even) { background: var(--c-surface); }
+
+    .ringkas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); counter-reset: ringkas; }
+    .ringkas li { position: relative; padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); font-size: 0.9375rem; color: var(--c-text-strong); }
+    .ringkas li::before { counter-increment: ringkas; content: counter(ringkas); display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--c-navy); color: #fff; font-size: 0.75rem; font-weight: 700; margin-right: var(--s-3); vertical-align: middle; }
+    .ringkas strong { color: var(--c-navy); }
+
+    .blok { padding: var(--s-6); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); margin-bottom: var(--s-5); }
+    .blok__judul { font-size: var(--fs-base); font-weight: 700; margin: 0 0 var(--s-3); color: var(--c-navy); }
+    .blok__teks { margin: 0; font-size: 0.9375rem; color: var(--c-text-strong); line-height: 1.75; }
+    .blok__teks a { color: var(--c-sky); font-weight: 600; }
+
+    .pakai { margin: 0; padding-left: 1.15rem; display: grid; gap: var(--s-3); }
+    .pakai li { font-size: 0.9375rem; color: var(--c-text-strong); line-height: 1.7; }
+
+    .hubungi { font-size: 0.9375rem; color: var(--c-text-strong); }
+    .hubungi a { color: var(--c-sky); font-weight: 600; }
+  </style>
+</BaseLayout>

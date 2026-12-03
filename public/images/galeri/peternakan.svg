@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Peternakan">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="800" y2="600">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <text x="400" y="280" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#d1fae5" font-weight="600">Peternakan</text>
+  <text x="400" y="320" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#a7f3d0">Placeholder Gambar</text>
+</svg>

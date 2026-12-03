@@ -1,0 +1,98 @@
+---
+// Galeri foto + video ringan (CSS grid, lightbox native via <dialog> opsional — di sini tampil langsung).
+import { url } from '../../lib/url.js';
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+  items: { img: string; alt: string; label?: string }[];
+  // 2 = 2 kolom, 3 = 3 kolom, 4 = 4 kolom (desktop)
+  kolom?: 2 | 3 | 4;
+  banner?: boolean;
+  /** Kelas CSS untuk setiap cell (mis. 'labs-rise') */
+  cellClass?: string;
+  /** Style inline untuk delay stagger (mis. '--delay: 100ms'); default: otomatis bertingkat 80ms per cell, dibatasi 800ms */
+  cellStyle?: string;
+}
+const { judul, deskripsi, items, kolom = 3, banner = false, cellClass = '', cellStyle = '' } = Astro.props;
+---
+
+<section class:list={['gallery', banner && 'gallery--banner']}>
+  <div class="container-custom">
+    {(judul || deskripsi) && (
+      <div class="gallery__head">
+        <h2 class="gallery__title">{judul}</h2>
+        {deskripsi && <p class="gallery__desc">{deskripsi}</p>}
+      </div>
+    )}
+    <ul class:list={['gallery__grid', `gallery__grid--${kolom}`]}>
+      {items.map((it, i) => (
+        <li class="gallery__cell">
+          <button
+            class:list={['gallery__open', cellClass]}
+            type="button"
+            data-foto={url(it.img)}
+            data-alt={it.alt}
+            aria-label={`Lihat foto: ${it.alt}`}
+            style={cellStyle || `--delay: ${Math.min(i * 80, 800)}ms`}
+          >
+            <img class="gallery__img" src={url(it.img)} alt={it.alt} loading="lazy" decoding="async" width="800" height="600" />
+            {it.label && <span class="gallery__label">{it.label}</span>}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<dialog class="lightbox" data-gallery-lightbox aria-label="Pratinjau foto galeri">
+  <button class="lightbox__close" type="button" data-close aria-label="Tutup pratinjau">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-nav="-1" aria-label="Foto sebelumnya">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+  </button>
+  <img class="lightbox__img" alt="Pratinjau foto galeri" decoding="async" />
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-nav="1" aria-label="Foto berikutnya">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+  </button>
+  <p class="lightbox__caption"></p>
+</dialog>
+
+<style>
+  .gallery { padding: var(--s-16) var(--s-4); background: var(--c-bg); }
+  .gallery--banner { background: var(--c-surface); }
+  .gallery__head { max-width: 42rem; margin-bottom: var(--s-8); }
+  .gallery__title { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 var(--s-3); }
+  .gallery__desc { margin: 0; color: var(--c-muted); font-size: var(--fs-sm); }
+  .gallery__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .gallery__grid { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .gallery__grid--2 { grid-template-columns: 1fr 1fr; } .gallery__grid--3, .gallery__grid--4 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) {
+    .gallery__grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .gallery__grid--4 { grid-template-columns: repeat(4, 1fr); }
+  }
+  .gallery__cell { position: relative; }
+  .gallery__open { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; border-radius: var(--radius); background: var(--c-surface); cursor: pointer; aspect-ratio: 4 / 3; }
+  .gallery__open img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease, filter 0.3s; }
+  .gallery__open:hover img { transform: scale(1.04); }
+  .gallery__label { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s-3) var(--s-4); background: linear-gradient(to top, rgb(7 13 36 / 0.85), transparent); color: #fff; font-size: 0.8125rem; font-weight: 600; text-align: left; }
+
+  /* Lightbox native <dialog> — satu instance per galeri. */
+  .lightbox { border: 0; padding: 0; max-width: min(1100px, 92vw); max-height: 92vh; border-radius: var(--radius-lg); background: rgb(7 13 36 / 0.96); color: #fff; box-shadow: var(--shadow-xl); }
+  .lightbox::backdrop { background: rgb(7 13 36 / 0.8); backdrop-filter: blur(2px); }
+  .lightbox[open] { display: grid; grid-template-columns: 1fr; gap: var(--s-3); padding: var(--s-4); }
+  .lightbox__img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; border-radius: var(--radius); }
+  .lightbox__caption { margin: 0; font-size: 0.875rem; text-align: center; color: rgb(224 242 254 / 0.85); }
+  .lightbox__close { position: absolute; top: var(--s-3); right: var(--s-3); z-index: 1; width: 2.25rem; height: 2.25rem; border-radius: 99px; border: 0; background: rgb(7 13 36 / 0.7); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: background 0.2s; }
+  .lightbox__close:hover { background: var(--c-sky); }
+  .lightbox { position: relative; }
+  /* Tombol prev/next: mengikuti gambar, tidak menutupi subjek. Tersembunyi saat 1 foto saja. */
+  .lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border: 0; border-radius: 99px; background: rgb(7 13 36 / 0.65); color: #fff; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+  .lightbox__nav:hover { background: var(--c-sky); }
+  .lightbox__nav:active { transform: translateY(-50%) scale(0.94); }
+  .lightbox__nav svg { width: 1.125rem; height: 1.125rem; }
+  .lightbox__nav--prev { left: var(--s-3); }
+  .lightbox__nav--next { right: var(--s-3); }
+  @media (min-width: 768px) { .lightbox__nav { width: 2.75rem; height: 2.75rem; } .lightbox__nav svg { width: 1.25rem; height: 1.25rem; } }
+  .lightbox[data-total="1"] .lightbox__nav { display: none; }
+  /* Fokus ring jelas untuk navigasi keyboard */
+  .lightbox__nav:focus-visible, .lightbox__close:focus-visible { outline: 2px solid var(--c-sky-2); outline-offset: 2px; }
+</style>

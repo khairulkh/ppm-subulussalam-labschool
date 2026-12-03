@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Stat from '../components/ui/Stat.astro';
+import Ikon from '../components/ui/Ikon.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import keunggulan from '../data/keunggulan.json';
+import { url } from '../lib/url.js';
+
+// 10 ikon sesuai urutan keunggulan di keunggulan.json (semua bendera ada di Ikon.astro).
+const ikonMap = ['school','spark','book','heart','globe','users','building','star','pondok','clock'];
+---
+
+<BaseLayout
+  judul="Keunggulan"
+  deskripsi="Sepuluh keunggulan PPM Subulussalam: pendidikan terpadu, tauhid dan akhlak, tahfidz, bilingual, kepemimpinan, kewirausahaan, hingga evaluasi menyeluruh."
+>
+  <PageHero
+    eyebrow="Mengapa Kami"
+    judul="Keunggulan PPM Subulussalam"
+    deskripsi="PPM Subulussalam bukan sekadar tempat belajar. Santri dibentuk menjadi pribadi beriman, berilmu, dan terampil melalui sepuluh keunggulan yang saling menguatkan."
+    gambar={url('images/foto/keunggulan-banner.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Keunggulan' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Angka" judul="Pondok" judulAksen="dalam angka" deskripsi="Ukuran besar kecilnya ekosistem pendidikan yang menaungi kegiatan belajar harian santri." />
+      <div class="unggul__stats">
+        <Stat angka="13" label="Kegiatan harian terstruktur" class="labs-rise" style="--delay: 0ms" />
+        <Stat angka="12" label="Ekstrakurikuler pilihan" class="labs-rise" style="--delay: 100ms" />
+        <Stat angka="3–30" label="Juz target hafalan" class="labs-rise" style="--delay: 200ms" />
+        <Stat angka="24 jam" label="Pengasuhan pondok" class="labs-rise" style="--delay: 300ms" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Sepuluh Poin" judul="Keunggulan" judulAksen="kami" />
+      <ol class="unggul__list">
+        {keunggulan.map((k, i) => (
+          <li class:list={['unggul__item labs-rise', i % 2 === 1 && 'unggul__item--alt']} style={`--delay: ${i * 80}ms`}>
+            <span class="unggul__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="unggul__ikon" aria-hidden="true"><Ikon nama={ikonMap[i] || 'star'} /></span>
+            <div class="unggul__body">
+              <h3 class="unggul__judul">{k.judul}</h3>
+              <p class="unggul__teks">{k.teks}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .unggul__stats { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .unggul__stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .unggul__stats { grid-template-columns: repeat(4, 1fr); } }
+
+  .unggul__list { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--c-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .unggul__item { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--s-4); align-items: start; padding: var(--s-6); border-bottom: 1px solid var(--c-border); background: var(--c-bg); }
+  .unggul__item:last-child { border-bottom: 0; }
+  .unggul__item--alt { background: var(--c-surface); }
+  @media (min-width: 768px) { .unggul__item { grid-template-columns: 2.5rem 3rem 1fr; gap: var(--s-5); padding: var(--s-7) var(--s-6); } }
+  .unggul__no { font-size: 0.875rem; font-weight: 800; color: var(--c-sky); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+  .unggul__ikon { display: none; color: var(--c-sky); }
+  @media (min-width: 768px) { .unggul__ikon { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius); background: #e0f2fe; } .unggul__ikon :global(svg) { width: 1.35rem; height: 1.35rem; } }
+  .unggul__judul { font-size: var(--fs-lg); font-weight: 700; margin: 0 0 var(--s-2); letter-spacing: -0.01em; }
+  .unggul__teks { margin: 0; color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.75; max-width: 46rem; }
+</style>

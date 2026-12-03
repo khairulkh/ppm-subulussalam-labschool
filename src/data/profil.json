@@ -1,0 +1,85 @@
+{
+  "sejarah": {
+    "singkat": "PPM Subulussalam mulai dari mushala dan halaqah kecil di kampung selepar huruf; hari ini menjadi pondok sekolah terpadu dengan ratusan santri, puluhan guru, dan sejumlah prestasi.",
+    "milestone": [
+      {
+        "tahun": "1974",
+        "judul": "Lahir di lembah minoritas",
+        "teks": "Almarhum Ibu Hj. Dasril memperkarakan mushala 3x6 meter sebagai titik awal pengajian anak-anak kampung tentang iman dan ibadah."
+      },
+      {
+        "tahun": "1976",
+        "judul": "Lembaga pendidikan pertama",
+        "teks": "Berkembang menjadi Madrasah Ibtidaiyah (MI) dengan program membaca, menulis, dan hafalan Qur'an ringan."
+      },
+      {
+        "tahun": "1985",
+        "judul": "Masuk jenjang menengah",
+        "teks": "Mendirikan Madrasah Tsanawiyah (MTs) dan asrama putra: pendidikan diniyah + kurikulum nasional mulai terpadu."
+      },
+      {
+        "tahun": "1998",
+        "judul": "Prestasi & pengakuan daerah",
+        "teks": "Santri PPM Subulussalam meraih Juara I MTQ kabupaten dan prestasi olimpiade matematika tingkat provinsi."
+      },
+      {
+        "tahun": "2005",
+        "judul": "Program Tahfizul Qur'an 30 Juz",
+        "teks": "Program Tahfizul Qur'an 30 Juz resmi dibuka menyeimbang bakat hafalan santri, didukung kelas Takhasus dan kaderisasi penghafal Qur'an."
+      },
+      {
+        "tahun": "2015",
+        "judul": "MA Plus & ekosistem modern",
+        "teks": "Didirikan MA Plus dengan ekstrakurikuler lengkap, lab, dan program bilingual; disusul lembaga formal tarbiyah Bandung."
+      },
+      {
+        "tahun": "2021",
+        "judul": "Program Terpadu & UKBI",
+        "teks": "Kurikulum disatukan dalam satu Program Terpadu; UKBI terus menghasilkan alumni berkepala dingin, berkata indah, siap kerja & kuliah."
+      },
+      {
+        "tahun": "2024–2025",
+        "judul": "350+ santri, 60+ pendidik",
+        "teks": "PPM Subulussalam tumbuh menjadi 350+ santri, 60+ pendidik, dengan prestasi akademik dan non-akademik yang terus bertambah."
+      }
+    ]
+  },
+  "visi": "Menjadi Pondok Pesantren Modern Unggulan Berkarakter Rabbani, Mandiri, dan Berprestasi di Tingkat Nasional Tahun 2030",
+  "pilar": [
+    {
+      "nama": "Rabbani (Bertauhid & Berakhlak Mulia)",
+      "teks": "Santri yang mengesakan Allah, menjalankan syariat, berakhlak seperti Rasulullah ﷺ, menjadi khalifah di bumi."
+    },
+    {
+      "nama": "Mandiri (Berjiwa Wirausaha & Tanggung Jawab)",
+      "teks": "Santri punya life skill nyata, mengelola keuangan, mandiri finansial, menciptakan lapangan kerja."
+    },
+    {
+      "nama": "Berprestasi (Unggul Akademik, Olahraga, Seni, Keagamaan)",
+      "teks": "Santri berprestasi tingkat kabupaten, provinsi, nasional, hingga internasional — bukti kualitas pendidikan."
+    }
+  ],
+  "misi": [
+    "Menyelenggarakan pendidikan terintegrasi: Madrasah (Kurikulum Merdeka + STEAM + UTBK) + Kepondokan (Tahfidz 30 Juz, Kitab Kuning, Bahasa) + Life Skill (9 pilih 1 wajib). Setiap santri lulus dengan ijazah MA/MTs, hafalan Qur'an, skill kerja, dan portfolio prestasi.",
+    "Membangun karakter Rabbani melalui asuh tarbiyah 24 jam: Musyrif/Musyrifah per kamar, sholat berjama'ah wajib, wird harian, halaqah Qur'an, konseling spiritual & psikologis — internalisasi nilai Islam menjadi kepribadian.",
+    "Mengembangkan kemandirian santri melalui kewirausahaan nyata: produk hidroponik, peternakan, kulinari, desain, dan multimedia dijual ke pasar nyata; santri mengelola keuangan dan melaporkan laba rugi. Lulusan siap jadi job creator, bukan job seeker.",
+    "Mencetak prestasi berkelanjutan: coaching olahraga (silat, panahan, futsal, basket, renang), bimbingan olimpiade (Matematika, IPA, Informatika, Bahasa), dan pengembangan seni (nasyid, tari, teater, kaligrafi, videografi). Target minimal 10 prestasi nasional per tahun.",
+    "Mewujudkan good governance pesantren: manajemen keuangan transparan, SDM berkualitas, fasilitas terawat, mitra industri & perguruan tinggi, serta alumni network aktif."
+  ],
+  "nilaiInti": [
+    { "huruf": "S", "nama": "Shiddiq", "arti": "Jujur" },
+    { "huruf": "A", "nama": "Amanah", "arti": "Terpercaya" },
+    { "huruf": "N", "nama": "Asih", "arti": "Kasih Sayang" },
+    { "huruf": "T", "nama": "Tawadhu'", "arti": "Rendah Hati" },
+    { "huruf": "R", "nama": "Riyadah", "arti": "Berkarya" },
+    { "huruf": "I", "nama": "Istiqomah", "arti": "Konsisten" }
+  ],
+  "tujuan": [
+    "Mencetak generasi Rabbani yang memahami, mengamalkan, dan menghadapi Ibnul Maslamah dengan iman, ilmu, dan akhlak.",
+    "Menghasilkan santri yang mandiri dan cakap dalam kehidupan pondok maupun bermasyarakat.",
+    "Membedah model pendidikan Pondok Pesantren Modern: atau separuh bebas, separuh tradisional.",
+    "Mengoptimalkan penguatan pembinaan karakter lembaga pesantren sebagai basis kader pemimpin masa depan.",
+    "Mendidik santri menjadi manusia yang Beriman, Berilmu, Berakhlak (BIB).",
+    "Menerbitkan sumber daya manusia yang mampu membaca zaman, menghadapi perubahan, dan memakmurkan bumi."
+  ]
+}

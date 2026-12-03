@@ -1,0 +1,9 @@
+#!/bin/sh
+# Dipasang oleh scaffold (git config core.hooksPath .githooks).
+# Menolak commit berisi file > 1 MB, dist/, node_modules/, .env, path C:\Users, atau token.
+node tools/cek-repo.mjs --staged
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "Commit dibatalkan oleh cek-repo. Perbaiki masalah di atas, lalu commit lagi."
+  exit 1
+fi

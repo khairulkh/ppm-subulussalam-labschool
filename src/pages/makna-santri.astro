@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Prose from '../components/ui/Prose.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import data from '../data/makna-santri.json';
+import { url } from '../lib/url.js';
+---
+
+<BaseLayout
+  judul="Makna Santri"
+  deskripsi="Memahami arti, sejarah, dan etika menjadi santri — penuntut ilmu keislaman di pesantren modern PPM Subulussalam."
+>
+  <PageHero
+    eyebrow="Kepondokan"
+    judul="Makna Santri"
+    deskripsi={data.sekilas}
+    gambar={url('images/arsip/kegiatan-halaqah.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Makna Santri' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Definisi" judul={data.definisi.judul} />
+      <div class="mak__definisi">
+        <Prose>
+          <p><strong>{data.definisi.bahasa}</strong></p>
+          <p>{data.definisi.istilah}</p>
+          <p>{data.definisi.santriPpm}</p>
+          <p>{data.definisi.insanKamil}</p>
+        </Prose>
+        <blockquote class="mak__quote">
+          <p class="mak__quoteText">{data.definisi.kutipan.teks}</p>
+          <cite>— {data.definisi.kutipan.sumber}</cite>
+        </blockquote>
+      </div>
+      <div class="mak__sumber">
+        {data.definisi.tigaSumberBaca.map((s) => (
+          <div class="mak__sumberItem">
+            <span class="mak__sumberNama">{s.nama}</span>
+            <span class="mak__sumberWaktu">{s.waktu}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Asal Kata" judul={data.etimologi.judul} />
+      <div class="mak__grid">
+        <div class="mak__etim">
+          <span class="mak__kata">{data.etimologi.nama}</span>
+          <p class="mak__arti">{data.etimologi.arti}</p>
+        </div>
+        <ul class="mak__linguistik">
+          {data.etimologi.linguistik.map((l, i) => (
+            <li class="labs-rise" style={`--delay: ${i * 80}ms`}>
+              <strong>{l.nama}</strong>
+              <span>{l.ket}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ul class="mak__poinList">
+        {data.etimologi.poin.map((p, i) => (
+          <li class="labs-rise" style={`--delay: ${i * 80}ms`}><strong>{p.nama}</strong><span>{p.ket}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="03" label="Identitas" judul={data.filosofiNama.judul} deskripsi={data.filosofiNama.teks} />
+      <div class="mak__ayat">
+        <span class="mak__ayatRef">{data.filosofiNama.ayat}</span>
+        <p>Subul as-salam = jalan keselamatan</p>
+      </div>
+      <ul class="mak__poinList mak__poinList--tight">
+        {data.filosofiNama.poin.map((p, i) => (
+          <li class="labs-rise" style={`--delay: ${i * 80}ms`}><strong>{p.nama}</strong><span>{p.ket}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="04" label="Adab" judul={data.adab.judul} judulAksen={data.adab.subJudul} deskripsi={data.adab.teks} />
+      <div class="mak__adab">
+        {data.adab.poin.map((p, i) => (
+          <div class="mak__adabItem labs-rise" style={`--delay: ${i * 80}ms`}>
+            <strong>{p.nama}</strong>
+            <span>{p.ket}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .mak__definisi { display: grid; gap: var(--s-8); align-items: start; }
+  @media (min-width: 1024px) { .mak__definisi { grid-template-columns: 1.4fr 1fr; } }
+  .mak__quote { margin: 0; padding: var(--s-7); border-left: 4px solid var(--c-sky); background: linear-gradient(135deg, #f0f9ff, #ffffff); border-radius: var(--radius-lg); }
+  .mak__quoteText { margin: 0 0 var(--s-4); font-size: var(--fs-xl); font-weight: 700; color: var(--c-navy); line-height: 1.35; }
+  .mak__quote cite { font-size: 0.875rem; color: var(--c-muted); font-style: normal; }
+
+  .mak__sumber { display: grid; gap: var(--s-4); margin-top: var(--s-10); }
+  @media (min-width: 640px) { .mak__sumber { grid-template-columns: repeat(3, 1fr); } }
+  .mak__sumberItem { padding: var(--s-5); border: 1px dashed var(--c-border); border-radius: var(--radius); text-align: center; }
+  .mak__sumberNama { display: block; font-weight: 700; color: var(--c-navy); }
+  .mak__sumberWaktu { font-size: 0.8125rem; color: var(--c-muted); }
+
+  .mak__grid { display: grid; gap: var(--s-6); }
+  @media (min-width: 900px) { .mak__grid { grid-template-columns: 0.7fr 1.3fr; align-items: center; } }
+  .mak__etim { padding: var(--s-7); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--c-navy), var(--c-navy-3)); color: #fff; text-align: center; }
+  .mak__kata { display: block; font-size: var(--fs-3xl); font-weight: 800; letter-spacing: -0.02em; }
+  .mak__arti { margin: var(--s-3) 0 0; font-size: 0.875rem; color: #bae6fd; line-height: 1.6; }
+  .mak__linguistik, .mak__poinList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .mak__linguistik li, .mak__poinList li { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: baseline; padding: var(--s-4); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); font-size: 0.875rem; }
+  .mak__linguistik strong, .mak__poinList strong { color: var(--c-navy); font-weight: 700; }
+  .mak__linguistik span, .mak__poinList span { color: var(--c-muted); }
+  .mak__poinList { margin-top: var(--s-6); }
+  .mak__poinList--tight { margin-top: var(--s-8); }
+
+  .mak__ayat { display: flex; align-items: center; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg); background: #f0f9ff; border: 1px solid #bae6fd; margin-top: var(--s-8); }
+  .mak__ayat p { margin: 0; font-size: var(--fs-lg); font-weight: 700; color: var(--c-navy); }
+  .mak__ayatRef { flex-shrink: 0; padding: var(--s-2) var(--s-4); border-radius: var(--radius-pill); background: var(--c-navy); color: #fff; font-size: 0.8125rem; font-weight: 700; }
+
+  .mak__adab { display: grid; gap: var(--s-4); }
+  @media (min-width: 640px) { .mak__adab { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .mak__adab { grid-template-columns: repeat(4, 1fr); } }
+  .mak__adabItem { padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); display: grid; gap: var(--s-2); }
+  .mak__adabItem strong { color: var(--c-navy); }
+  .mak__adabItem span { font-size: 0.8125rem; color: var(--c-muted); }
+</style>

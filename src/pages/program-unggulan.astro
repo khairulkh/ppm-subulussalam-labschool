@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Ikon from '../components/ui/Ikon.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import program from '../data/program.json';
+import { url } from '../lib/url.js';
+
+const ikonMap = ['pondok', 'school', 'spark'];
+---
+
+<BaseLayout
+  judul="Program Unggulan"
+  deskripsi="Tiga program unggulan PPM Subulussalam: kepesantrenan dan pengasuhan, madrasah akademik, serta lingkungan pondok yang aman dan kondusif."
+>
+  <PageHero
+    eyebrow="Program"
+    judul="Program Unggulan"
+    deskripsi="Tiga program saling terkait membentuk satu ekosistem pendidikan: pesantren mengasuh karakter, madrasah membangun akademik, dan lingkungan pondok menjaga aman serta kondusifnya belajar."
+    gambar={url('images/foto/kampus-2.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Program Unggulan' },
+    ]}
+  />
+
+  {program.map((p, i) => (
+    <section class:list={['prog labs-rise', i % 2 === 1 && 'prog--alt']} style={`--delay: ${i * 100}ms`}>
+      <div class="container-custom prog__inner">
+        <div class="prog__text">
+          <SectionHead nomor={String(i + 1).padStart(2, '0')} label={`Program ${i + 1}`} judul={p.judul} />
+          <p class="prog__lead">{p.teks}</p>
+          {p.href && <a class="btn btn--outline" href={url(p.href)}>Lihat detail program <span aria-hidden="true">→</span></a>}
+        </div>
+        <div class="prog__icon" aria-hidden="true">
+          <Ikon nama={ikonMap[i] || 'star'} />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  .prog { padding: var(--s-16) var(--s-4); }
+  .prog--alt { background: var(--c-surface); }
+  .prog__inner { display: grid; gap: var(--s-8); align-items: center; }
+  @media (min-width: 1024px) { .prog__inner { grid-template-columns: 1fr 0.5fr; gap: var(--s-14); } }
+  .prog__lead { font-size: var(--fs-base); color: var(--c-muted); line-height: 1.8; max-width: 42rem; margin: var(--s-6) 0 var(--s-8); }
+  .prog__icon { display: none; }
+  @media (min-width: 1024px) {
+    .prog__icon { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--c-navy), var(--c-navy-3)); color: var(--c-sky-2); }
+    .prog__icon :global(svg) { width: 40%; height: 40%; }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Contact from '../components/sections/Contact.astro';
+import Faq from '../components/ui/Faq.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url.js';
+
+const faq = [
+  {
+    q: 'Bagaimana cara menghubungi sekretariat PPM Subulussalam?',
+    a: `Cara tercepat adalah melalui WhatsApp sekretariat di ${site.telepon}. Untuk pertanyaan akademik dan pendaftaran, Anda juga bisa mengirim email ke ${site.email}.`,
+  },
+  {
+    q: 'Apakah pondok menerima kunjungan langsung?',
+    a: `Boleh. Silakan menghubungi sekretariat lebih dulu untuk menjadwalkan kunjungan agar waktu Anda dapat didampingi staf. Pondok berada di ${site.alamat}.`,
+  },
+  {
+    q: 'Apakah bisa mengikuti PPDB secara online?',
+    a: 'Pendaftaran santri baru tersedia secara online maupun offline. Petugas akan mengirimkan informasi biaya dan dokumen yang diperlukan setelah formulir awal diisi.',
+  },
+];
+---
+
+<BaseLayout
+  judul="Hubungi Kami"
+  deskripsi="Hubungi sekretariat PPM Subulussalam: alamat Kp. Panyalai, Nagari Lubuk Pandan, Padang–Pariaman, WhatsApp, email, dan peta lokasi pondok."
+>
+  <PageHero
+    eyebrow="Kontak"
+    judul="Hubungi Kami"
+    deskripsi="Pertanyaan tentang PPDB, kurikulum, kunjungan, atau kerja sama? Sekretariat siap membantu setiap hari kerja."
+    gambar={url('images/foto/kampus-2.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Hubungi Kami' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Sekretariat" judul="Alamat" judulAksen="& Kontak" deskripsi="Lokasi pondok dan kanal kontak resmi." />
+      <Contact
+        alamat={site.alamat}
+        telepon={site.telepon}
+        wa={site.wa}
+        email={site.email}
+        waLink={site.waLink}
+        mapsEmbed={site.mapsEmbed}
+        mapsLink={site.mapsLink}
+      />
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Tanya Jawab" judul="Pertanyaan" judulAksen="umum" />
+      <Faq items={faq} class="labs-rise" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+</style>

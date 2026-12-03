@@ -1,0 +1,91 @@
+---
+// Blok hubungi kami: info kontak + jam + peta Google Maps embed (iframe lazy).
+import { url } from '../../lib/url.js';
+interface Props {
+  alamat: string;
+  telepon: string;
+  wa: string;
+  email: string;
+  waLink: string;
+  mapsEmbed: string;
+  mapsLink: string;
+}
+const { alamat, telepon, wa, email, waLink, mapsEmbed, mapsLink } = Astro.props;
+---
+
+<section class="contact">
+  <div class="container-custom contact__grid">
+    <div class="contact__info">
+      <h2 class="contact__title">Hubungi Kami</h2>
+      <p class="contact__lead">Silakan menghubungi humbam atau kantor administrasi pondok untuk informasi PPDB, kunjungan, atau kerja sama.</p>
+
+      <ul class="contact__list">
+        <li>
+          <span class="contact__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+          </span>
+          <div>
+            <span class="contact__k">Alamat Pondok</span>
+            <span class="contact__v">{alamat}</span>
+          </div>
+        </li>
+        <li>
+          <span class="contact__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" /></svg>
+          </span>
+          <div>
+            <span class="contact__k">Telepon / WhatsApp</span>
+            <span class="contact__v"><a href={`https://wa.me/${wa.replace(/\D/g, '')}`} target="_blank" rel="noopener">{telepon}</a></span>
+          </div>
+        </li>
+        <li>
+          <span class="contact__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+          </span>
+          <div>
+            <span class="contact__k">Email</span>
+            <span class="contact__v"><a href={`mailto:${email}`}>{email}</a></span>
+          </div>
+        </li>
+      </ul>
+
+      <a class="contact__cta" href={waLink} target="_blank" rel="noopener">
+        Kirim pesan WhatsApp
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 14.4c-.3-.2-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.8 1.1-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.1-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-.9-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8 0 1.7 1.2 3.3 1.4 3.5.2.3 2.3 3.6 5.6 4.9.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z" /><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.8L2 22l5.4-1.4c1.4.8 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.3c-.7-1.2-1.1-2.6-1.1-4.1 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2Z" /></svg>
+      </a>
+    </div>
+
+    <div class="contact__map">
+      <iframe
+        src={mapsEmbed}
+        title="Peta lokasi Pondok Pesantren Modern Subulussalam"
+        width="100%"
+        height="480"
+        style="border:0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+      <a class="contact__map-link" href={mapsLink} target="_blank" rel="noopener">Buka di Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { padding: var(--s-16) var(--s-4); background: var(--c-surface); }
+  .contact__grid { display: grid; gap: var(--s-10); align-items: start; }
+  @media (min-width: 1024px) { .contact__grid { grid-template-columns: 1fr 1.15fr; gap: var(--s-14); } }
+  .contact__title { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 var(--s-4); }
+  .contact__lead { margin: 0 0 var(--s-8); max-width: 32rem; color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.7; }
+  .contact__list { list-style: none; margin: 0 0 var(--s-8); padding: 0; display: grid; gap: var(--s-6); }
+  .contact__list li { display: flex; gap: var(--s-4); align-items: flex-start; }
+  .contact__icon { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius); background: var(--c-bg); color: var(--c-sky); border: 1px solid var(--c-border); }
+  .contact__k { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted-2); margin-bottom: 0.25rem; }
+  .contact__v { display: block; font-size: var(--fs-base); color: var(--c-text-strong); font-weight: 500; }
+  .contact__v a { color: inherit; }
+  .contact__cta { display: inline-flex; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-6); border-radius: var(--radius-pill); background: var(--c-navy); color: #fff; font-weight: 600; font-size: var(--fs-sm); transition: background 0.2s, transform 0.2s; }
+  .contact__cta:hover { background: var(--c-navy-3); transform: translateY(-1px); text-decoration: none; }
+  .contact__cta svg { width: 1.125rem; height: 1.125rem; }
+  .contact__map { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--c-bg); border: 1px solid var(--c-border); box-shadow: var(--shadow-sm); }
+  .contact__map iframe { display: block; width: 100%; height: 100%; min-height: 20rem; }
+  .contact__map-link { display: block; padding: var(--s-4) var(--s-5); font-size: 0.875rem; font-weight: 600; color: var(--c-sky); border-top: 1px solid var(--c-border); }
+</style>

@@ -1,0 +1,172 @@
+---
+// Hero beranda: foto full-bleed (kiri-kanan split di desktop), gradient biru tua, judul + stat chip.
+import { url } from '../../lib/url.js';
+interface Props {
+  logoKecil?: boolean;
+  eyebrow: string;
+  judulA: string;
+  judulB: string;
+  subjudul: string;
+  deskripsi: string;
+  gambar: string;
+  gambarAlt: string;
+  /* Opsional: jika diisi, media pakai <video> autoplay+muted+loop; gambar tetap jadi poster & fallback. */
+  video?: string;
+  videoPoster?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  cta2Label?: string;
+  cta2Href?: string;
+  stats?: { angka: string; label: string }[];
+  chips?: string[];
+}
+const {
+  eyebrow = 'Pondok Modern · Subulussalam, Sumatera Barat',
+  judulA = 'Pondok Pesantren Modern',
+  judulB = 'Subulussalam',
+  subjudul = 'Belajar, Beribadah, Berprestasi.',
+  deskripsi,
+  gambar,
+  gambarAlt,
+  video,
+  videoPoster,
+  ctaLabel,
+  ctaHref,
+  cta2Label,
+  cta2Href,
+  stats = [],
+  chips = [],
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero__media">
+    <!-- Autoplay asli butuh izin browser? Tidak: autoplay diizinkan asal muted+playsinline.
+         Gambar jadi poster + fallback kalau video gagal dimuat, jadi tak ada kotak kosong. -->
+    {video ? (
+      <video
+        class="hero__img"
+        data-parallax
+        src={url(video)}
+        poster={videoPoster ? url(videoPoster) : url(gambar)}
+        alt={gambarAlt}
+        autoplay
+        muted
+        playsinline
+        loop
+        preload="metadata"
+        disablepictureinpicture
+        width="1280"
+        height="720"
+        aria-label={gambarAlt}
+      />
+    ) : (
+      <img class="hero__img" data-parallax src={url(gambar)} alt={gambarAlt} decoding="async" fetchpriority="high" width="1600" height="1067" />
+    )}
+  </div>
+  <div class="hero__fade" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="container-custom hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow">
+        <span class="hero__dot"></span>{eyebrow}
+      </p>
+      <h1 class="hero__title">
+        <span class="hero__title-a">{judulA}</span>
+        <span class="hero__title-b">{judulB}</span>
+      </h1>
+      <p class="hero__sub">{subjudul}</p>
+      {deskripsi && <p class="hero__desc">{deskripsi}</p>}
+
+      {ctaLabel && (
+        <div class="hero__cta">
+          <a class="btn btn--white" href={url(ctaHref)}>
+            {ctaLabel}
+            <span class="btn__arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+            </span>
+          </a>
+          {cta2Label && <a class="btn btn--ghost" href={cta2Href} target="_blank" rel="noopener">{cta2Label}</a>}
+        </div>
+      )}
+
+      {stats.length > 0 && (
+        <dl class="hero__stats">
+          {stats.map((s, i) => (
+            <div class="hero__stat" style={`--delay: ${i * 120}ms`}><dd class="hero__stat-num">{s.angka}</dd><dd class="hero__stat-label">{s.label}</dd></div>
+          ))}
+        </dl>
+      )}
+
+      {chips.length > 0 && (
+        <ul class="hero__chips">
+          {chips.map((c, i) => <li style={`--delay: ${i * 80}ms`}>{c}</li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--c-navy); color: var(--c-on-dark); }
+  .hero__media { position: absolute; inset: 0; overflow: hidden; }
+  @media (min-width: 1024px) { .hero__media { left: 36%; } }
+  /* Fade-in saja — animasi scale menggelembungkan layout 1px dan memunculkan scroll horizontal di mobile. */
+  .hero__img { width: 100%; height: 100%; object-fit: cover; object-position: center; animation: heroFade 0.9s ease-out both; }
+  .hero__fade { position: absolute; inset: 0; background: linear-gradient(to right, var(--c-navy) 20%, rgb(7 13 36 / 0.85) 55%, rgb(7 13 36 / 0.35) 100%); }
+  @media (max-width: 1023px) { .hero__fade { background: linear-gradient(to bottom, rgb(7 13 36 / 0.55), rgb(7 13 36 / 0.92)); } }
+  .hero__glow { position: absolute; bottom: -10rem; left: 25%; width: 60%; height: 20rem; border-radius: 99px; background: rgb(14 165 233 / 0.2); filter: blur(120px); pointer-events: none; }
+
+  .hero__inner { position: relative; z-index: 1; display: flex; min-height: 78svh; align-items: flex-end; padding: 9rem 0 2.5rem; }
+  @media (min-width: 1024px) { .hero__inner { min-height: calc(100svh - var(--header-h) - 3.25rem); align-items: center; padding: var(--header-h) var(--s-4) 2.5rem; } }
+
+  .hero__content { max-width: 42rem; }
+  .hero__eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--c-sky-2); margin-bottom: 1.25rem; }
+  .hero__dot { display: inline-block; width: 6px; height: 6px; border-radius: 99px; background: var(--c-sky-2); }
+
+  .hero__title { font-size: clamp(2.5rem, 2rem + 2.2vw, 3.75rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 800; }
+  .hero__title-a { display: block; color: #fff; }
+  .hero__title-b { display: block; background: linear-gradient(to right, #7dd3fc, #e0f2fe); background-clip: text; color: transparent; }
+
+  .hero__sub { margin-top: 1rem; font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.01em; color: rgb(255 255 255 / 0.92); margin-bottom: 0; }
+  .hero__desc { margin-top: 1rem; max-width: 34rem; font-size: 1.0625rem; color: rgb(224 242 254 / 0.75); margin-bottom: 0; }
+
+  .hero__cta { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn__arrow { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 99px; background: var(--c-navy); color: #fff; transition: transform 0.2s; }
+  .btn--white:hover .btn__arrow { transform: translateX(2px); }
+
+  .hero__stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.15); }
+  .hero__stats div { display: flex; flex-direction: column; gap: 0.25rem; }
+  .hero__stat-num { font-size: var(--fs-2xl); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .hero__stat-label { font-size: 0.875rem; color: rgb(224 242 254 / 0.7); }
+
+  .hero__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .hero__chips li { border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.05); border-radius: 99px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; color: rgb(224 242 254 / 0.85); backdrop-filter: blur(4px); }
+
+  @keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .hero__img { animation: none; } }
+
+  /* Entrance stagger: konten hero muncul berurutan saat halaman dibuka.
+     Murni CSS (tanpa JS) — aman kalau JS mati; delay via inline --delay.
+     transform translateY saja: tidak menggelembungkan layout / tidak bikin scroll horizontal. */
+  @keyframes heroEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .hero__content > * {
+    animation: heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
+  }
+  .hero__eyebrow { --delay: 80ms; }
+  .hero__title { --delay: 200ms; }
+  .hero__sub { --delay: 340ms; }
+  .hero__desc { --delay: 420ms; }
+  .hero__cta { --delay: 520ms; }
+  .hero__stat, .hero__chips li { animation: heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both; }
+  .hero__stats { --delay: 640ms; }
+  .hero__chips { --delay: 760ms; }
+  /* Fokus/keyboard & reduce-motion: tidak ada animasi, konten langsung terlihat */
+  @media (prefers-reduced-motion: reduce) {
+    .hero__content > *, .hero__stat, .hero__chips li { animation: none; }
+  }
+</style>

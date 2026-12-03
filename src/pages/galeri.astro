@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import { url } from '../lib/url.js';
+
+const pondok = [
+  { img: 'images/arsip/kegiatan-tahfidz.webp', alt: 'Kegiatan tahfidz santri', label: 'Kegiatan Tahfidz' },
+  { img: 'images/arsip/kegiatan-halaqah.webp', alt: 'Halaqah santri', label: 'Halaqah Santri' },
+  { img: 'images/arsip/kegiatan-upacara.webp', alt: 'Upacara pembiasaan', label: 'Upacara' },
+  { img: 'images/arsip/kegiatan-kunjungan.webp', alt: 'Kunjungan tamu', label: 'Kunjungan Tamu' },
+  { img: 'images/arsip/public-speaking.webp', alt: 'Kegiatan public speaking', label: 'Public Speaking' },
+  { img: 'images/arsip/diskusi-santri.webp', alt: 'Diskusi santri', label: 'Diskusi Santri' },
+];
+
+const ekstra = [
+  { img: 'images/arsip/kegiatan-ekstrakurikuler.webp', alt: 'Kegiatan ekstrakurikuler', label: 'Ekstrakurikuler' },
+  { img: 'images/arsip/kegiatan-ekstra.webp', alt: 'Kegiatan ekstra santri', label: 'Ekstra Santri' },
+  { img: 'images/arsip/praktik-olahraga.webp', alt: 'Praktik olahraga', label: 'Praktik Olahraga' },
+  { img: 'images/arsip/panahan.webp', alt: 'Latihan panahan', label: 'Panahan' },
+  { img: 'images/arsip/praktik-kulinari.webp', alt: 'Praktik kulinari', label: 'Kulinari' },
+];
+
+const lingkungan = [
+  { img: 'images/arsip/lingkungan-2.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lingkungan-3.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lingkungan-4.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lingkungan-5.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lab-ipa.webp', alt: 'Lab IPA santri', label: 'Lab IPA' },
+  { img: 'images/foto/perpustakaan.webp', alt: 'Perpustakaan pondok', label: 'Perpustakaan' },
+  { img: 'images/foto/asrama-putra.webp', alt: 'Asrama putra', label: 'Asrama Putra' },
+  { img: 'images/foto/asrama-putri.webp', alt: 'Asrama putri', label: 'Asrama Putri' },
+];
+
+const kegiatanKampus = [
+  { img: 'images/arsip/berita-mti.webp', alt: 'Kegiatan madrasah', label: 'Madrasah' },
+  { img: 'images/arsip/berita-pte.webp', alt: 'Kegiatan pesantren', label: 'Pesantren' },
+  { img: 'images/arsip/pelepasan-alumni.webp', alt: 'Pelepasan alumni', label: 'Alumni' },
+  { img: 'images/arsip/pengumuman-pmb.webp', alt: 'Pengumuman pendaftaran santri baru', label: 'PMB' },
+  { img: 'images/arsip/promo-ppdb.webp', alt: 'Info pendaftaran santri baru', label: 'Info PPDB' },
+  { img: 'images/arsip/prestasi-banner.webp', alt: 'Prestasi santri', label: 'Prestasi' },
+];
+---
+
+<BaseLayout
+  judul="Galeri Kegiatan"
+  deskripsi="Galeri foto kegiatan PPM Subulussalam: tahfidz, halaqah, ekstrakurikuler, lingkungan pondok, asrama, laboratorium, hingga kegiatan kampus dan alumni."
+>
+  <PageHero
+    eyebrow="Dokumentasi"
+    judul="Galeri Kegiatan"
+    deskripsi="Sekumpulan dokumentasi kegiatan harian santri. Foto-foto ini adalah potongan nyata dari kehidupan pondok: ibadah, belajar, berkarya, dan bermasyarakat."
+    gambar={url('images/arsip/kegiatan-tahfidz.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Galeri' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Pondok" judul="Kegiatan" judulAksen="penghayatan & ibadah" deskripsi="Tahfidz, halaqah, pembiasaan, dan tamu pondok." />
+      <Gallery items={pondok} kolom={3} cellClass="labs-rise" />
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Olahraga" judul="Ekstrakurikuler" judulAksen="& olahraga" deskripsi="Latihan rutin: olahraga, panahan, kulinari, dan organisasi." />
+      <Gallery items={ekstra} kolom={3} cellClass="labs-rise" />
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="03" label="Lingkungan" judul="Asrama, Lab" judulAksen="& Fasilitas" deskripsi="Tempat tinggal dan belajar yang tertata, bersih, dan nyaman." />
+      <Gallery items={lingkungan} kolom={4} cellClass="labs-rise" />
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="04" label="Kampus" judul="Kegiatan" judulAksen="kampus & alumni" deskripsi="Program madrasah, pelepasan alumni, dan aktivitas kampus." />
+      <Gallery items={kegiatanKampus} kolom={3} cellClass="labs-rise" />
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+</style>

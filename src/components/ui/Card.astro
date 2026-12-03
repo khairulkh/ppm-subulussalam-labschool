@@ -1,0 +1,53 @@
+---
+// Kartu seraguna: berita, ekskul, prestasi, fasilitas. Satu desain dipakai semua grid.
+import { url } from '../../lib/url.js';
+interface Props {
+  href?: string;
+  judul: string;
+  ringkasan?: string;
+  gambar?: string;
+  gambarAlt?: string;
+  meta?: string;
+  ikon?: string;
+  panel?: boolean;
+  class?: string;
+  style?: string;
+}
+const { href, judul, ringkasan, gambar, gambarAlt = '', meta, ikon, panel = false, class: className = '', style = '' } = Astro.props;
+---
+
+<article class:list={['card', panel && 'card--panel', className]} style={style}>
+  {gambar && (
+    <div class="card__media">
+      <img class="card__img" src={url(gambar)} alt={gambarAlt} loading="lazy" decoding="async" width="640" height="400" />
+    </div>
+  )}
+  <div class="card__body">
+    {(meta || ikon) && (
+      <p class="card__meta">
+        {ikon && <span class="card__icon" set:html={ikon} />}
+        {meta && <span>{meta}</span>}
+      </p>
+    )}
+    <h3 class="card__title">{judul}</h3>
+    {ringkasan && <p class="card__text">{ringkasan}</p>}
+  </div>
+  {href && <a class="link-cover" href={url(href)} aria-label={judul}></a>}
+</article>
+
+<style>
+  .card { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--radius-lg); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+  .card:hover, .card:focus-within { border-color: #bae6fd; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .card__media { position: relative; aspect-ratio: 16 / 10; background: var(--c-surface); overflow: hidden; }
+  .card__img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card:hover .card__img { transform: scale(1.04); }
+  .card__body { padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-2); }
+  .card__meta { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: 0.875rem; color: var(--c-muted); }
+  .card__icon { display: inline-flex; color: var(--c-sky); }
+  .card__title { font-size: var(--fs-lg); font-weight: 700; margin: 0; color: var(--c-text-strong); }
+  .card:hover .card__title { color: var(--c-sky); }
+  /* Tautan menutupi seluruh kartu: satu <a> per kartu, judul tidak perlu <a> lagi. */
+  .link-cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+  .card__text { margin: 0; font-size: var(--fs-sm); color: var(--c-muted); line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card--panel { background: var(--c-bg); border-color: var(--c-border); }
+</style>

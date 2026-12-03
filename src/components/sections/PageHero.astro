@@ -1,0 +1,68 @@
+---
+// Hero halaman dalam: navy gradient, breadcrumb, judul, teks pendek. Tanpa foto (atau foto opsional).
+import { url } from '../../lib/url.js';
+interface Props {
+  eyebrow?: string;
+  judul: string;
+  deskripsi?: string;
+  breadcrumb?: { label: string; href?: string }[];
+  gambar?: string;
+  gambarAlt?: string;
+}
+const {
+  eyebrow, judul, deskripsi, gambar, gambarAlt = '',
+  // Default breadcrumb = Beranda + judul halaman ini, supaya halaman tidak wajib mengirimnya.
+  breadcrumb = [
+    { label: 'Beranda', href: '' },
+    { label: judul },
+  ],
+} = Astro.props;
+---
+
+<section class:list={['phero', gambar && 'phero--img']}>
+  {gambar && (
+    // Parallax: media bergerak lebih lambat dari halaman. Kekuatan 46px (mobile
+    // otomatis diperlambat/dibatasi oleh parallax.js), container overflow:hidden
+    // di .phero memastikan translasi tidak menggeser layout lain.
+    <div class="phero__media" data-parallax="46">
+      <img src={url(gambar)} alt={gambarAlt} loading="eager" decoding="async" width="1600" height="700" />
+    </div>
+  )}
+  <div class="phero__veil" aria-hidden="true"></div>
+  <div class="container-custom pad-x phero__inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {breadcrumb.map((b, i) => (
+        <>
+          {i > 0 && <span class="crumbs__sep" aria-hidden="true">/</span>}
+          {b.href ? <a href={url(b.href)}>{b.label}</a> : <span aria-current="page">{b.label}</span>}
+        </>
+      ))}
+    </nav>
+    {eyebrow && <p class="phero__eyebrow"><span class="dot"></span>{eyebrow}</p>}
+    <h1 class="phero__title">{judul}</h1>
+    {deskripsi && <p class="phero__desc">{deskripsi}</p>}
+  </div>
+</section>
+
+<style>
+  .phero { position: relative; overflow: hidden; background: var(--c-navy); color: var(--c-on-dark); }
+  .phero--img .phero__media { position: absolute; inset: 0; }
+  /* +8% tinggi supaya translasi parallax (max 46px) tak pernah menampakkan tepi kosong. */
+  .phero--img .phero__media { height: 116%; top: -8%; }
+  .phero--img .phero__media img { width: 100%; height: 100%; object-fit: cover; }
+  .phero__veil { position: absolute; inset: 0; background: linear-gradient(to bottom right, rgb(7 13 36 / 0.9), rgb(7 13 36 / 0.6)); }
+  .phero::after { content: ''; position: absolute; top: -50%; right: -10%; width: 40rem; height: 40rem; border-radius: 99px; background: rgb(14 165 233 / 0.15); filter: blur(120px); pointer-events: none; }
+
+  .phero__inner { position: relative; z-index: 1; padding: calc(var(--header-h) + 2.5rem) var(--s-4) 3rem; }
+  @media (min-width: 768px) { .phero__inner { padding: calc(var(--header-h) + 3.5rem) var(--s-4) 4rem; } }
+
+  .crumbs { font-size: 0.875rem; color: rgb(224 242 254 / 0.7); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .crumbs a { color: rgb(224 242 254 / 0.7); }
+  .crumbs a:hover { color: var(--c-sky-2); text-decoration: none; }
+  .crumbs__sep { opacity: 0.6; }
+
+  .phero__eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-amber); margin-bottom: 0.75rem; }
+  .dot { width: 6px; height: 6px; border-radius: 99px; background: var(--c-amber); }
+  .phero__title { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); font-weight: 800; letter-spacing: -0.03em; max-width: 48rem; }
+  .phero__desc { margin-top: 1rem; max-width: 42rem; font-size: var(--fs-base); color: rgb(224 242 254 / 0.78); }
+</style>

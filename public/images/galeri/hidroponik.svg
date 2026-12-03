@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfdf5"/><stop offset="1" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+
+  <g>
+    <rect x="150" y="240" width="300" height="150" rx="10" fill="#065f46"/>
+    <rect x="170" y="260" width="260" height="110" rx="6" fill="#34d399" opacity="0.35"/>
+    <circle cx="210" cy="230" r="14" fill="#22c55e"/><circle cx="260" cy="215" r="16" fill="#16a34a"/>
+    <circle cx="315" cy="225" r="13" fill="#22c55e"/><circle cx="370" cy="210" r="15" fill="#16a34a"/>
+    <circle cx="425" cy="222" r="14" fill="#22c55e"/>
+    <g stroke="#4d7c0f" stroke-width="5" stroke-linecap="round">
+      <line x1="210" y1="244" x2="210" y2="262"/><line x1="260" y1="231" x2="260" y2="262"/>
+      <line x1="315" y1="238" x2="315" y2="262"/><line x1="370" y1="225" x2="370" y2="262"/>
+      <line x1="425" y1="236" x2="425" y2="262"/>
+    </g>
+    <circle cx="480" cy="330" r="12" fill="#bae6fd"/>
+    <path d="M300 400 h0" stroke="#059669" stroke-width="0"/>
+    <rect x="270" y="395" width="60" height="8" rx="4" fill="#a7f3d0"/>
+  </g>
+
+</svg>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Card from '../components/ui/Card.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import kegiatan from '../data/kegiatan.json';
+import ekskul from '../data/ekskul.json';
+import { url } from '../lib/url.js';
+
+// Kelompokkan jadwal harian ke empat fase kegiatan (field `fase` di kegiatan.json).
+const fase = [
+  { nama: 'Ibadah & Pembiasaan', jam: '03.30 – 05.00', cat: 'ibadah' },
+  { nama: 'Pembelajaran Madrasah', jam: '07.00 – 15.00', cat: 'belajar' },
+  { nama: 'Istirahat & Pemenuhan Energi', jam: '11.30 – 20.00', cat: 'istirahat' },
+  { nama: 'Pondok, Ekskul & Evaluasi', jam: '15.00 – 22.00', cat: 'pondok', cat2: 'ekskul' },
+];
+---
+
+<BaseLayout
+  judul="Kegiatan Harian Santri"
+  deskripsi="Jadwal harian santri PPM Subulussalam dari tahajud, sholat berjamaah, sekolah, pondok, ekstrakurikuler, hingga tidur — pengasuhan 24 jam yang membentuk karakter."
+>
+  <PageHero
+    eyebrow="Kehidupan Santri"
+    judul="Kegiatan Harian Santri"
+    deskripsi="Satu hari di PPM Subulussalam dimulai pukul 03.30 dengan tahajud dan berakhir setelah sholat malam. Jadwal ini membentuk ritme hidup: ibadah, belajar, berkarya, beristirahat."
+    gambar={url('images/foto/belajar.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Kegiatan Harian' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Ritme Harian" judul="Jadwal" judulAksen="satu hari penuh" deskripsi="Jam operasional Pondok Pesantren Modern Subulussalam: 24 jam pengasuhan, 7 hari seminggu." />
+
+      <ol class="jadwal">
+        {kegiatan.map((k, i) => (
+          <li class="jadwal__row labs-rise" style={`--delay: ${i * 60}ms`}>
+            <span class="jadwal__jam">{k.waktu}</span>
+            <span class="jadwal__garis" aria-hidden="true"></span>
+            <div class="jadwal__body">
+              <h3 class="jadwal__nama">{k.nama}</h3>
+              <p class="jadwal__cat">{k.cat}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Empat Fase" judul="Fase" judulAksen="kegiatan hari" deskripsi="Total kegiatan disusun dalam empat fase agar ritme jelas dan mudah diingat." />
+      <div class="fase__grid">
+        {fase.map((f, i) => (
+          <article class="fase labs-rise" style={`--delay: ${i * 100}ms`}>
+            <span class="fase__jam">{f.jam}</span>
+            <h3 class="fase__nama">{f.nama}</h3>
+            <ul class="fase__list">
+              {kegiatan.filter((k) => k.fase === f.cat || k.fase === f.cat2).map((k) => (
+                <li><span>{k.waktu}</span>{k.nama}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="03" label="Setelah Maghrib" judul="Ekstrakurikuler" judulAksen="& Organisasi" deskripsi="Setiap santri minimal mengikuti satu ekstrakurikuler, bisa dua atau lebih sepanjang jadwal memungkinkan." />
+      <div class="ekskul__grid">
+        {ekskul.map((e, i) => (
+          <Card judul={e.nama} ringkasan={e.teks} meta="Ekstrakurikuler" class="labs-rise" style={`--delay: ${i * 100}ms`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .jadwal { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; gap: 0; }
+  .jadwal__row { display: grid; grid-template-columns: 6.5rem 1.25rem 1fr; gap: var(--s-4); align-items: start; padding: var(--s-4) 0; border-bottom: 1px solid var(--c-border); }
+  @media (min-width: 640px) { .jadwal__row { grid-template-columns: 8rem 2rem 1fr; } }
+  .jadwal__row:last-child { border-bottom: 0; }
+  .jadwal__jam { font-size: 0.875rem; font-weight: 700; color: var(--c-navy); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+  .jadwal__garis { position: relative; align-self: stretch; }
+  .jadwal__garis::before { content: ''; position: absolute; left: 50%; top: 0.55rem; transform: translateX(-50%); width: 9px; height: 9px; border-radius: 99px; background: var(--c-sky); }
+  .jadwal__garis::after { content: ''; position: absolute; left: 50%; top: 1.5rem; bottom: -1.5rem; transform: translateX(-50%); width: 1px; background: var(--c-border); }
+  .jadwal__row:last-child .jadwal__garis::after { display: none; }
+  .jadwal__nama { font-size: var(--fs-base); font-weight: 600; margin: 0; color: var(--c-text-strong); }
+  .jadwal__cat { margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--c-muted); line-height: 1.55; }
+
+  .fase__grid { display: grid; gap: var(--s-5); }
+  @media (min-width: 768px) { .fase__grid { grid-template-columns: 1fr 1fr; } }
+  .fase { padding: var(--s-6); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); }
+  .fase__jam { display: inline-block; padding: 0.125rem 0.625rem; border-radius: var(--radius-pill); background: var(--c-navy); color: #fff; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fase__nama { font-size: var(--fs-lg); font-weight: 700; margin: var(--s-4) 0 var(--s-4); }
+  .fase__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .fase__list li { display: flex; gap: var(--s-3); font-size: 0.875rem; align-items: baseline; }
+  .fase__list span { color: var(--c-sky); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.8125rem; min-width: 5.5rem; }
+
+  .ekskul__grid { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .ekskul__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ekskul__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

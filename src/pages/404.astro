@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url.js';
+---
+
+<BaseLayout judul="Halaman Tidak Ditemukan" deskripsi="Alamat yang Anda buka tidak tersedia." noindex>
+  <section class="notfound labs-rise">
+    <div class="container-custom notfound__inner">
+      <span class="notfound__angka" aria-hidden="true">404</span>
+      <h1 class="notfound__judul">Halaman tidak ditemukan</h1>
+      <p class="notfound__teks">
+        Alamat yang Anda buka tidak ada atau sudah dipindahkan. Silakan kembali ke beranda, atau gunakan menu di atas.
+      </p>
+      <a class="notfound__cta" href={url('')}>Kembali ke Beranda</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { display: flex; align-items: center; justify-content: center; min-height: 60vh; padding: var(--s-20) var(--s-4); background: var(--c-surface); text-align: center; }
+  .notfound__inner { max-width: 32rem; }
+  .notfound__angka { display: block; font-size: clamp(4rem, 12vw, 7rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--c-sky); }
+  .notfound__judul { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.02em; margin: var(--s-4) 0; }
+  .notfound__teks { margin: 0 0 var(--s-8); color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.7; }
+  .notfound__cta { display: inline-flex; align-items: center; padding: var(--s-4) var(--s-6); border-radius: var(--radius-pill); background: var(--c-navy); color: #fff; font-weight: 600; font-size: var(--fs-sm); transition: background 0.2s, transform 0.2s; }
+  .notfound__cta:hover { background: var(--c-navy-3); transform: translateY(-1px); text-decoration: none; }
+</style>

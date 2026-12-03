@@ -1,0 +1,37 @@
+# Dependency & hasil build (dibuat ulang oleh npm / GitHub Actions)
+node_modules/
+dist/
+.astro/
+
+# Rahasia
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Log, backup, sementara
+*.log
+*.bak
+*.tmp
+npm-debug.log*
+
+# Bahan kerja: simpan di folder ..\kerja, bukan di repo
+.replica/
+kerja/
+riset/
+foto-mentah/
+capture/
+*.psd
+*.ai
+*.fig
+*.mp4
+*.mov
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

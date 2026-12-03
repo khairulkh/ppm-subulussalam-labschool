@@ -1,0 +1,52 @@
+---
+// Band navy penutup: "Siap menjadi bagian dari keluarga PPM Subulussalam?"
+import { url } from '../../lib/url.js';
+interface Props {
+  judul?: string;
+  teks?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  waLabel?: string;
+  whatsapp?: string;
+}
+const {
+  judul = 'Siap Menjadi Bagian dari Keluarga PPM Subulussalam?',
+  teks = 'PPDB Gelombang tersedia sepanjang tahun. Kuota terbatas. Daftar sekarang dan konsultasikan kebutuhan program tahfidz atau akademik santri Anda.',
+  ctaLabel = 'Daftar Online Sekarang',
+  ctaHref = 'form-pendaftaran/',
+  waLabel = 'Konsultasi Gratis via WhatsApp',
+  whatsapp,
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="container-custom pad-x cta-inner">
+    <div>
+      <p class="cta-eyebrow"><span class="dot"></span>Penerimaan Santri Baru</p>
+      <h2 class="cta-title">{judul}</h2>
+      <p class="cta-text">{teks}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn--white btn--lg" href={url(ctaHref)}>
+        {ctaLabel}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+      {whatsapp && <a class="btn btn--ghost btn--lg" href={whatsapp} target="_blank" rel="noopener">{waLabel}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { position: relative; overflow: hidden; background: var(--c-navy); color: var(--c-on-dark); }
+  .cta-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 15% 0%, rgb(14 165 233 / 0.28), transparent 60%), radial-gradient(45% 110% at 90% 100%, rgb(245 158 11 / 0.16), transparent 60%); }
+  .cta-inner { position: relative; z-index: 1; padding-block: var(--s-16); display: flex; flex-direction: column; gap: var(--s-8); }
+  @media (min-width: 1024px) { .cta-inner { flex-direction: row; align-items: center; justify-content: space-between; padding-block: var(--s-24); } }
+  .cta-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-amber); margin-bottom: 1rem; }
+  .dot { width: 6px; height: 6px; border-radius: 99px; background: var(--c-amber); }
+  .cta-title { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; max-width: 34rem; }
+  .cta-text { margin-top: 1rem; max-width: 40rem; color: rgb(224 242 254 / 0.78); font-size: var(--fs-base); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cta-actions .btn { flex: 1 1 auto; min-width: 15rem; }
+  @media (min-width: 1024px) { .cta-actions { flex-direction: column; } .cta-actions .btn { min-width: 16rem; } }
+</style>

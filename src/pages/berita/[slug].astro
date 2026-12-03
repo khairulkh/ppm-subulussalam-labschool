@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Prose from '../../components/ui/Prose.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import berita from '../../data/berita.json';
+import { url } from '../../lib/url.js';
+
+export function getStaticPaths() {
+  return berita.map((b) => ({ params: { slug: b.slug } }));
+}
+
+const { slug } = Astro.params;
+const artikel = berita.find((b) => b.slug === slug);
+
+if (!artikel) {
+  return Astro.redirect('/404/');
+}
+
+const formatTanggal = (iso: string) => {
+  const d = new Date(iso + 'T00:00:00');
+  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+};
+
+const lainnya = berita.filter((b) => b.slug !== slug).slice(0, 3);
+---
+
+<BaseLayout judul={artikel.judul} deskripsi={artikel.ringkas}>
+  <PageHero
+    eyebrow={artikel.kategori}
+    judul={artikel.judul}
+    deskripsi={artikel.ringkas}
+    gambar={url(artikel.gambar)}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Berita', href: 'berita/' },
+      { label: artikel.kategori },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom berita">
+      <header class="berita__meta">
+        <span class="berita__kategori">{artikel.kategori}</span>
+        <time datetime={artikel.tanggal}>{formatTanggal(artikel.tanggal)}</time>
+      </header>
+
+      <Prose lebarkah="lebar">
+        {artikel.isi.map((paragraf) => <p>{paragraf}</p>)}
+      </Prose>
+
+      {lainnya.length > 0 && (
+        <aside class="berita__lainnya">
+          <h2 class="berita__lainnyaTitle">Berita Lainnya</h2>
+          <ul class="berita__lainnyaList">
+            {lainnya.map((b) => (
+              <li>
+                <a href={url(`berita/${b.slug}/`)}>{b.judul}</a>
+                <span>{b.kategori} · {formatTanggal(b.tanggal)}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4) var(--s-20); }
+  .berita { max-width: 52rem; margin: 0 auto; }
+  .berita__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-bottom: var(--s-8); }
+  .berita__kategori { padding: 0.25rem 0.8rem; border-radius: var(--radius-pill); background: var(--c-sky-3); color: var(--c-navy); font-size: 0.75rem; font-weight: 700; }
+  .berita__meta time { font-size: 0.875rem; color: var(--c-muted); }
+  .berita__lainnya { margin-top: var(--s-16); padding: var(--s-7); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-surface); }
+  .berita__lainnyaTitle { font-size: var(--fs-lg); font-weight: 700; margin: 0 0 var(--s-5); color: var(--c-navy); }
+  .berita__lainnyaList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .berita__lainnyaList li { display: grid; gap: var(--s-2); }
+  .berita__lainnyaList a { font-weight: 600; color: var(--c-navy); text-decoration: none; }
+  .berita__lainnyaList a:hover { color: var(--c-sky); }
+  .berita__lainnyaList span { font-size: 0.8125rem; color: var(--c-muted); }
+</style>

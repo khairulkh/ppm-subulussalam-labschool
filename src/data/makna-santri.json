@@ -1,0 +1,56 @@
+{
+  "sekilas": "Memahami arti, sejarah, dan etika menjadi santri — penuntut ilmu keislaman di pesantren modern.",
+  "definisi": {
+    "judul": "Santri Itu Apa?",
+    "bahasa": "Secara bahasa, santri berarti murid atau anak didik di pesantren.",
+    "istilah": "Secara istilah, santri adalah tholibul 'ilmi — penuntut ilmu — yang menghuni asrama pondok pesantren, menjalankan kajian Islam, ilmu umum, dan pendidikan karakter di bawah asuhan kiai atau ustadz.",
+    "santriPpm": "Di PPM Subulussalam, santri bukan hanya label penghafal Al-Qur'an. Santri adalah manusia pembelajar sepanjang hayat: membaca Al-Qur'an di pagi hari, kitab kuning di siang hari, buku sains di malam hari, dan berkarya nyata melalui life skill.",
+    "insanKamil": "Kami mengajarkan santri untuk menjadi insan kamil: faqihuddina (mendalam agama), faqihuddaur (memahami zamannya), dan fiqhuna (membaca realitas dunia dengan mata iman).",
+    "kutipan": {
+      "teks": "\"Bacalah, karena bacaan itu permulaan ilmu.\"",
+      "sumber": "Al-Qur'an"
+    },
+    "tigaSumberBaca": [
+      { "nama": "Al-Qur'an", "waktu": "Pagi & malam" },
+      { "nama": "Kitab Kuning", "waktu": "Siang hari" },
+      { "nama": "Sains & Teknologi", "waktu": "Malam hari" }
+    ]
+  },
+  "etimologi": {
+    "judul": "Sejarah & Etimologi",
+    "nama": "Santri",
+    "arti": "Murid pesantren, penuntut ilmu keislaman di bawah asuhan kiai/ustadz.",
+    "linguistik": [
+      { "nama": "Bahasa Jawa", "ket": "Santri atau santren, bermakna orang yang mendalami ilmu agama" },
+      { "nama": "Bahasa Minang", "ket": "Anak pesantren — penghafal Qur'an, penuntut ilmu di surau" },
+      { "nama": "Bahasa Arab", "ket": "Tholibul 'ilmi (penuntut ilmu)" }
+    ],
+    "poin": [
+      { "nama": "Arti harfiah & istilah", "ket": "Murid vs. penuntut ilmu terpimpin" },
+      { "nama": "Peran santri dalam masyarakat", "ket": "Agen perubahan sosial" },
+      { "nama": "Etika sopan santun santri", "ket": "Adab sebelum ilmu" }
+    ]
+  },
+  "filosofiNama": {
+    "judul": "Filosofi Nama Subulussalam",
+    "ayat": "QS Al-Ma'idah: 16",
+    "teks": "Allah menunjuki orang yang mengikuti rida-Nya ke jalan-jalan keselamatan. PPM Subulussalam mengadopsi arti ini sebagai kompas: setiap langkah pendidikan harus menuntun ke keslamatan dunia & akhirat.",
+    "poin": [
+      { "nama": "Subul as-salam", "ket": "Jalan keselamatan" },
+      { "nama": "QS Al-Maidah ayat 16", "ket": "Landasan teks" },
+      { "nama": "Kompas pendidikan", "ket": "Alur setiap program" },
+      { "nama": "Tujuan akhir", "ket": "Keslamatan diri & masyarakat" }
+    ]
+  },
+  "adab": {
+    "judul": "Adab & Karakter",
+    "subJudul": "Kode Etik Santri",
+    "teks": "Sebelum ilmu, dibentuk adab. Sopan santun, jujur, amanah, rendah hati, saling mengingatkan, menjauhi ghibah, menjaga pandangan, disiplin waktu, taat aturan pesantren.",
+    "poin": [
+      { "nama": "Adab kepada guru & sesama", "ket": "Sopan santun harian" },
+      { "nama": "Jujur & amanah", "ket": "Dasar akhlak" },
+      { "nama": "Disiplin & tanggung jawab", "ket": "Pembiasaan rutinitas" },
+      { "nama": "Lingkungan yang saling menasehati", "ket": "Muhasabah bersama" }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+---
+// Kepala section gaya Labschool: nomor + label kecil, judul, deskripsi, aksi kanan.
+interface Props {
+  nomor?: string;
+  label?: string;
+  judul: string;
+  judulAksen?: string;
+  deskripsi?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  align?: 'left' | 'right';
+}
+const { nomor, label, judul, judulAksen, deskripsi, ctaLabel, ctaHref, align = 'left' } = Astro.props;
+---
+
+<div class:list={['shead', align === 'right' && 'shead--right']}>
+  <div class="shead__main">
+    {(nomor || label) && (
+      <span class="shead__eyebrow">
+        {nomor && <span class="shead__num">{nomor}</span>}
+        {label && <span class="shead__rule"></span>}
+        {label && <span>{label}</span>}
+      </span>
+    )}
+    <h2 class="shead__title">{judul}{judulAksen && <span class="shead__accent"> {judulAksen}</span>}</h2>
+    {deskripsi && <p class="shead__desc">{deskripsi}</p>}
+  </div>
+  {ctaLabel && (
+    <div class="shead__cta">
+      <a class="btn btn--outline btn--sm" href={ctaHref}>
+        {ctaLabel}
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+    </div>
+  )}
+</div>
+
+<style>
+  .shead { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: var(--s-12); position: sticky; top: var(--header-h); z-index: 50; background: var(--c-bg); padding-top: var(--s-3); }
+  @media (min-width: 1024px) { .shead { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: var(--s-16); } }
+  .shead:has(+ *) { box-shadow: 0 4px 12px -6px rgb(7 13 36 / 0.15); }
+  .shead__main { max-width: 42rem; }
+  .shead__eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; font-size: 0.875rem; font-weight: 600; color: var(--c-text-strong); }
+  .shead__num { font-variant-numeric: tabular-nums; color: var(--c-sky); }
+  .shead__rule { display: inline-block; width: 1.5rem; height: 1px; background: var(--c-slate); }
+  .shead--right .shead__eyebrow { color: var(--c-on-dark); }
+  .shead--right .shead__num { color: var(--c-sky-2); }
+  .shead--right .shead__rule { background: rgb(255 255 255 / 0.3); }
+
+  .shead__title { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0; }
+  .shead__accent { color: var(--c-sky); }
+  .shead--right .shead__title { color: var(--c-on-dark); }
+  .shead--right .shead__accent { color: var(--c-sky-2); }
+  .shead__desc { margin-top: 1rem; margin-bottom: 0; font-size: var(--fs-sm); color: var(--c-muted); max-width: 38rem; line-height: 1.7; }
+  @media (min-width: 640px) { .shead__desc { font-size: var(--fs-base); } }
+  .shead--right .shead__desc { color: rgb(224 242 254 / 0.75); text-align: left; }
+  @media (min-width: 1024px) { .shead--right .shead__desc { text-align: right; } }
+  .arrow { transition: transform 0.2s; }
+  a:hover .arrow { transform: translateX(3px); }
+</style>

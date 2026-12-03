@@ -1,0 +1,158 @@
+---
+import site from '../../data/site.json';
+import { url } from '../../lib/url.js';
+const tahun = new Date().getFullYear();
+const kelompok = [
+  { label: 'Tentang', href: 'tentang-kami/' },
+  { label: 'Akademik', href: 'akademik/' },
+  { label: 'PPDB', href: 'penerimaan-santri-baru/' },
+  { label: 'Fasilitas', href: 'fasilitas/' },
+  { label: 'Prestasi', href: 'prestasi/' },
+  { label: 'Galeri', href: 'galeri/' },
+  { label: 'Berita', href: 'berita/' },
+];
+const program = [
+  { label: 'Kurikulum Akademik', href: 'akademik/' },
+  { label: 'Kurikulum Kepondokan', href: 'kepondokan/' },
+  { label: 'Program Unggulan', href: 'program-unggulan/' },
+  { label: 'Keunggulan', href: 'keunggulan/' },
+  { label: 'Kegiatan Harian', href: 'kegiatan-harian/' },
+  { label: 'Ekstrakurikuler', href: 'ekstrakurikuler/' },
+  { label: 'Kompetensi Lulusan', href: 'kompetensi-lulusan/' },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="container-custom pad-x footer-inner">
+
+    <!-- Kolom 1-2: identitas + visi -->
+    <div class="brand-col">
+      <div class="row gap-4 brand-row">
+        <div class="brand-badge">
+          <img src={url('images/logo.svg')} alt={`Logo ${site.nama}`} width="48" height="48" />
+        </div>
+        <div>
+          <h3 class="brand-name">{site.nama}</h3>
+          <p class="brand-tag">{site.tagline}</p>
+        </div>
+      </div>
+
+      <div class="visi-box">
+        <h4 class="visi-title">Visi Kami</h4>
+        <p class="visi-text">{site.visi}</p>
+      </div>
+
+      <h4 class="foot-title">Ikuti Kami</h4>
+      <div class="sosmed">
+        <a href={site.sosmed.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${site.nama}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+        </a>
+        <a href={site.sosmed.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${site.nama}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+        </a>
+        <a href={site.sosmed.youtube} target="_blank" rel="noopener noreferrer" aria-label={`YouTube ${site.nama}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" /><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" /></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Kolom 3: menu -->
+    <div>
+      <h4 class="foot-title">Menu Utama</h4>
+      <ul class="foot-list">
+        {kelompok.map((k) => <li><a href={url(k.href)}>{k.label}</a></li>)}
+      </ul>
+    </div>
+
+    <!-- Kolom 4: kontak -->
+    <div class="contact-col">
+      <h4 class="foot-title">Kontak Kami</h4>
+      <ul class="contact-list">
+        <li class="row gap-3 contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+          <span>{site.alamat}</span>
+        </li>
+        <li class="row gap-3 contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.9.36 1.78.7 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.27a2 2 0 0 1 2.11-.45c.84.34 1.72.57 2.62.7A2 2 0 0 1 22 16.92z" /></svg>
+          <span>{site.telepon}</span>
+        </li>
+        <li class="row gap-3 contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 6 10-6" /></svg>
+          <span class="break-word">{site.email}</span>
+        </li>
+        <li class="row gap-3 contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          <span>{site.jamOperasional}</span>
+        </li>
+      </ul>
+
+      <ul class="foot-list foot-list--program">
+        <li class="foot-label">Program</li>
+        {program.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="container-custom pad-x footer-bottom-inner">
+      <p class="copy">&copy; {tahun} {site.nama}. Hak Cipta Dilindungi.</p>
+      <div class="legal-links">
+        <a href={url('privasi/')}>Kebijakan Privasi</a>
+        <span aria-hidden="true">·</span>
+        <a href={url('syarat/')}>Syarat & Ketentuan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { position: relative; background: var(--c-navy); color: var(--c-on-dark); overflow: hidden; border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .footer-glow { position: absolute; inset: 0; pointer-events: none; }
+  .footer-glow::before { content: ''; position: absolute; top: -6rem; left: -6rem; width: 26rem; height: 26rem; background: rgb(37 99 235 / 0.2); border-radius: 99px; filter: blur(120px); }
+  .footer-glow::after { content: ''; position: absolute; bottom: -6rem; right: 0; width: 26rem; height: 26rem; background: rgb(245 158 11 / 0.1); border-radius: 99px; filter: blur(120px); }
+
+  .footer-inner {
+    position: relative; z-index: 1;
+    display: grid; gap: var(--s-8);
+    padding-block: var(--s-12);
+  }
+  @media (min-width: 768px) { .footer-inner { padding-block: var(--s-16); gap: 3rem; grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .footer-inner { grid-template-columns: 1.6fr 1fr 1.2fr; gap: 3.5rem; } }
+
+  .brand-row { align-items: center; margin-bottom: var(--s-6); }
+  .brand-badge { position: relative; width: 3rem; height: 3rem; flex-shrink: 0; border-radius: var(--radius); background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.1); display: grid; place-items: center; }
+  .brand-badge img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+  .brand-name { font-size: var(--fs-lg); font-weight: 700; margin: 0; }
+  @media (min-width: 1024px) { .brand-name { font-size: var(--fs-xl); } }
+  .brand-tag { color: var(--c-amber); font-size: var(--fs-sm); margin: 0; }
+
+  .visi-box { background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.1); border-radius: var(--radius-lg); padding: var(--s-6); margin-bottom: var(--s-6); }
+  .visi-title { font-size: var(--fs-lg); font-weight: 600; margin-bottom: var(--s-3); }
+  .visi-text { color: var(--c-on-dark-muted); font-size: var(--fs-sm); line-height: 1.7; margin: 0; }
+
+  .foot-title { font-size: var(--fs-lg); font-weight: 600; margin-bottom: var(--s-6); }
+  .sosmed { display: flex; gap: var(--s-4); }
+  .sosmed a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 99px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.1); color: var(--c-on-dark); transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s; }
+  .sosmed a:hover { background: var(--c-amber); color: var(--c-text-strong); border-color: transparent; transform: scale(1.1); }
+
+  .foot-list { display: flex; flex-direction: column; gap: var(--s-3); }
+  .foot-list a { color: var(--c-muted-3); font-size: var(--fs-sm); transition: color 0.2s; }
+  .foot-list a:hover { color: var(--c-amber); text-decoration: none; }
+  .foot-list--program { padding-top: var(--s-6); border-top: 1px solid rgb(255 255 255 / 0.1); margin-top: var(--s-6); }
+  .foot-label { color: var(--c-on-dark); font-weight: 600; font-size: var(--fs-sm); }
+
+  .contact-list { display: flex; flex-direction: column; gap: var(--s-4); }
+  .contact-item { align-items: flex-start; font-size: var(--fs-sm); color: var(--c-on-dark-muted); line-height: 1.6; }
+  .contact-item svg { color: var(--c-sky-2); margin-top: 0.2rem; flex-shrink: 0; }
+  .break-word { overflow-wrap: anywhere; }
+
+  .footer-bottom { background: rgb(0 0 0 / 0.3); border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .footer-bottom-inner { padding-block: var(--s-6); display: flex; flex-direction: column; gap: var(--s-4); align-items: center; justify-content: space-between; }
+  @media (min-width: 768px) { .footer-bottom-inner { flex-direction: row; } }
+  .copy { color: var(--c-muted-3); font-size: var(--fs-sm); margin: 0; }
+  .legal-links { display: flex; gap: var(--s-4); font-size: var(--fs-xs); color: var(--c-muted-2); }
+  .legal-links a { color: var(--c-muted-2); transition: color 0.2s; }
+  .legal-links a:hover { color: var(--c-amber); text-decoration: none; }
+</style>

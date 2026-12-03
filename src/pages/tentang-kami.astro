@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Prose from '../components/ui/Prose.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Feature from '../components/ui/Feature.astro';
+import Ikon from '../components/ui/Ikon.astro';
+import { url } from '../lib/url.js';
+import profil from '../data/profil.json';
+import pimpinan from '../data/pimpinan.json';
+
+const ketua = pimpinan[0];
+const direktur = pimpinan[1];
+---
+
+<BaseLayout judul="Tentang Kami" deskripsi="Profil, sejarah, visi-misi, dan nilai inti Pondok Pesantren Modern Subulussalam.">
+  <PageHero
+    eyebrow="Profil Lembaga"
+    judul="Pondok Pesantren Modern Subulussalam"
+    deskripsi="Lembaga pendidikan Islam terpadu berdidi dari wakaf, yang dipadukan antara nilai keilmuan pesantren dan kebutuhan zaman modern untuk menghasilkan generasi Qur'ani yang siap menghadapi masa depan."
+    gambar={url('images/foto/lingkungan-1.webp')}
+  />
+
+  <section class="sambutan" id="sambutan">
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Sambutan" judul="Kata Pimpinan" judulAksen="PPM Subulussalam" />
+
+      <div class="sambutan__list">
+        {pimpinan.map((p, i) => (
+          <article class="sambutan__item labs-rise" id={i === 0 ? 'sambutan-ketua' : 'sambutan-direktur'} style={`--delay: ${i * 200}ms`}>
+            <div class="sambutan__foto">
+              <img src={url(p.foto)} alt={`Foto ${p.nama}, ${p.jabatan}`} width="480" height="560" loading="lazy" decoding="async" />
+            </div>
+            <div class="sambutan__body">
+              <span class="sambutan__jab">{p.jabatan}</span>
+              <h3 class="sambutan__nama">{p.nama}</h3>
+              <p class="sambutan__gelar">{p.gelar}</p>
+              <blockquote class="sambutan__quote">{p.kutipan}</blockquote>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="visi" id="visi-misi">
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Arah Pendidikan" judul="Visi & Misi" judulAksen="PPM Subulussalam" />
+      <Prose>
+        <h2>{profil.visi}</h2>
+        <p>Visi ini tercermin dalam tiga pilar utama yang menjadi identitas setiap santri PPM Subulussalam:</p>
+        <ul>
+          {profil.pilar.map((p) => <li><strong>{p.nama}</strong> — {p.teks}</li>)}
+        </ul>
+      </Prose>
+    </div>
+  </section>
+
+  <section class="misi">
+    <div class="container-custom">
+      <div class="misi__grid">
+        <div>
+          <SectionHead nomor="03" label="Misi" judul="Misi Pondok" judulAksen="dan Steps" />
+          <Prose>
+            <ol>
+              {profil.misi.map((m) => <li>{m}</li>)}
+            </ol>
+          </Prose>
+        </div>
+        <aside class="misi__core">
+          <SectionHead nomor="04" label="Karakter" judul="Nilai Inti" judulAksen="SANTRI" />
+          <ul class="misi__list">
+            {profil.nilaiInti.map((n, i) => (
+              <li class="labs-rise" style={`--delay: ${i * 100}ms`}>
+                <span class="misi__badge" aria-hidden="true">{n.huruf}</span>
+                <div>
+                  <strong>{n.nama}</strong>
+                  <span>{n.arti}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sejarah" id="sejarah">
+    <div class="container-custom">
+      <SectionHead nomor="05" label="Perjalanan" judul="Sejarah Singkat" judulAksen="PPM Subulussalam" deskripsi="Semua bermula dari mushala kecil dan halaqah anak-anak kampung di sebuah lembah minoritas." />
+      <Prose lebarkah="lebar">
+        <p>{profil.sejarah.singkat}</p>
+      </Prose>
+      <ol class="sejarah__timeline">
+        {profil.sejarah.milestone.map((m, i) => (
+          <li class:list={['timeline labs-rise', i % 2 === 0 && 'timeline--right']} style={`--delay: ${i * 100}ms`}>
+            <span class="timeline__tahun">{m.tahun}</span>
+            <div class="timeline__card">
+              <h3 class="timeline__judul">{m.judul}</h3>
+              <p class="timeline__teks">{m.teks}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="tujuan">
+    <div class="container-custom">
+      <SectionHead nomor="06" label="Tujuan" judul="Komitmen Kami" judulAksen="untuk Santri" />
+      <div class="tujuan__grid">
+        {profil.tujuan.map((t, i) => (
+          <Feature judul={t} class="labs-rise" style={`--delay: ${i * 100}ms`}>
+            <Ikon slot="ikon" nama={['book','users','spark','building','star','clock'][i] || 'book'} />
+          </Feature>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+  .misi { padding: var(--s-16) var(--s-4) !important; }
+  .sejarah { padding: var(--s-16) var(--s-4) !important; }
+  .tujuan { padding: var(--s-16) var(--s-4) !important; }
+
+  /* Sambutan */
+  .sambutan__list { display: grid; gap: var(--s-10); margin-top: var(--s-6); }
+  .sambutan__item { display: grid; gap: var(--s-6); align-items: center; }
+  @media (min-width: 768px) { .sambutan__item { grid-template-columns: 12rem 1fr; gap: var(--s-8); } }
+  @media (min-width: 1024px) { .sambutan__item { grid-template-columns: 14rem 1fr; gap: var(--s-10); } }
+  .sambutan__foto { position: relative; }
+  .sambutan__foto img { width: 100%; height: auto; border-radius: var(--radius-lg); aspect-ratio: 6 / 7; object-fit: cover; object-position: top; }
+  .sambutan__jab { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-sky); margin-bottom: var(--s-2); }
+  .sambutan__nama { font-size: var(--fs-2xl); font-weight: 700; margin: 0 0 var(--s-2); }
+  .sambutan__gelar { margin: 0 0 var(--s-5); font-size: var(--fs-sm); color: var(--c-muted); max-width: 34rem; }
+  .sambutan__quote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--c-amber); font-size: var(--fs-base); font-weight: 500; color: var(--c-text-strong); line-height: 1.7; }
+
+  /* Misi + Nilai inti */
+  .misi__grid { display: grid; gap: var(--s-10); }
+  @media (min-width: 1024px) { .misi__grid { grid-template-columns: 1.4fr 1fr; gap: var(--s-14); align-items: start; } }
+  .misi__core { padding: var(--s-6); background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--radius-lg); }
+  .misi__core :global(.section-head) { margin-bottom: var(--s-6); }
+  .misi__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .misi__list li { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-3) 0; border-bottom: 1px solid var(--c-border); }
+  .misi__list li:last-child { border-bottom: 0; }
+  .misi__badge { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: var(--radius); background: var(--c-navy); color: #fff; font-weight: 700; font-size: 0.875rem; }
+  .misi__list strong { display: block; font-size: var(--fs-base); font-weight: 700; color: var(--c-text-strong); }
+  .misi__list span { display: block; font-size: 0.8125rem; color: var(--c-muted); }
+
+  /* Sejarah timeline */
+  .sejarah__timeline { list-style: none; margin: var(--s-10) 0 0; padding: 0; display: grid; gap: var(--s-8); position: relative; }
+  @media (min-width: 768px) { .sejarah__timeline { grid-template-columns: 1fr 1fr; gap: 0; } .timeline { position: relative; } .timeline::after { content: ''; position: absolute; } }
+  @media (min-width: 768px) {
+    .sejarah__timeline { grid-template-columns: 1fr 1fr; }
+    .timeline { padding: var(--s-4) var(--s-6); position: relative; }
+    .timeline::after { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--c-border); }
+    .timeline--right { text-align: left; padding-left: var(--s-8); border-left: 0; border-right: 2px solid var(--c-border); text-align: right; grid-column: 2; }
+    .timeline--right::after { left: -1px; }
+    .timeline:not(.timeline--right) { padding-right: var(--s-8); border-right: 2px solid var(--c-border); grid-column: 1; }
+    .timeline:not(.timeline--right)::after { right: -1px; }
+  }
+  .timeline__tahun { display: inline-block; margin-bottom: var(--s-3); padding: 0.125rem 0.625rem; border-radius: var(--radius-pill); background: var(--c-navy); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; }
+  .timeline__judul { font-size: var(--fs-lg); font-weight: 700; margin: 0 0 var(--s-2); }
+  .timeline__teks { margin: 0; color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.65;}
+
+  /* Tujuan grid */
+  .tujuan__grid { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  @media (min-width: 640px) { .tujuan__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .tujuan__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

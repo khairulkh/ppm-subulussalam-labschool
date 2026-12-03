@@ -1,0 +1,75 @@
+{
+  "sekilas": "Enam kompetensi inti dibawa setiap lulusan PPM Subulussalam ke kehidupan selanjutnya — bukan hanya nilai rapor, tetapi kemampuan nyata untuk melanjutkan studi, bekerja, dan berkontribusi.",
+  "kompetensi": [
+    {
+      "nama": "Spiritual",
+      "judul": "Religius & Rabbani",
+      "poin": [
+        "Menghafal 30 juz Al-Qur'an (MA) / 15 juz (MTs) dengan tajwid benar",
+        "Menjelaskan nilai-nilai tauhid, ibadah, dan akhlak Islam",
+        "Terbiasa wirid, zikir, doa, dan tilawah setiap hari",
+        "Mampu menjadi imam, khatib, atau dai kampus/komunitas"
+      ]
+    },
+    {
+      "nama": "Akademik",
+      "judul": "Cerdas Akademik & Sains",
+      "poin": [
+        "Menguasai Kurikulum Merdeka: Matematika, IPA, IPS, Bahasa, Fikih",
+        "Lulus Ujian Madrasah dengan nilai di atas rata-rata nasional",
+        "Terbiasa riset, eksperimen, dan menulis karya ilmiah sederhana",
+        "Lolos seleksi PTN favorit melalui jalur UTBK/SNBT atau mandiri"
+      ]
+    },
+    {
+      "nama": "Bahasa",
+      "judul": "Fasih Bahasa Arab & Inggris",
+      "poin": [
+        "Berkomunikasi aktif dalam bahasa Arab dalam kehidupan harian",
+        "Memahami kitab kuning dasar: Nahwu, Shorof, Fiqih, Tauhid",
+        "Percakapan, presentasi, dan debat dalam bahasa Inggris",
+        "Persiapan TOEFL dan sertifikasi bahasa asing"
+      ]
+    },
+    {
+      "nama": "Kemandirian",
+      "judul": "Keterampilan Hidup & Wirausaha",
+      "poin": [
+        "Menguasai minimal satu life skill produk: hidroponik, coding, desain, kulinari, dan lainnya",
+        "Membaca laporan keuangan sederhana dan menghitung laba rugi usaha",
+        "Berkomunikasi dengan pembeli, pemasok, dan mitra kerja",
+        "Berani membuka usaha mandiri setelah lulus maupun saat studi"
+      ]
+    },
+    {
+      "nama": "Karakter",
+      "judul": "Karakter & Kepemimpinan",
+      "poin": [
+        "Jujur, amanah, disiplin, dan bertanggung jawab",
+        "Menyampaikan gagasan dengan sopan, terstruktur, dan yakin",
+        "Memimpin kelompok, organisasi, dan kegiatan sosial",
+        "Aktif mengabdi kepada masyarakat sekitar pesantren"
+      ]
+    },
+    {
+      "nama": "Digital",
+      "judul": "Literasi Digital & Teknologi",
+      "poin": [
+        "Menggunakan perkantoran, desain, dan presentasi secara mandiri",
+        "Mengenali etika bermedia sosial dan pemanfaatan internet sehat",
+        "Mampu mengoperasikan perangkat dan aplikasi produktivitas",
+        "Memanfaatkan teknologi untuk karya, riset, dan dakwah"
+      ]
+    }
+  ],
+  "profilIdeal": {
+    "judul": "Profil Ideal Lulusan",
+    "teks": "Santri PPM Subulussalam: Rabbani (taqwa), Mandiri (life skill, wirausaha, tanggung jawab), Berprestasi (akademik, olahraga, seni, keagamaan), berjiwa sosial, tegas berpendapat, dan lolos PTN atau usaha mandiri.",
+    "poin": [
+      { "nama": "Rabbani", "ket": "Bertauhid & berakhlak" },
+      { "nama": "Mandiri", "ket": "Skill & usaha" },
+      { "nama": "Berprestasi", "ket": "Akademik & medali" },
+      { "nama": "Berjiwa sosial", "ket": "Peduli masyarakat" }
+    ]
+  }
+}

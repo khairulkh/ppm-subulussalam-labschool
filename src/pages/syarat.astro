@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import syarat from '../data/syarat.json';
+import { url } from '../lib/url.js';
+---
+
+<BaseLayout
+  judul="Syarat Pendaftaran"
+  deskripsi="Daftar syarat dokumen dan ketentuan pendaftaran santri baru PPM Subulussalam: akta, KK/KTP, rapor, pas foto, surat sehat, dan ketentuan membaca Al-Qur'an."
+>
+  <PageHero
+    eyebrow="PPDB"
+    judul="Syarat Pendaftaran"
+    deskripsi="Dokumen disiapkan setelah formulir awal diisi. Berikut daftar persyaratan untuk melengkapi berkas pendaftaran santri baru."
+    gambar={url('images/arsip/promo-ppdb.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'PPDB' },
+      { label: 'Syarat Pendaftaran' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Berkas" judul="Daftar" judulAksen="syarat" deskripsi="Fotokopi bisa dibawa saat kunjungan atau dikirim ke sekretariat. Berikut dokumen yang diperlukan." />
+
+      <ol class="syarat">
+        {syarat.map((s, i) => (
+          <li class="syarat__item">
+            <span class="syarat__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="syarat__teks">{s}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="Langkah" judul="Siap" judulAksen="mendaftar?" deskripsi="Anda dapat langsung mengisi formulir pendaftaran di situs ini, atau menghubungi sekretariat untuk konsultasi lebih dulu." />
+      <div class="syarat__cta labs-rise">
+        <a class="btn" href={url('form-pendaftaran/')}>Isi Formulir Pendaftaran</a>
+        <a class="btn btn--outline" href={url('penerimaan-santri-baru/')}>Lihat Alur PPDB</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .syarat { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .syarat__item { display: flex; gap: var(--s-4); padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); }
+  .syarat__no { font-weight: 800; color: var(--c-sky); font-size: 0.875rem; padding-top: 0.15rem; }
+  .syarat__teks { font-size: 0.9375rem; color: var(--c-text-strong); line-height: 1.65; }
+
+  .syarat__cta { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+</style>

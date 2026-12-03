@@ -1,0 +1,8 @@
+[
+  { "nomor": "01", "judul": "Isi Formulir Pendaftaran", "teks": "Lengkapi data calon santri & orang tua secara online melalui Form Pendaftaran di situs ini." },
+  { "nomor": "02", "judul": "Konsultasi & Survei", "teks": "Tim PPM menghubungi calon wali santri untuk konsultasi program, kuota, dan tahfidz target." },
+  { "nomor": "03", "judul": "Wawancara Santri & Wali", "teks": "Kedatangan ke pondok: wawancara membaca Al-Qur'an, wawancara wali, dan melihat fasilitas." },
+  { "nomor": "04", "judul": "Tes Potensi Akademik", "teks": "Tes membaca (Qur'an & bahasa), kemampuan dasar, untuk rekomendasi jenjang MI / MTs / MA." },
+  { "nomor": "05", "judul": "Pengumuman & Daftar Ulang", "teks": "Pengumuman hasil penerimaan, lalu daftar ulang, seragam, dan matrikulasi santri baru." },
+  { "nomor": "06", "judul": "Matrikulasi Santri Baru", "teks": "Pekan orientasi: rutinitas pondok, tahsin, Bahasa Arab/Inggris dasar, dan pembiasaan akhlak." }
+]

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Stat from '../components/ui/Stat.astro';
+import Faq from '../components/ui/Faq.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import alur from '../data/alur-ppdb.json';
+import site from '../data/site.json';
+import { url } from '../lib/url.js';
+
+const faq = [
+  {
+    q: 'Kapan pendaftaran santri baru dibuka?',
+    a: 'Pendaftaran dibuka sejak awal tahun ajaran dan ditutup saat kuota kelas terpenuhi. Silakan menghubungi sekretariat untuk jadwal terdekat.',
+  },
+  {
+    q: 'Apakah santri belum lancar membaca Al-Qur\'an boleh mendaftar?',
+    a: 'Boleh. Santri yang belum mampu membaca Al-Qur\'an akan dibimbing melalui program tahsin sesuai jenjang yang direkomendasikan.',
+  },
+  {
+    q: 'Apakah ada program mukim untuk jenjang tertentu?',
+    a: 'Seluruh jenjang MTs, MA, dan MA Plus berasrama. Kalender rutinitas harian sama untuk semua santri.',
+  },
+  {
+    q: 'Bagaimana cara memantau perkembangan anak?',
+    a: 'Sekolah menyediakan laporan berkala (hafalan, akademik, dan adab) melalui grup wali santri serta pertemuan rutin setiap semester.',
+  },
+];
+---
+
+<BaseLayout
+  judul="Penerimaan Santri Baru"
+  deskripsi="PPDB PPM Subulussalam: alur pendaftaran 6 langkah, syarat dokumen, jenjang MTs/MA/MA Plus, jadwal matrikulasi, serta tanya jawab calon wali santri."
+>
+  <PageHero
+    eyebrow="PPDB"
+    judul="Penerimaan Santri Baru"
+    deskripsi="Pendaftaran santri baru dibuka untuk jenjang MTs, MA, dan MA Plus Takhasus. Enam langkah jelas dari formulir hingga matrikulasi — pendampingan langsung sekretariat di setiap tahap."
+    gambar={url('images/arsip/pengumuman-pmb.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Penerimaan Santri Baru' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Sekilas" judul="Alur" judulAksen="Pendaftaran" deskripsi="Dari formulir, wawancara, tes potensi, sampai matrikulasi — semuanya dibimbing." />
+      <div class="ppdb__stats">
+        <Stat class="labs-rise" angka="6" label="Langkah alur pendaftaran" />
+        <Stat class="labs-rise" style="--delay: 80ms" angka={String(alur.length)} label="Tahap resmi PPDB" />
+        <Stat class="labs-rise" style="--delay: 160ms" angka="3" label="Jenjang terbuka: MTs, MA, MA Plus" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="02" label="6 Langkah" judul="Alur" judulAksen="selengkapnya" />
+      <ol class="alur">
+        {alur.map((a, i) => (
+          <li class="alur__row labs-rise" style={`--delay: ${Math.min(i * 60, 600)}ms`}>
+            <span class="alur__no">{a.nomor}</span>
+            <div class="alur__body">
+              <h3 class="alur__judul">{a.judul}</h3>
+              <p class="alur__teks">{a.teks}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="03" label="Menjadi Santri" judul="Mulai" judulAksen="perjalanan" deskripsi="Sebagai langkah setelahnya, pelajari syarat pendaftaran atau isi formulir langsung." />
+      <div class="ppdb__cta labs-rise">
+        <a class="btn btn--outline" href={url('syarat/')}>Lihat Syarat Pendaftaran</a>
+        <a class="btn" href={url('form-pendaftaran/')}>Isi Formulir Pendaftaran</a>
+      </div>
+      <Faq items={faq} class="labs-rise" />
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .ppdb__stats { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .ppdb__stats { grid-template-columns: repeat(3, 1fr); } }
+
+  .alur { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  @media (min-width: 768px) { .alur { grid-template-columns: repeat(2, 1fr); } }
+  .alur__row { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--s-4); padding: var(--s-6); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); }
+  .alur__no { font-size: 1.5rem; font-weight: 800; color: var(--c-sky-2); letter-spacing: -0.02em; }
+  .alur__judul { font-size: var(--fs-base); font-weight: 700; margin: 0 0 var(--s-2); color: var(--c-navy); }
+  .alur__teks { margin: 0; font-size: 0.875rem; color: var(--c-muted); line-height: 1.7; }
+
+  .ppdb__cta { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-bottom: var(--s-14); }
+</style>

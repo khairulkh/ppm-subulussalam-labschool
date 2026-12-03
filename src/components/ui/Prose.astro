@@ -1,0 +1,25 @@
+---
+// Teks panjang rapi (tentang, sejarah, makna santri). Anak: p/h2/h3/ul/ol/blockquote.
+interface Props { lebarkah?: 'normal' | 'lebar'; }
+const { lebarkah = 'normal' } = Astro.props;
+---
+
+<div class:list={['prose', lebarkah === 'lebar' && 'prose--wide']}>
+  <slot />
+</div>
+
+<style>
+  .prose { max-width: 46rem; }
+  .prose--wide { max-width: 68rem; }
+  .prose :global(p) { margin: 0 0 var(--s-5); font-size: var(--fs-base); line-height: 1.75; color: var(--c-muted); }
+  .prose :global(p:last-child) { margin-bottom: 0; }
+  .prose :global(h2) { font-size: var(--fs-2xl); color: var(--c-text-strong); margin: var(--s-10) 0 var(--s-5); }
+  .prose :global(h3) { font-size: var(--fs-xl); color: var(--c-text-strong); margin: var(--s-8) 0 var(--s-4); }
+  .prose :global(h2:first-child), .prose :global(h3:first-child) { margin-top: 0; }
+  .prose :global(strong) { color: var(--c-text-strong); font-weight: 600; }
+  .prose :global(a) { font-weight: 500; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 var(--s-5); padding-left: 1.25rem; display: grid; gap: var(--s-3); }
+  .prose :global(li) { color: var(--c-muted); line-height: 1.65; }
+  .prose :global(li::marker) { color: var(--c-sky); font-weight: 700; }
+  .prose :global(blockquote) { margin: var(--s-6) 0; padding: var(--s-5) var(--s-6); border-left: 3px solid var(--c-amber); background: var(--c-surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--fs-lg); font-weight: 500; color: var(--c-text-strong); }
+</style>

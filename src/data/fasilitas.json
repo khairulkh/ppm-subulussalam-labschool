@@ -1,0 +1,12 @@
+[
+  { "nama": "Lab Komputer & Sains", "teks": "PC modern, internet cepat, cukup untuk praktik digital & riset santri." },
+  { "nama": "Laboratorium IPA", "teks": "Alat praktik fisika, kimia, biologi standar nasional." },
+  { "nama": "Perpustakaan & Ruang Baca", "teks": "Koleksi 5000+ buku, jurnal, majalah, dan digital library." },
+  { "nama": "Masjid & Lingkungan Pondok", "teks": "Masjid luas, ruang ibadah 300+ jamaah, lingkungan asri." },
+  { "nama": "Asrama Santri", "teks": "Asrama nyaman putra & putri dengan pengawasan bimbingan 24 jam." },
+  { "nama": "Ruang Kajian & Halaqah", "teks": "Halaqah tahfidz dan pembelajaran kitab kuning." },
+  { "nama": "Lapangan Olahraga", "teks": "Futsal, voli, basket, dan area panahan." },
+  { "nama": "Aula & Ruang Pertemuan", "teks": "Aula serbaguna untuk kajian, wisuda, dan kegiatan santri." },
+  { "nama": "Kantin & UKS Pondok", "teks": "Kantin sehat dan unit kesehatan santri." },
+  { "nama": "Area Hidroponik & Peternakan", "teks": "Life skill pertanian, kuliner, digital, dan peternakan." }
+]

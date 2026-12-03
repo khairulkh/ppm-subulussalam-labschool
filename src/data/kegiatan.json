@@ -1,0 +1,80 @@
+[
+  {
+    "waktu": "03.50 – 04.30",
+    "nama": "Bangun & Tahajjud",
+    "cat": "Sholat tahajjud berjama'ah, wird, doa.",
+    "fase": "ibadah"
+  },
+  {
+    "waktu": "04.30 – 05.15",
+    "nama": "Shubuh & Muraja'ah",
+    "cat": "Berjama'ah di masjid, muraja'ah hafalan.",
+    "fase": "ibadah"
+  },
+  {
+    "waktu": "05.15 – 06.30",
+    "nama": "Tahfidz Pagi",
+    "cat": "Hafalan baru & menargetkan target hafalan.",
+    "fase": "ibadah"
+  },
+  {
+    "waktu": "06.30 – 07.30",
+    "nama": "Sarapan & Persiapan",
+    "cat": "Menuju sekolah madrasah.",
+    "fase": "belajar"
+  },
+  {
+    "waktu": "08.00 – 12.30",
+    "nama": "PBM Sekolah (Sesi 1)",
+    "cat": "Mata pelajaran umum & keagamaan.",
+    "fase": "belajar"
+  },
+  {
+    "waktu": "12.30 – 13.30",
+    "nama": "Zhuhur & Istirahat",
+    "cat": "Sholat berjamaah, makan siang, istirahat.",
+    "fase": "istirahat"
+  },
+  {
+    "waktu": "13.30 – 15.00",
+    "nama": "PBM Sekolah (Sesi 2)",
+    "cat": "Lanjutan pembelajaran madrasah.",
+    "fase": "belajar"
+  },
+  {
+    "waktu": "15.00 – 16.15",
+    "nama": "Ashar & Persiapan Ekstra",
+    "cat": "Snack dan persiapan ekstrakurikuler.",
+    "fase": "istirahat"
+  },
+  {
+    "waktu": "16.15 – 17.15",
+    "nama": "Ekstrakurikuler",
+    "cat": "Pramuka, Paskibra, Seni, Olahraga, Robotik, Jurnalistik.",
+    "fase": "ekskul"
+  },
+  {
+    "waktu": "17.15 – 18.30",
+    "nama": "Maghrib & Makan Malam",
+    "cat": "Sholat berjamaah, istirahat.",
+    "fase": "istirahat"
+  },
+  {
+    "waktu": "18.30 – 20.30",
+    "nama": "Tahfidz Malam & PBM Kepondokan",
+    "cat": "Kitab kuning, bahasa Arab, tahfidz.",
+    "fase": "pondok"
+  },
+  {
+    "waktu": "20.30 – 21.30",
+    "nama": "Isya & Muroja'ah",
+    "cat": "Hafalan sebelum tidur.",
+    "fase": "ibadah"
+  },
+  {
+    "waktu": "21.30 – 22.00",
+    "nama": "Konseling & Evaluasi Harian",
+    "cat": "Muhasabah, catatan harian, tidur.",
+    "fase": "pondok"
+  }
+]

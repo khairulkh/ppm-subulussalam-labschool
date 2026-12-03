@@ -1,0 +1,47 @@
+[
+  { "label": "Beranda", "href": "", "current": true },
+  {
+    "label": "Tentang Kami",
+    "href": "tentang-kami/",
+    "children": [
+      { "label": "Sambutan Ketua Yayasan", "href": "tentang-kami/#sambutan-ketua" },
+      { "label": "Sambutan Direktur Pondok", "href": "tentang-kami/#sambutan-direktur" },
+      { "label": "Sejarah", "href": "tentang-kami/#sejarah" },
+      { "label": "Visi & Misi", "href": "tentang-kami/#visi-misi" }
+    ]
+  },
+  {
+    "label": "Akademik",
+    "href": "akademik/",
+    "children": [
+      { "label": "Kurikulum Akademik", "href": "akademik/" },
+      { "label": "Kurikulum Kepondokan", "href": "kepondokan/" },
+      { "label": "Madrasah Aliyah", "href": "madrasah/" },
+      { "label": "Makna Santri", "href": "makna-santri/" },
+      { "label": "Kompetensi Lulusan", "href": "kompetensi-lulusan/" }
+    ]
+  },
+  {
+    "label": "Program",
+    "href": "program-unggulan/",
+    "children": [
+      { "label": "Program Unggulan", "href": "program-unggulan/" },
+      { "label": "Keunggulan", "href": "keunggulan/" },
+      { "label": "Kegiatan Harian", "href": "kegiatan-harian/" },
+      { "label": "Ekstrakurikuler", "href": "ekstrakurikuler/" }
+    ]
+  },
+  {
+    "label": "PPDB",
+    "href": "penerimaan-santri-baru/",
+    "children": [
+      { "label": "Informasi PPDB", "href": "penerimaan-santri-baru/" },
+      { "label": "Syarat & Ketentuan", "href": "syarat/" },
+      { "label": "Form Pendaftaran", "href": "form-pendaftaran/" }
+    ]
+  },
+  { "label": "Prestasi", "href": "prestasi/" },
+  { "label": "Galeri", "href": "galeri/" },
+  { "label": "Berita", "href": "berita/" },
+  { "label": "Kontak", "href": "hubungi-kami/" }
+]

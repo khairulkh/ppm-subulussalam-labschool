@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import Card from '../../components/ui/Card.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import berita from '../../data/berita.json';
+import { url } from '../../lib/url.js';
+
+const formatTanggal = (iso: string) => {
+  const d = new Date(iso + 'T00:00:00');
+  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+};
+
+// Chip filter: "Semua" menuju ke satu daftar; chip kategori menuju ke section kategori
+// yang benar-benar ada di bawah (bukan anchor khayalan).
+const kategoriList = ['Semua', ...Array.from(new Set(berita.map((b) => b.kategori)))];
+const kategoriBlok = Array.from(new Set(berita.map((b) => b.kategori)));
+const chipHref = (k: string) => (k === 'Semua' ? '#berita-semua' : `#kategori-${k.toLowerCase()}`);
+---
+
+<BaseLayout
+  judul="Berita & Kegiatan"
+  deskripsi="Berita terbaru PPM Subulussalam: kegiatan pondok, prestasi santri, agenda PPDB, dan dokumentasi harian santri."
+>
+  <PageHero
+    eyebrow="Kabar Pondok"
+    judul="Berita & Kegiatan"
+    deskripsi="Kab terbaru dari dalam pondok: kegiatan rutin, prestasi santri, dan agenda pendaftaran santri baru."
+    gambar={url('images/arsip/berita-mti.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Berita' },
+    ]}
+  />
+
+  <div class="berita-list">
+    <section>
+      <div class="container-custom">
+        <div class="berita-list__top">
+          <SectionHead
+            nomor="01"
+            label="Kabar Terkini"
+            judul="Berita"
+            judulAksen="pondok"
+            deskripsi="Tulisan dan dokumentasi kegiatan santri, diperbarui seiring kegiatan berjalan."
+          />
+          <ul class="berita-list__filter" aria-label="Kategori berita">
+            {kategoriList.map((k) => (
+              <li>
+                <a class="berita-list__chip" href={chipHref(k)}>{k}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div id="berita-semua" class="berita-list__blok">
+          <h2 class="berita-list__blok-judul">Semua berita</h2>
+          <div class="berita-list__grid">
+            {berita.map((b, i) => (
+                            <Card
+                              href={`berita/${b.slug}/`}
+                              judul={b.judul}
+                              ringkasan={b.ringkas}
+                              gambar={b.gambar}
+                              gambarAlt={b.judul}
+                              meta={`${b.kategori} · ${formatTanggal(b.tanggal)}`}
+                              class="labs-rise"
+                              style={`--delay: ${i * 60}ms`}
+                            />
+                          ))}
+          </div>
+        </div>
+
+        {kategoriBlok.map((kat) => (
+          <div id={`kategori-${kat.toLowerCase()}`} class="berita-list__blok">
+            <h2 class="berita-list__blok-judul">{kat}</h2>
+            <div class="berita-list__grid">
+              {berita
+                .filter((b) => b.kategori === kat)
+                .map((b, i) => (
+                  <Card
+                    href={`berita/${b.slug}/`}
+                    judul={b.judul}
+                    ringkasan={b.ringkas}
+                    gambar={b.gambar}
+                    gambarAlt={b.judul}
+                    meta={formatTanggal(b.tanggal)}
+                    class="labs-rise"
+                    style={`--delay: ${i * 60}ms`}
+                  />
+                ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  .berita-list__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-6);
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .berita-list__filter { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; }
+  .berita-list__chip {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--c-border);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--c-muted);
+    background: var(--c-bg);
+    transition: all 0.2s;
+  }
+  .berita-list__chip:hover { border-color: var(--c-sky); color: var(--c-sky); }
+  .berita-list__blok + .berita-list__blok { margin-top: var(--s-8); }
+  .berita-list__blok-judul { font-size: var(--fs-xl); font-weight: 700; color: var(--c-text-strong); margin: 0 0 var(--s-5); }
+  .berita-list__grid { display: grid; gap: var(--s-6); }
+  @media (min-width: 768px) { .berita-list__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .berita-list__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

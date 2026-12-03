@@ -1,0 +1,215 @@
+---
+import site from '../../data/site.json';
+import navigasi from '../../data/navigation.json';
+import { url } from '../../lib/url.js';
+---
+
+<header class="site-header" data-header>
+  <nav class="container-custom header-inner" aria-label="Menu utama">
+    <a class="logo" href={url('')} aria-label={`${site.nama} — beranda`}>
+      <img src={url('images/logo.svg')} alt={`Logo ${site.nama}`} width="128" height="36" />
+    </a>
+
+    <!-- Navigasi desktop -->
+    <ul class="nav-desktop only-desktop">
+      {navigasi.map((item) => (
+        <li class:list={['nav-item', { 'is-parent': item.children }]}>
+          <a class="nav-link" href={item.href ? url(item.href) : url('')}>
+            {item.label}
+            {item.children && <svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>}
+          </a>
+          {item.children && (
+            <div class="nav-dropdown">
+              <ul>
+                {item.children.map((c) => (
+                  <li><a href={url(c.href)}>{c.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <div class="header-actions only-desktop">
+      <a class="btn btn--sm btn--sky" href={url('penerimaan-santri-baru/')}>Daftar Sekarang</a>
+    </div>
+
+    <!-- Tombol buka menu (mobile) -->
+    <button class="menu-toggle only-mobile" type="button" data-menu-open aria-expanded="false" aria-controls="menu-mobile" aria-label="Buka menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="18" y2="18" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Panel menu mobile: selalu bisa diklik/disentuh, overlay tertutup saat pilih menu -->
+  </header>
+
+<!-- PENTING: panel & scrim HARUS di luar <header class="site-header">.
+     Header punya backdrop-filter: blur(...) yang menjadikannya containing block untuk
+     elemen position:fixed — dulu panel menu ada di dalam header sehingga tinggi panel jadi
+     mengikuti tinggi header (sempat 32px) dan link di dalamnya ter-clip/tak bisa diklik.
+     Di sini 100% & top/bottom kembali relatif viewport. -->
+
+<div class="menu-scrim" data-menu-scrim hidden></div>
+<aside class="menu-mobile only-mobile" id="menu-mobile" data-menu hidden aria-label="Menu navigasi">
+  <div class="menu-mobile__head">
+    <span class="t-xs track muted-2">Menu</span>
+    <button class="menu-close" type="button" data-menu-close aria-label="Tutup menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="6" y1="18" x2="18" y2="6" />
+      </svg>
+    </button>
+  </div>
+  <ul class="menu-mobile__list">
+    {navigasi.map((item) => (
+      <li>
+        <a class="menu-link" href={url(item.href)}>
+          {item.label}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="menu-mobile__foot">
+    <a class="btn btn--sky btn--sm" href={url('penerimaan-santri-baru/')}>Daftar Sekarang</a>
+    <a class="btn btn--amber btn--sm" href={site.waLink} target="_blank" rel="noopener">Hubungi WhatsApp</a>
+  </div>
+</aside>
+
+<style>
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--header-h); background: rgb(255 255 255 / 0.82);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 8px 30px rgb(7 13 36 / 0.08);
+    transition: box-shadow 0.3s;
+  }
+  .site-header.is-scrolled { box-shadow: 0 10px 34px rgb(7 13 36 / 0.14); }
+  .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+
+  .logo { display: inline-flex; align-items: center; transition: transform 0.25s; }
+  .logo:hover { transform: scale(1.04); text-decoration: none; }
+  .logo img { height: 32px; width: auto; object-fit: contain; }
+  @media (min-width: 640px) { .logo img { height: 34px; } }
+
+  /* Nav desktop */
+  .nav-desktop { display: flex; align-items: center; gap: 1.75rem; }
+  @media (min-width: 1024px) { .nav-desktop { gap: 2.25rem; } }
+  .nav-item { position: relative; }
+  .nav-link { position: relative; display: inline-flex; align-items: center; gap: 0.25rem; padding: var(--s-2) 0; font-size: 0.875rem; font-weight: 500; color: var(--c-muted); transition: color 0.25s; }
+  @media (min-width: 1024px) { .nav-link { font-size: var(--fs-base); } }
+  .nav-link:hover { color: var(--c-sky); text-decoration: none; }
+  .caret { transition: transform 0.3s; }
+
+  /* underline gradien, full width hanya saat aktif */
+  .nav-link::after {
+    content: ''; position: absolute; bottom: 2px; left: 0; height: 2px; width: 0;
+    background: linear-gradient(to right, #60a5fa, #38bdf8); border-radius: 99px;
+    transition: width 0.35s ease-out;
+  }
+  .nav-item:hover .nav-link::after,
+  .nav-item:hover .caret { width: 100%; transform: rotate(180deg); }
+  .nav-item[data-current] > .nav-link::after { width: 100%; }
+
+  /* Dropdown desktop */
+  .nav-dropdown {
+    position: absolute; top: 100%; left: 0; padding-top: var(--s-2); width: 14rem;
+    opacity: 0; transform: translateY(-6px); visibility: hidden;
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { opacity: 1; transform: none; visibility: visible; }
+  .nav-dropdown ul {
+    background: rgb(255 255 255 / 0.96); backdrop-filter: blur(14px);
+    border: 1px solid var(--c-border); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    padding: var(--s-3) 0; overflow: hidden;
+  }
+  .nav-dropdown a { display: block; padding: 0.625rem 1rem; font-size: 0.875rem; color: var(--c-muted); transition: color 0.2s, background 0.2s; }
+  .nav-dropdown a:hover { color: #0369a1; background: linear-gradient(to right, #eff6ff, #fffbeb); text-decoration: none; }
+
+  /* Tombol hamburger */
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-sm); color: var(--c-muted); }
+  .menu-toggle:hover { background: #f1f5f9; color: var(--c-sky); }
+
+  /* Panel menu mobile */
+  .menu-mobile {
+    position: fixed; top: var(--header-h); bottom: 0; right: 0; z-index: 130;
+    width: min(19rem, 88vw); padding: var(--s-4);
+    background: #fff; box-shadow: -12px 0 40px rgb(7 13 36 / 0.18);
+    display: flex; flex-direction: column; gap: var(--s-4);
+    /* visibility (bukan transform) supaya panel di luar layar TIDAK membesarkan
+       scrollWidth halaman — ini yang bikin horizontal scroll di mobile. */
+    visibility: hidden; transform: translateX(12px); opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s, visibility 0.3s;
+    overflow-y: auto;
+  }
+  .menu-mobile.is-open { visibility: visible; transform: none; opacity: 1; }
+  .menu-mobile__head { display: flex; align-items: center; justify-content: space-between; }
+  .menu-close { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-sm); color: var(--c-muted); }
+  .menu-close:hover { background: #f1f5f9; color: var(--c-sky); }
+  .menu-mobile__list { display: flex; flex-direction: column; }
+  .menu-link { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) 0; font-size: var(--fs-base); font-weight: 500; color: var(--c-text-strong); border-bottom: 1px solid var(--c-border); }
+  .menu-link:hover { color: var(--c-sky); text-decoration: none; }
+  .menu-link--sub { font-size: var(--fs-sm); color: var(--c-muted); border-bottom: 0; padding: var(--s-2) 0 var(--s-2) var(--s-4); }
+  .menu-link--parent { cursor: pointer; list-style: none; }
+  .menu-link--parent::-webkit-details-marker { display: none; }
+  .menu-group[open] .menu-link--parent svg { transform: rotate(180deg); }
+  .menu-sub { padding-left: var(--s-2); }
+  .menu-mobile__foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--s-2); }
+  .menu-mobile__foot .btn { width: 100%; }
+
+  .menu-scrim { position: fixed; inset: var(--header-h) 0 0 0; z-index: 120; background: rgb(7 13 36 / 0.45); backdrop-filter: blur(2px); opacity: 0; transition: opacity 0.25s; }
+  .menu-scrim.is-open { opacity: 1; }
+  .menu-scrim[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-mobile, .menu-scrim, .nav-link::after, .caret, .nav-dropdown { transition: none; }
+  }
+</style>
+
+<script>
+  // Header: shadow saat scroll + buka/tutup menu mobile (tanpa JS error kalau elemen tidak ada).
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const openBtn = document.querySelector('[data-menu-open]');
+  const closeBtn = document.querySelector('[data-menu-close]');
+  const panel = document.querySelector('[data-menu]');
+  const scrim = document.querySelector('[data-menu-scrim]');
+
+  function setMenu(open: boolean) {
+    if (!panel || !scrim || !openBtn) return;
+    panel.classList.toggle('is-open', open);
+    panel.hidden = !open;
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    scrim.classList.toggle('is-open', open);
+    scrim.hidden = !open;
+    openBtn.setAttribute('aria-expanded', String(open));
+    // Scroll-lock dengan overflow: clip (BUKAN hidden). hidden membuat body jadi scroll
+    // container; di halaman tinggi, anak position:fixed (panel menu) ikut ter-clip dan
+    // link di dalamnya tidak bisa diklik. clip mengunci scroll tanpa efek itu.
+    document.body.style.overflowY = open ? 'clip' : '';
+    document.body.style.overflowX = open ? 'clip' : '';
+    if (open) closeBtn?.focus(); else openBtn.focus();
+  }
+
+  openBtn?.addEventListener('click', () => setMenu(true));
+  closeBtn?.addEventListener('click', () => setMenu(false));
+  scrim?.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false); });
+  panel?.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  // Tandai link nav yang sedang aktif berdasarkan path saat ini.
+  try {
+    const here = new URL(location.href).pathname.replace(/\/$/, '');
+    document.querySelectorAll<HTMLAnchorElement>('.nav-desktop a[href], .menu-mobile a[href]').forEach((a) => {
+      const p = new URL(a.href, location.href).pathname.replace(/\/$/, '');
+      if (p && (here.endsWith(p) || p.endsWith(here))) a.setAttribute('aria-current', 'page');
+    });
+  } catch { /* no-op */ }
+</script>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import fasilitas from '../data/fasilitas.json';
+import { url } from '../lib/url.js';
+
+// Gambar fasilitas PPM yang tersedia (semua .webp, sudah dikompres).
+const galeriFasilitas = [
+  { img: 'images/foto/asrama-putra.webp', alt: 'Asrama putra', label: 'Asrama Putra' },
+  { img: 'images/foto/asrama-putri.webp', alt: 'Asrama putri', label: 'Asrama Putri' },
+  { img: 'images/foto/masjid.webp', alt: 'Masjid pondok', label: 'Masjid' },
+  { img: 'images/foto/mushala-putri.webp', alt: 'Mushala putri', label: 'Mushala Putri' },
+  { img: 'images/foto/aula.webp', alt: 'Aula pertemuan', label: 'Aula' },
+  { img: 'images/foto/perpustakaan.webp', alt: 'Perpustakaan', label: 'Perpustakaan' },
+  { img: 'images/foto/lab-komputer.webp', alt: 'Lab komputer', label: 'Lab Komputer' },
+  { img: 'images/foto/lab-kimia.webp', alt: 'Lab kimia', label: 'Lab Sains' },
+  { img: 'images/foto/lapangan-olahraga.webp', alt: 'Lapangan olahraga', label: 'Lapangan' },
+];
+---
+
+<BaseLayout
+  judul="Fasilitas"
+  deskripsi="Fasilitas PPM Subulussalam: asrama terpisah, masjid, mushala, aula, perpustakaan, lab komputer dan sains, kantin, area pertanian, hingga lapangan olahraga."
+>
+  <PageHero
+    eyebrow="Sarana Prasarana"
+    judul="Fasilitas Pendidikan"
+    deskripsi="Seluruh fasilitas dikelola untuk mendukung kegiatan belajar, ibadah, dan pengasuhan harian santri — siap pakai dan terawat."
+    gambar={url('images/foto/kampus-2.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Fasilitas' },
+    ]}
+  />
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="01" label="Sarana" judul="Daftar" judulAksen="fasilitas" deskripsi="Sepuluh fasilitas utama yang menopang aktivitas akademik dan kepondokan." />
+      <ul class="fas__grid">
+        {fasilitas.map((f, i) => (
+          <li class="fas__item labs-rise" style={`--delay: ${i * 80}ms`}>
+            <span class="fas__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="fas__nama">{f.nama}</h3>
+              <p class="fas__teks">{f.teks}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <Gallery judul="Suasana Fasilitas" items={galeriFasilitas} cellClass="labs-rise" />
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+
+  .fas__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  @media (min-width: 640px) { .fas__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .fas__grid { grid-template-columns: repeat(3, 1fr); } }
+  .fas__item { display: flex; gap: var(--s-4); padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); transition: border-color 0.2s, transform 0.2s; }
+  .fas__item:hover { border-color: #bae6fd; transform: translateY(-2px); }
+  .fas__no { font-size: 0.8125rem; font-weight: 800; color: var(--c-sky); padding-top: 0.15rem; }
+  .fas__nama { font-size: var(--fs-base); font-weight: 700; margin: 0 0 var(--s-2); }
+  .fas__teks { margin: 0; font-size: 0.8125rem; color: var(--c-muted); line-height: 1.65; }
+</style>

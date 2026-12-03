@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Table from '../components/ui/Table.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import akademik from '../data/akademik.json';
+import { url } from '../lib/url.js';
+
+// Ringkasan jenjang dalam bentuk tabel (dibaca dari akademik.json, bukan teks tertulis).
+const barisJenjang = akademik.jenjang.map((j) => [j.nama, j.usia, j.target, j.ket]);
+---
+
+<BaseLayout
+  judul="Jenjang Pendidikan"
+  deskripsi="Jenjang pendidikan PPM Subulussalam: Madrasah Tsanawiyah (MTs), Madrasah Aliyah (MA), dan program MA Plus Takhasus — dengan target hafalan 3 hingga 30 juz."
+>
+  <PageHero
+    eyebrow="Madrasah"
+    judul="Jenjang Pendidikan"
+    deskripsi="Tiga jenjang yang terhubung: lulusan MA siap melanjutkan ke PTN favorit, kampus internasional, atau membuka usaha mandiri."
+    gambar={url('images/foto/kampus-2.webp')}
+    breadcrumb={[
+      { label: 'Beranda', href: '' },
+      { label: 'Jenjang Pendidikan' },
+    ]}
+  />
+
+  {akademik.jenjang.map((j, i) => (
+    <section class:list={['jenjang labs-rise', i % 2 === 1 && 'jenjang--alt']} style={`--delay: ${i * 120}ms`}>
+      <div class="container-custom jenjang__inner">
+        <div class="jenjang__kiri">
+          <span class="jenjang__label">Jenjang {i + 1}</span>
+          <h2 class="jenjang__nama">{j.nama}</h2>
+          <p class="jenjang__ket">{j.ket}</p>
+          {j.href && <a class="btn btn--outline" href={url(j.href)}>Selengkapnya <span aria-hidden="true">→</span></a>}
+        </div>
+        <dl class="jenjang__fakta">
+          <div><dt>Usia / Kelas</dt><dd>{j.usia}</dd></div>
+          <div><dt>Target Tahfidz</dt><dd>{j.target}</dd></div>
+        </dl>
+      </div>
+    </section>
+  ))}
+
+  <section>
+    <div class="container-custom">
+      <SectionHead nomor="04" label="Ringkasan" judul="Perbandingan" judulAksen="jenjang" />
+      <Table
+        judul="Perbandingan Jenjang Pendidikan"
+        deskripsi="Tiga jenjang dengan target hafalan dan fokus akademik berbeda."
+        kolom={['Jenjang', 'Usia/Kelas', 'Target Tahfidz', 'Catatan']}
+        baris={barisJenjang}
+      />
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  section { padding: var(--s-16) var(--s-4); }
+  section:nth-of-type(even) { background: var(--c-surface); }
+  .jenjang--alt { background: var(--c-surface); }
+  .jenjang__inner { display: grid; gap: var(--s-8); align-items: center; }
+  @media (min-width: 1024px) { .jenjang__inner { grid-template-columns: 1fr 0.9fr; gap: var(--s-14); } }
+  .jenjang__label { display: inline-block; padding: 0.15rem 0.65rem; border-radius: var(--radius-pill); background: var(--c-sky-3); color: var(--c-navy); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .jenjang__nama { font-size: var(--fs-2xl); font-weight: 800; letter-spacing: -0.02em; margin: var(--s-4) 0 var(--s-4); color: var(--c-navy); }
+  .jenjang__ket { color: var(--c-muted); line-height: 1.8; max-width: 34rem; margin: 0 0 var(--s-6); }
+  .jenjang__fakta { display: grid; gap: var(--s-4); margin: 0; }
+  .jenjang__fakta > div { display: flex; justify-content: space-between; gap: var(--s-6); padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); }
+  .jenjang__fakta dt { font-size: 0.8125rem; color: var(--c-muted); }
+  .jenjang__fakta dd { margin: 0; font-weight: 700; color: var(--c-navy); text-align: right; font-size: 0.9375rem; }
+</style>
