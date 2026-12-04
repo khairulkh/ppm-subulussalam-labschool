@@ -1,0 +1,23 @@
+[
+  {
+    "nama": "Wali Santri Putra",
+    "asal": "Padang",
+    "foto": "images/foto/rutin-halaqah.webp",
+    "isi": "Yang paling kami cari bukan nilanya saja, tapi pembinaan akhlak. Di sini anak kami belajar shalat berjamaah, disiplin, dan mulai berani tampil pidato bahasa Inggris. Laporannya transparan, jadi kami tenang.",
+    "rating": 5
+  },
+  {
+    "nama": "Wali Santri Putri",
+    "asal": "Bukittinggi",
+    "foto": "images/foto/rutin-tahfidz.webp",
+    "isi": "Anak saya masuk dengan bacaan Al-Qur'an yang masih terbata-bata. Setahun kemudian ia sudah hafal 5 juz dan menghafal materi ulangan tanpa harus didesak. Ustadz-ustadznya sabar dan komunikatif.",
+    "rating": 5
+  },
+  {
+    "nama": "Orang Tua Alumni",
+    "asal": "Pariaman",
+    "foto": "images/foto/wisuda-tahfidz.webp",
+    "isi": "Sekolah di sini menuntut disiplin, tapi niatnya benar-benar untuk kesiapan anak. Putri saya lulus masuk universitas negeri favorit. Kompetisi bidang olahraga yang sering dimenangkan anak-anak membuktikan binaannya konsisten.",
+    "rating": 5
+  }
+]

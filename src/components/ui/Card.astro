@@ -9,11 +9,12 @@ interface Props {
   gambarAlt?: string;
   meta?: string;
   ikon?: string;
+  ariaLabel?: string;
   panel?: boolean;
   class?: string;
   style?: string;
 }
-const { href, judul, ringkasan, gambar, gambarAlt = '', meta, ikon, panel = false, class: className = '', style = '' } = Astro.props;
+const { href, judul, ringkasan, gambar, gambarAlt = '', meta, ikon, ariaLabel, panel = false, class: className = '', style = '' } = Astro.props;
 ---
 
 <article class:list={['card', panel && 'card--panel', className]} style={style}>
@@ -32,7 +33,7 @@ const { href, judul, ringkasan, gambar, gambarAlt = '', meta, ikon, panel = fals
     <h3 class="card__title">{judul}</h3>
     {ringkasan && <p class="card__text">{ringkasan}</p>}
   </div>
-  {href && <a class="link-cover" href={url(href)} aria-label={judul}></a>}
+  {href && <a class="link-cover" href={url(href)} aria-label={ariaLabel ?? `Buka: ${judul}`}></a>}
 </article>
 
 <style>

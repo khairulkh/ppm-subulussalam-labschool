@@ -1,20 +1,20 @@
 [
   {
-    "judul": "Kepesantrenan & Pengasuhan",
-    "teks": "Tahsin & Tahfiz Qur'an (Target 3–30 Juz), Santri Mandiri, Imam Muda (Public Speaking), Organisasi & Kepemimpinan, Khidmatul Ummah, Entrepreneurship.",
-    "href": "program-unggulan/",
+    "judul": "Kepondokan (Diniyah)",
+    "teks": "Tahsin & tahfidz 3–30 juz, kitab kuning, bahasa Arab, pembinaan ibadah dan akhlak.",
+    "href": "kepondokan/",
     "ikon": "book"
   },
   {
-    "judul": "Madrasah (Akademik Sekolah)",
-    "teks": "Matrikulasi Santri Baru, Bahasa Arab & Inggris (Bilingual), Bimbel UTBK/PT, Santri 4.0 Melek Digital, Subulussalam Excellence Kompetisi.",
+    "judul": "Madrasah (Akademik)",
+    "teks": "Kurikulum nasional MTs & MA, matrikulasi santri baru, bimbel UTBK, kelas olimpiade.",
     "href": "akademik/",
     "ikon": "school"
   },
   {
-    "judul": "Lingkungan Pondok",
-    "teks": "Asrama nyaman, masjid luas, ruang ibadah 300+ jama'ah, tanah wakaf yang aman dan hijau untuk tumbuh santri.",
-    "href": "kepondokan/",
-    "ikon": "pondok"
+    "judul": "Life Skill",
+    "teks": "Kewirausahaan, kuliner, literasi digital, public speaking (Imam Muda), kepemimpinan organisasi.",
+    "href": "program-unggulan/",
+    "ikon": "compass"
   }
 ]

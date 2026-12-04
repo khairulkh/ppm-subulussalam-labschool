@@ -2,25 +2,31 @@
   {
     "waktu": "03.50 – 04.30",
     "nama": "Bangun & Tahajjud",
-    "cat": "Sholat tahajjud berjama'ah, wird, doa.",
+    "cat": "Sholat tahajjud berjamaah, wird, doa.",
     "fase": "ibadah"
   },
   {
     "waktu": "04.30 – 05.15",
-    "nama": "Shubuh & Muraja'ah",
-    "cat": "Berjama'ah di masjid, muraja'ah hafalan.",
+    "nama": "Shubuh & Murajaah",
+    "cat": "Berjamaah di masjid, murajaah hafalan.",
     "fase": "ibadah"
   },
   {
     "waktu": "05.15 – 06.30",
     "nama": "Tahfidz Pagi",
-    "cat": "Hafalan baru & menargetkan target hafalan.",
+    "cat": "Setoran hafalan baru sesuai target.",
     "fase": "ibadah"
   },
   {
     "waktu": "06.30 – 07.30",
     "nama": "Sarapan & Persiapan",
     "cat": "Menuju sekolah madrasah.",
+    "fase": "belajar"
+  },
+  {
+    "waktu": "07.30 – 08.00",
+    "nama": "Apel Pagi & Persiapan Kelas",
+    "cat": "Apel pagi dan persiapan pembelajaran.",
     "fase": "belajar"
   },
   {
@@ -67,7 +73,7 @@
   },
   {
     "waktu": "20.30 – 21.30",
-    "nama": "Isya & Muroja'ah",
+    "nama": "Isya & Murajaah",
     "cat": "Hafalan sebelum tidur.",
     "fase": "ibadah"
   },

@@ -1,5 +1,5 @@
 ---
-// Marquee: teks berjalan horizontal secepat scroll (infinite, scroll-linked)
+// Marquee: teks berjalan horizontal lambat (infinite, scroll-linked)
 // Dipakai di BaseLayout di bawah header
 import { url } from '../lib/url.js';
 interface Props {
@@ -8,18 +8,19 @@ interface Props {
   paused?: boolean;
 }
 const {
-  text = 'PONDOK MODERN SUBULUSSALAM  ·  TAHFIDZ 3–30 JUZ  ·  BILINGUAL ARAB & INGGRIS  ·  KURIKULUM DINIYAH & AKADEMIK  ·  KE PONDOKAN MODERN  ·  PRESTASI NASIONAL  ·  ',
+  text = 'MADANI, BERPRESTASI, MANDIRI  ·  TAHFIDZ 3–30 JUZ  ·  BILINGUAL ARAB & INGGRIS  ·  KURIKULUM DINIYAH & AKADEMIK  ·  KEPONDOKAN MODERN  ·  ',
   speed = 1,
   paused = false,
 } = Astro.props;
-// Duplicate text untuk seamless loop
-const fullText = text.repeat(8);
+// Teks asli cukup 1x untuk screen reader; salinan (aria-hidden) hanya untuk loop visual.
+const real = `<span class="marquee__text">${text}</span>`;
+const filler = text.repeat(8);
 ---
 
 <div class="marquee" data-marquee data-speed={speed} data-paused={paused}>
-  <div class="marquee__track" aria-hidden="true">{fullText}</div>
-  <!-- Duplicate untuk seamless loop -->
-  <div class="marquee__track" aria-hidden="true">{fullText}</div>
+  <div class="marquee__track" set:html={real} />
+  <!-- Salinan visual untuk seamless loop: disembunyikan dari screen reader -->
+  <div class="marquee__track" aria-hidden="true">{filler}</div>
 </div>
 
 <style>
@@ -35,19 +36,17 @@ const fullText = text.repeat(8);
   .marquee__track {
     display: inline-flex;
     align-items: center;
-    padding: var(--s-3) 0;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    will-change: transform;
-    animation: marquee var(--marquee-dur, 20s) linear infinite;
+    animation: marquee var(--marquee-dur, 55s) linear infinite;
   }
-  .marquee__track + .marquee__track { margin-left: -2px; }
+  /* Track pertama rata kiri; salinan menyambung tanpa jeda */
+  .marquee__track + .marquee__track {
+    margin-left: -0.06em;
+  }
   @keyframes marquee {
     from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
+    to   { transform: translateX(-100%); }
   }
+  /* Kecepatan pelan: 40–60s per loop (ditentukan scroll-linked di script) */
   @media (prefers-reduced-motion: reduce) {
     .marquee__track { animation: none; }
   }
@@ -55,15 +54,15 @@ const fullText = text.repeat(8);
 
 <script>
   // Scroll-linked speed: cepat scroll = durasi pendek (cepat bergerak)
-  // baseDur = 20s default, min 4s, max 60s
+  // baseDur = 55s default (pelan), min 40s, max 60s
   (function () {
     var marquee = document.querySelector('[data-marquee]');
     if (!marquee) return;
     var track = marquee.querySelector('.marquee__track');
     if (!track) return;
     var baseSpeed = parseFloat(marquee.dataset.speed || '1');
-    var baseDur = 20000 / baseSpeed; // ms
-    var minDur = 4000;
+    var baseDur = 55000 / baseSpeed; // ms
+    var minDur = 40000;
     var maxDur = 60000;
     var lastScrollY = window.scrollY;
     var lastTime = performance.now();
@@ -78,7 +77,7 @@ const fullText = text.repeat(8);
       // velocity px/ms
       var velocity = deltaT > 0 ? deltaY / deltaT : 0;
       // Map velocity ke durasi: velocity 0 -> baseDur, velocity tinggi -> minDur
-      var targetDur = Math.max(minDur, Math.min(maxDur, baseDur / (1 + velocity * 15)));
+      var targetDur = Math.max(minDur, Math.min(maxDur, baseDur / (1 + velocity * 2)));
       // Smooth interpolate
       currentDur += (targetDur - currentDur) * 0.15;
       track.style.animationDuration = currentDur + 'ms';

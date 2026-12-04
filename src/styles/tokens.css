@@ -10,6 +10,18 @@
   --c-sky-2: #38bdf8;       /* teks terang di atas gelap */
   --c-sky-3: #bae6fd;       /* teks redup di atas gelap */
   --c-amber: #f59e0b;       /* aksen sekunder (hover footer, eta) */
+  /* Emas sesuai audit: tombol primer, angka, garis nilai (kontras >= 4.5:1 vs navy) */
+  --c-gold: #c9a24a;
+  --c-gold-strong: #b8903b;
+  --c-gold-soft: #e6cf94;   /* tagline, fokus */
+  /* Aksen emas di section TERANG: teks/aksen lolos AA.
+     Kontras terverifikasi 2026-12-04: gold-ink vs putih 5.66:1, vs #f1f5f9 5.17:1 */
+  --c-gold-ink: #7d641b;
+  /* Emas untuk garis non-teks (batas kartu, garis aksen): >= 3:1 vs surface = 3.13:1 */
+  --c-gold-line: #a8862f;
+  --c-emerald: #0f7a5c;     /* aksen islami, badge, tombol sekunder */
+  --c-line: #e7e3d8;        /* garis hangat */
+  --c-surface-warm: #faf8f3;
   --c-primary: var(--c-sky);
   --c-primary-strong: #0c4a8f;
 
@@ -28,8 +40,9 @@
   --c-on-dark-dim: #93c5fd;
 
   /* Tipografi */
-  --font-sans: "Plus Jakarta Sans", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-sans);
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-arab: "Amiri", "Times New Roman", serif;
   --fs-sm: 0.875rem;
   --fs-xs: 0.75rem;
   --fs-base: 1rem;

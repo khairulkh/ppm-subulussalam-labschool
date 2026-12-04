@@ -16,7 +16,7 @@ body {
   overflow-x: hidden;  /* tameng terakhir: animasi gambar tidak boleh memunculkan scroll horizontal */
 }
 img, svg, video, iframe { display: block; max-width: 100%; height: auto; }  /* cegah overflow mobile */
-/* Gambar yang diberi width attr tetap responsif di mobile (kelas PPM: prioritas tinggi). */
+/* Gambar yang diberi width attr tetap responsif di mobile (kelas pondok: prioritas tinggi). */
 img[width]:not(.hero__img):not(.card__img) { width: auto; max-width: 100%; }
 a { color: var(--c-sky); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -111,6 +111,11 @@ svg { flex-shrink: 0; }
 .btn--sky:hover { background: #0369a1; }
 .btn--amber { background: var(--c-amber); color: #1f2937; }
 .btn--amber:hover { background: #d97706; }
+/* Tombol primer emas (token audit): latar --c-gold, teks navy (kontras >= 4.5:1) */
+.btn--gold { background: var(--c-gold); color: var(--c-navy); }
+.btn--gold:hover { background: var(--c-gold-strong); }
+.btn--emerald { background: var(--c-emerald); color: #fff; }
+.btn--emerald:hover { background: #0b5f48; }
 .btn--outline { background: transparent; color: var(--c-text-strong); border-color: var(--c-slate); }
 .btn--outline:hover { background: var(--c-surface); }
 .btn--sm { padding: var(--s-2) var(--s-4); font-size: var(--fs-xs); }

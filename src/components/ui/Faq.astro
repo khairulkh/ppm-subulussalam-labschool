@@ -1,21 +1,26 @@
 ---
 // FAQ akordeon tanpa JavaScript: <details>. Bisa diklik keyboard, dan jalan tanpa JS.
+// Bisa dipakai untuk satu item (tanya/jawab) atau banyak item sekaligus (items[]).
 interface Props {
-  tanya: string;
-  jawab: string;
+  tanya?: string;
+  jawab?: string;
+  items?: { q: string; a: string }[];
   class?: string;
   style?: string;
 }
-const { tanya, jawab, class: className = '', style = '' } = Astro.props;
+const { tanya, jawab, items, class: className = '', style = '' } = Astro.props;
+const daftar = items ?? (tanya ? [{ q: tanya, a: jawab ?? '' }] : []);
 ---
 
-<details class={`faq ${className}`} style={style}>
-  <summary class="faq__q">
-    <span>{tanya}</span>
-    <span class="faq__icon" aria-hidden="true"></span>
-  </summary>
-  <div class="faq__a"><p>{jawab}</p></div>
-</details>
+{daftar.map((f) => (
+  <details class={`faq ${className}`} style={style}>
+    <summary class="faq__q">
+      <span>{f.q}</span>
+      <span class="faq__icon" aria-hidden="true"></span>
+    </summary>
+    <div class="faq__a"><p>{f.a}</p></div>
+  </details>
+))}
 
 <style>
   .faq { border-bottom: 1px solid var(--c-border); }

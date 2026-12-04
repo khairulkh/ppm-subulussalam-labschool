@@ -1,12 +1,8 @@
 [
-  { "judul": "Terpadu Diniyah, Akademik, Life Skill", "teks": "Kurikulum terpadu 3 pilar: keagamaan, sekolah formal, dan keterampilan hidup." },
-  { "judul": "Penguatan Tauhid & Akhlak Karimah", "teks": "Pendidikan karakter berbasis tauhidullah dan teladan Rasulullah ﷺ." },
-  { "judul": "Tahfidzul Qur'an + Pemahaman Teks", "teks": "Target 3 Juz (MTs) hingga 30 Juz (MA Takhasus) dengan pemahaman makna." },
-  { "judul": "Pembelajaran Berbasis Karakter & Keteladanan", "teks": "Metode uswatun hasanah: guru sebagai teladan, bukan sekadar instruktur." },
-  { "judul": "Kurikulum Bilingual Arab & Inggris", "teks": "Pembelajaran bahasa intensif untuk persiapan global & pesantren modern." },
-  { "judul": "Pembinaan Kepemimpinan & Organisasi", "teks": "OSIS, MPM, Rohis, Pramuka, Paskibraka — pelatihan kepemimpinan nyata." },
-  { "judul": "Pendidikan Kemandirian & Kewirausahaan", "teks": "Life Skill praktik: pertanian, kuliner, digital, craft — hasil dijual real." },
-  { "judul": "Evaluasi Menyeluruh (Ilmu, Akhlak, Amal)", "teks": "Sistem penilaian holistik: nilai raport + akhlak + ibadah + aktivitas." },
-  { "judul": "Integrasi Kurikulum Nasional, Salafi, Modern", "teks": "Kurikulum Merdeka + kitab kuning + metode modern (PBL, STEAM, digital)." },
-  { "judul": "Rutinitas Harian Terstruktur", "teks": "Disiplin waktu 03.50–22.00: ibadah, tahfidz, sekolah, ekstrakurikuler, konseling." }
+  { "judul": "Penguatan Tauhid & Akhlak Karimah", "teks": "Pendidikan karakter berlandaskan tauhid dan keteladanan Rasulullah ﷺ." },
+  { "judul": "Guru sebagai Teladan", "teks": "Metode uswatun hasanah: guru hadir sebagai panutan, bukan sekadar pengajar." },
+  { "judul": "Tahfidz dengan Pemahaman", "teks": "Target 3 juz (MTs) hingga 30 juz (MA Takhasus), disertai pemahaman makna." },
+  { "judul": "Bilingual Arab & Inggris", "teks": "Pembelajaran bahasa intensif sebagai bekal studi lanjut dan pergaulan global." },
+  { "judul": "Kepemimpinan & Organisasi", "teks": "OSIS, MPM, Rohis, Pramuka, Paskibraka — latihan memimpin secara nyata." },
+  { "judul": "Life Skill & Kewirausahaan", "teks": "Kuliner, agrobisnis hidroponik, dan literasi digital untuk kemandirian setelah lulus." }
 ]

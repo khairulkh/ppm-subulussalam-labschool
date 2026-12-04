@@ -1,5 +1,5 @@
 {
-  "sekilas": "PPM Subulussalam memadukan Kurikulum Merdeka + penguatan STEAM + persiapan UTBK/PT & Olimpiade untuk jenjang MTs dan MA, dengan muatan kepondokan sebagai ciri khas pesantren modern.",
+  "sekilas": "Pondok Pesantren Modern Subulussalam memadukan Kurikulum Merdeka + penguatan STEAM + persiapan UTBK/PT & Olimpiade untuk jenjang MTs dan MA, dengan muatan kepondokan sebagai ciri khas pesantren modern.",
   "landasan": [
     {
       "judul": "Kurikulum Merdeka",
@@ -45,7 +45,7 @@
     {
       "blok": "Blok 1: Qur'an & Hadits (Inti Utama)",
       "butir": [
-        { "nama": "Tahfidzul Qur'an", "ket": "MTs: target 3 Juz (minimal), berkelanjutan dari Juz 30, 29, 28 · MA: target 4 Juz + Khataman 30 Juz · MA Plus/Takhasus: 10–30 Juz" },
+        { "nama": "Tahfidzul Qur'an", "ket": "MTs: target 3 Juz (minimal), berkelanjutan dari Juz 30, 29, 28 · MA: target 4 Juz + Khataman 30 Juz · MA/Takhasus: 10–30 Juz" },
         { "nama": "Ilmu Al-Qur'an & Hadits", "ket": "Tafsir tematik, musthalah hadits, dan aplikasi kehidupan" }
       ]
     },
@@ -79,13 +79,13 @@
       "ket": "Asrama putra dan putri terpisah, pengawasan ustadz/ah 24 jam."
     },
     {
-      "nama": "Madrasah Aliyah (MA)",
+      "nama": "MA (MA)",
       "usia": "Kelas 10–12",
       "target": "Hafalan 4 Juz + Khataman 30 Juz",
       "ket": "Peminatan IPS/IPA, persiapan UTBK, bimbel intensif."
     },
     {
-      "nama": "MA Plus / Takhasus",
+      "nama": "MA / Takhasus",
       "usia": "Program khusus",
       "target": "Hafalan 10–30 Juz",
       "ket": "Kelas takhasus bagi santri berkecepatan hafalan di atas rata-rata."

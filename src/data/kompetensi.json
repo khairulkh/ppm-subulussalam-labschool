@@ -1,9 +1,9 @@
 {
-  "sekilas": "Enam kompetensi inti dibawa setiap lulusan PPM Subulussalam ke kehidupan selanjutnya — bukan hanya nilai rapor, tetapi kemampuan nyata untuk melanjutkan studi, bekerja, dan berkontribusi.",
+  "sekilas": "Enam kompetensi inti dibawa setiap lulusan Pondok Pesantren Modern Subulussalam ke kehidupan selanjutnya — bukan hanya nilai rapor, tetapi kemampuan nyata untuk melanjutkan studi, bekerja, dan berkontribusi.",
   "kompetensi": [
     {
       "nama": "Spiritual",
-      "judul": "Religius & Rabbani",
+      "judul": "Religius & madani",
       "poin": [
         "Menghafal 30 juz Al-Qur'an (MA) / 15 juz (MTs) dengan tajwid benar",
         "Menjelaskan nilai-nilai tauhid, ibadah, dan akhlak Islam",
@@ -64,9 +64,9 @@
   ],
   "profilIdeal": {
     "judul": "Profil Ideal Lulusan",
-    "teks": "Santri PPM Subulussalam: Rabbani (taqwa), Mandiri (life skill, wirausaha, tanggung jawab), Berprestasi (akademik, olahraga, seni, keagamaan), berjiwa sosial, tegas berpendapat, dan lolos PTN atau usaha mandiri.",
+    "teks": "Santri Pondok Pesantren Modern Subulussalam: Madani (taqwa), Mandiri (life skill, wirausaha, tanggung jawab), Berprestasi (akademik, olahraga, seni, keagamaan), berjiwa sosial, tegas berpendapat, dan lolos PTN atau usaha mandiri.",
     "poin": [
-      { "nama": "Rabbani", "ket": "Bertauhid & berakhlak" },
+      { "nama": "madani", "ket": "Bertauhid & berakhlak" },
       { "nama": "Mandiri", "ket": "Skill & usaha" },
       { "nama": "Berprestasi", "ket": "Akademik & medali" },
       { "nama": "Berjiwa sosial", "ket": "Peduli masyarakat" }

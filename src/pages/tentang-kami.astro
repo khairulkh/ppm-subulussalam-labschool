@@ -23,7 +23,7 @@ const direktur = pimpinan[1];
 
   <section class="sambutan" id="sambutan">
     <div class="container-custom">
-      <SectionHead nomor="01" label="Sambutan" judul="Kata Pimpinan" judulAksen="PPM Subulussalam" />
+      <SectionHead nomor="01" label="Sambutan" judul="Kata Pimpinan" judulAksen="Pondok Pesantren Modern Subulussalam" />
 
       <div class="sambutan__list">
         {pimpinan.map((p, i) => (
@@ -45,10 +45,10 @@ const direktur = pimpinan[1];
 
   <section class="visi" id="visi-misi">
     <div class="container-custom">
-      <SectionHead nomor="02" label="Arah Pendidikan" judul="Visi & Misi" judulAksen="PPM Subulussalam" />
+      <SectionHead nomor="02" label="Arah Pendidikan" judul="Visi & Misi" judulAksen="Pondok Pesantren Modern Subulussalam" />
       <Prose>
         <h2>{profil.visi}</h2>
-        <p>Visi ini tercermin dalam tiga pilar utama yang menjadi identitas setiap santri PPM Subulussalam:</p>
+        <p>Visi ini tercermin dalam tiga pilar utama yang menjadi identitas setiap santri Pondok Pesantren Modern Subulussalam:</p>
         <ul>
           {profil.pilar.map((p) => <li><strong>{p.nama}</strong> — {p.teks}</li>)}
         </ul>
@@ -87,7 +87,7 @@ const direktur = pimpinan[1];
 
   <section class="sejarah" id="sejarah">
     <div class="container-custom">
-      <SectionHead nomor="05" label="Perjalanan" judul="Sejarah Singkat" judulAksen="PPM Subulussalam" deskripsi="Semua bermula dari mushala kecil dan halaqah anak-anak kampung di sebuah lembah minoritas." />
+      <SectionHead nomor="05" label="Perjalanan" judul="Sejarah Singkat" judulAksen="Pondok Pesantren Modern Subulussalam" deskripsi="Semua bermula dari mushala kecil dan halaqah anak-anak kampung di sebuah lembah minoritas." />
       <Prose lebarkah="lebar">
         <p>{profil.sejarah.singkat}</p>
       </Prose>

@@ -16,7 +16,7 @@
     "children": [
       { "label": "Kurikulum Akademik", "href": "akademik/" },
       { "label": "Kurikulum Kepondokan", "href": "kepondokan/" },
-      { "label": "Madrasah Aliyah", "href": "madrasah/" },
+      { "label": "MA", "href": "madrasah/" },
       { "label": "Makna Santri", "href": "makna-santri/" },
       { "label": "Kompetensi Lulusan", "href": "kompetensi-lulusan/" }
     ]
@@ -27,21 +27,24 @@
     "children": [
       { "label": "Program Unggulan", "href": "program-unggulan/" },
       { "label": "Keunggulan", "href": "keunggulan/" },
+      { "label": "Fasilitas", "href": "fasilitas/" },
       { "label": "Kegiatan Harian", "href": "kegiatan-harian/" },
-      { "label": "Ekstrakurikuler", "href": "ekstrakurikuler/" }
+      { "label": "Ekstrakurikuler", "href": "ekstrakurikuler/" },
+      { "label": "Galeri", "href": "galeri/" }
     ]
   },
   {
-    "label": "PPDB",
+    "label": "Prestasi",
+    "href": "prestasi/"
+  },
+  {
+    "label": "PSB",
     "href": "penerimaan-santri-baru/",
     "children": [
-      { "label": "Informasi PPDB", "href": "penerimaan-santri-baru/" },
+      { "label": "Informasi PSB", "href": "penerimaan-santri-baru/" },
       { "label": "Syarat & Ketentuan", "href": "syarat/" },
       { "label": "Form Pendaftaran", "href": "form-pendaftaran/" }
     ]
   },
-  { "label": "Prestasi", "href": "prestasi/" },
-  { "label": "Galeri", "href": "galeri/" },
-  { "label": "Berita", "href": "berita/" },
   { "label": "Kontak", "href": "hubungi-kami/" }
 ]

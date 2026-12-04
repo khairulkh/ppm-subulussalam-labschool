@@ -18,14 +18,14 @@ const waLink = site.waLink || '#';
  */
 ---
 
-<BaseLayout judul="Form Pendaftaran" deskripsi="Formulir pendaftaran santri baru PPM Subulussalam. Data yang diisi disusun menjadi pesan WhatsApp resmi ke sekretariat.">
+<BaseLayout judul="Form Pendaftaran" deskripsi="Formulir pendaftaran santri baru Pondok Pesantren Modern Subulussalam. Data yang diisi disusun menjadi pesan WhatsApp resmi ke sekretariat.">
   <PageHero
-    eyebrow="PPDB"
+    eyebrow="PSB"
     judul="Form Pendaftaran"
     deskripsi="Lengkapi data calon santri dan wali. Setelah selesai, pesan tersusun otomatis dan terkirim ke WhatsApp sekretariat — tanpa menunggu konfirmasi email."
     breadcrumb={[
       { label: 'Beranda', href: '' },
-      { label: 'PPDB' },
+      { label: 'PSB' },
       { label: 'Form Pendaftaran' },
     ]}
   />
@@ -66,8 +66,8 @@ const waLink = site.waLink || '#';
               <select id="jenjang" name="jenjang" required>
                 <option value="">Pilih</option>
                 <option>Madrasah Tsanawiyah (MTs)</option>
-                <option>Madrasah Aliyah (MA)</option>
-                <option>MA Plus / Takhasus</option>
+                <option>MA (MA)</option>
+                <option>MA / Takhasus</option>
               </select>
             </div>
           </div>
@@ -141,7 +141,7 @@ const waLink = site.waLink || '#';
           <li>Dokumen pendaftaran (akta, KK/KTP, rapor, foto, surat sehat) diserahkan saat kunjungan ke pondok.</li>
           <li>Informasi lengkap alur ada di halaman Penerimaan Santri Baru.</li>
         </ol>
-        <a class="btn btn--outline" href={url('penerimaan-santri-baru/')}>Lihat Alur PPDB</a>
+        <a class="btn btn--outline" href={url('penerimaan-santri-baru/')}>Lihat Alur PSB</a>
       </aside>
     </div>
   </section>
@@ -171,7 +171,7 @@ const waLink = site.waLink || '#';
           .filter(Boolean);
 
         var pesan =
-          'Assalamualaikum, saya ingin mendaftarkan santri baru di PPM Subulussalam.%0A' +
+          'Assalamualaikum, saya ingin mendaftarkan santri baru di Pondok Pesantren Modern Subulussalam.%0A' +
           baris.join('%0A') +
           (kosong.length ? '%0A(' + kosong.length + ' kolom wajib belum diisi — saya lengkapi via chat)' : '');
 

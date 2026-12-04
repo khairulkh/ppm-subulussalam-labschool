@@ -81,8 +81,29 @@ hanya dibaca — tidak dimodifikasi, tetap bisa dibandingkan/dibatalkan.
   (diam = translateX −467px, di luar kartu), lift + ikon naik saat hover, gradient ambang
   bawah `.card`/`.feature` + `:focus-within` untuk aksesibilitas keyboard.
 
+## Perbaikan bug render (4 Desember 2026)
+
+Audit konten beranda (audit.txt revisi-2) menemukan 3 bug render nyata, kini sudah diperbaiki:
+
+1. **`Faq.astro` tidak bisa memakai `items[]`** — komponen hanya menerima prop tunggal
+   `tanya`/`jawab`, sementara 3 halaman (`index`, `hubungi-kami`,
+   `penerimaan-santri-baru`) memanggil `<Faq items={faq} />`. Akibatnya section 09 FAQ
+   di beranda **kosong total** (0 `<details>`). Komponen kini menerima `items[]` dan
+   kembali kompatible dengan pemakaian tunggal. Terverifikasi: beranda 5 pertanyaan,
+   PSB 4, Hubungi Kami 3.
+2. **`momen.json` salah nama field** — data pakai `jam`/`nama`, template `index.astro`
+   membaca `m.waktu`/`m.cat` → meta momen di section 03 dirender "· " (kosong).
+   Data disamakan menjadi `waktu`/`nama`/`cat` beserta deskripsi singkat.
+3. **Copy PSB salah jenjang** — "Seluruh jenjang MTs, MA, dan MA berasrama" (MA dobel)
+   dan stat "Jenjang terbuka: MTs, MA, MA". Sudah menjadi "MA Takhasus" (3 jenjang:
+   MTs, MA, MA Takhasus) sesuai data alur & deskripsi halaman.
+
+Build `npm run build` exit 0 (24 halaman, termasuk 3 halaman rute baru) dan render
+diverifikasi langsung di `dist/` dengan grep — bukan asumsi.
+
 ## 3 langkah berikutnya
 1. Konfirmasi ke user: nama resmi PPM digital vs "Logo Labschool" yang dipakai sekarang
 2. Putuskan `hero-loop.mp4`: kompres + masukkan, atau halaman tanpa video
-3. Push ke remote `khairulkh/smp-labschool-jakarta` di branch baru (bukan force push)
-   — dan buat `build.mjs` jika diperlukan alur CI
+3. Push ke remote `khairulkh/ppm-subulussalam-labschool` (branch baru, bukan force push)
+   — dan buat `build.mjs` jika diperlukan alur CI. Catatan: baris di "Celah" masih menyebut remote lama
+   `khairulkh/smp-labschool-jakarta`, perlu dibetulkan juga.

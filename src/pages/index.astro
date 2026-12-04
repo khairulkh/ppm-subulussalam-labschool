@@ -5,84 +5,73 @@ import SectionHead from '../components/ui/SectionHead.astro';
 import Feature from '../components/ui/Feature.astro';
 import Card from '../components/ui/Card.astro';
 import Stat from '../components/ui/Stat.astro';
-import Ikon from '../components/ui/Ikon.astro';
+import Faq from '../components/ui/Faq.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import site from '../data/site.json';
-import navigasi from '../data/navigation.json';
 import program from '../data/program.json';
 import keunggulan from '../data/keunggulan.json';
-import kegiatan from '../data/kegiatan.json';
+import momen from '../data/momen.json';
 import fasilitas from '../data/fasilitas.json';
 import prestasi from '../data/prestasi.json';
+import testimoni from '../data/testimoni.json';
 import pimpinan from '../data/pimpinan.json';
+import faq from '../data/faq.json';
 import { url } from '../lib/url.js';
-
-const tahun = new Date().getFullYear();
 ---
 
 <BaseLayout title="Beranda">
   <Hero
-    eyebrow="Pondok Modern · Subulussalam, Sumatera Barat"
+    eyebrow="Padang Pariaman, Sumatera Barat"
     judulA="Pondok Pesantren Modern"
     judulB="Subulussalam"
-    subjudul="Belajar, Beribadah, Berprestasi."
-    deskripsi="Terpadu kurikulum diniyah, akademik, dan life skill. Tahfidz 3–30 Juz, bilingual Arab & Inggris, dalam lingkungan pondok yang aman, hijau, dan penuh teladan."
+    subjudul="Madani, Berprestasi, Mandiri."
+    deskripsi="Kurikulum terpadu diniyah, akademik, dan life skill. Target hafalan 3–30 juz, bilingual Arab & Inggris, dalam lingkungan pondok yang aman, hijau, dan penuh teladan."
     gambar="images/foto/hero-kampus.webp"
     gambarAlt="Area masjid dan lingkungan Pondok Pesantren Modern Subulussalam"
     video="video/hero-loop.mp4"
     videoPoster="images/hero-poster.webp"
-    ctaLabel="Daftar Online"
-    ctaHref="form-pendaftaran/"
-    cta2Label="Konsultasi WhatsApp"
+    ctaLabel="Daftar Sekarang"
+    ctaHref="penerimaan-santri-baru/"
+    cta2Label="Tanya via WhatsApp"
     cta2Href={site.waLink}
     stats={[
-      { angka: '350+', label: 'Santri aktif MI, MTs & MA' },
-      { angka: '3–30', label: 'Juz target hafalan' },
-      { angka: '60+', label: 'Ustadz & guru' },
+      { angka: '350+', label: 'Santri MTs & MA' },
+      { angka: '60+', label: 'Ustadz & Guru' },
+      { angka: '30 Juz', label: 'Target Hafalan Tertinggi' },
     ]}
     chips={['Terakreditasi', 'Berizin Kemenag', 'Bilingual Arab & Inggris']}
   />
 
-  <!-- Agenda & Kegiatan Harian: timeline rutinitas 03.50–22.00 -->
-  <section class="section section--navy" id="kegiatan-harian">
-    <div class="container-custom">
-      <SectionHead
-        label="Rutinitas Santri"
-        judul="Kegiatan Harian Terstruktur di Pondok"
-        judulAksen="03.50 – 22.00"
-        deskripsi="Hari santri PPM Subulussalam penuh ibadah, tahfidz, sekolah, ekstrakurikuler, dan konseling — disiplin waktu yang membentuk mandiri dan berkarakter."
-        ctaLabel="Lihat detail kegiatan"
-        ctaHref="kegiatan-harian/"
-      />
-      <div class="agenda">
-        {kegiatan.map((k) => (
-          <article class="agenda__item">
-            <span class="agenda__time">{k.waktu}</span>
-            <span class="agenda__dot" aria-hidden="true"></span>
-            <div class="agenda__body">
-              <h3 class="agenda__name">{k.nama}</h3>
-              <p class="agenda__cat">{k.cat}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+  <!-- 01 · Trust bar: pengganti section "Angka Kami" -->
+  <section class="trust-bar" aria-label="Rekam jejak Pondok Pesantren Modern Subulussalam">
+    <div class="container-custom pad-x trust-bar__inner">
+      {[
+        { ikon: 'shield-check', teks: 'Terakreditasi A' },
+        { ikon: 'award', teks: 'Berizin Kemenag RI' },
+        { ikon: 'languages', teks: 'Bilingual Arab & Inggris' },
+        { ikon: 'trophy', teks: '15+ Prestasi 2024–2025' },
+      ].map((t) => (
+        <p class="trust-bar__item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
+          {t.teks}
+        </p>
+      ))}
     </div>
   </section>
 
-  <!-- Program: 3 pilar besar PPM -->
+  <!-- 01 · Pilar Pendidikan -->
   <section class="section section--alt" id="program">
     <div class="container-custom">
       <SectionHead
         nomor="01"
         label="Program"
-        judul="Tiga Pilar Pendidikan Kami"
-        judulAksen="Terpadu"
-        deskripsi="Kepesantrenan, madrasah, dan lingkungan pondok tumbuh bersama. Santri lulus tidak hanya cerdas, tapi berakhlak dan mandiri."
+        judul="Tiga Pilar Pendidikan"
+        judulAksen="Kami"
+        deskripsi="Diniyah, akademik, dan life skill tumbuh bersama. Santri lulus tidak hanya cerdas, tapi berakhlak dan mandiri."
       />
       <div class="grid grid-3">
         {program.map((p, i) => (
           <div class="progcard labs-rise" style={`--delay: ${i * 100}ms`}>
-            <span class="progcard__icon"><Ikon nama={p.ikon} /></span>
             <h3 class="progcard__title">{p.judul}</h3>
             <p class="progcard__text">{p.teks}</p>
             <a class="progcard__link" href={url(p.href)}>
@@ -95,49 +84,113 @@ const tahun = new Date().getFullYear();
     </div>
   </section>
 
-  <!-- Keunggulan: grid 10 poin, 2 kolom -->
+  <!-- 02 · Keunggulan: tiga kata tagline jadi judul kolom -->
   <section class="section" id="keunggulan">
     <div class="container-custom">
       <SectionHead
         nomor="02"
-        label="Kenapa PPM Subulussalam"
-        judul="Keunggulan yang Membentuk"
-        judulAksen="Generasi Mandiri"
-        deskripsi="Sepuluh keunggulan terintegrasi — dari tauhid hingga kewirausahaan — membuat santri sakinah, cakap, dan siap menghadapi masa depan."
+        label="Keunggulan"
+        judul="Madani, Berprestasi,"
+        judulAksen="Mandiri"
+        deskripsi="Tiga arah pembinaan yang saling menopang: ibadah dan akhlak, capaian yang dibuktikan, dan keterampilan hidup mandiri."
         ctaLabel="Semua keunggulan"
         ctaHref="keunggulan/"
       />
-      <div class="grid grid-2 gap-4">
-        {keunggulan.slice(0, 6).map((k, i) => (
-          <Feature judul={k.judul} teks={k.teks} href="keunggulan/" linkLabel="Lihat keunggulan" class="labs-rise" style={`--delay: ${i * 100}ms`} />
+      <div class="kolom-nilai">
+        {[
+          {
+            nomor: '01',
+            nama: 'Madani',
+            definisi: 'Beradab, berakhlak, dan berlandaskan tauhid.',
+            aksen: 'emerald',
+            kartu: [
+              { judul: 'Penguatan Tauhid & Akhlak Karimah', teks: 'Pendidikan karakter berlandaskan tauhid dan keteladanan Rasulullah ﷺ.' },
+              { judul: 'Guru sebagai Teladan', teks: 'Metode uswatun hasanah: guru hadir sebagai panutan, bukan sekadar pengajar.' },
+            ],
+          },
+          {
+            nomor: '02',
+            nama: 'Berprestasi',
+            definisi: "Unggul dalam Al-Qur'an, ilmu, dan bahasa.",
+            aksen: 'gold',
+            kartu: [
+              { judul: 'Tahfidz dengan Pemahaman', teks: 'Target 3 juz (MTs) hingga 30 juz (MA Takhasus), disertai pemahaman makna.' },
+              { judul: 'Bilingual Arab & Inggris', teks: 'Pembelajaran bahasa intensif sebagai bekal studi lanjut dan pergaulan global.' },
+            ],
+          },
+          {
+            nomor: '03',
+            nama: 'Mandiri',
+            definisi: 'Siap memimpin diri dan orang lain.',
+            aksen: 'navy',
+            kartu: [
+              { judul: 'Kepemimpinan & Organisasi', teks: 'OSIS, MPM, Rohis, Pramuka, Paskibraka — latihan memimpin secara nyata.' },
+              { judul: 'Life Skill & Kewirausahaan', teks: 'Kuliner, agrobisnis hidroponik, dan literasi digital untuk kemandirian setelah lulus.' },
+            ],
+          },
+        ].map((k, i) => (
+          <article class="nilai labs-rise" style={{ '--delay': `${i * 120}ms` }} data-aksen={k.aksen}>
+            <span class="nilai__nomor" aria-hidden="true">{k.nomor}</span>
+            <h3 class="nilai__nama">{k.nama}</h3>
+            <span class="nilai__garis" aria-hidden="true"></span>
+            <p class="nilai__definisi">{k.definisi}</p>
+            <ul class="nilai__list">
+              {k.kartu.map((kk) => (
+                <li class="nilai__kartu">
+                  <h4 class="nilai__kartu-judul">{kk.judul}</h4>
+                  <p class="nilai__kartu-teks">{kk.teks}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
         ))}
       </div>
+      <p class="section-cta">
+        <a class="btn btn--amber" href="keunggulan/">
+          Lihat semua keunggulan
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </a>
+      </p>
     </div>
   </section>
 
-  <!-- Dampak / Statistik santri -->
-  <section class="section section--navy" id="dampak">
-    <div class="container-custom">
-      <SectionHead
-        label="Angka Kami"
-        judul="Pribadi Pondok dalam Angka"
-        judulAksen="terverifikasi"
-        deskripsi="Kami tumbuh dengan skala sehat, bukan besar-ketumbuhan. Fokus pada mutu pembinaan setiap santri."
-      />
-      <dl class="grid grid-4">
-        <Stat angka="350+" label="Santri aktif seluruh jenjang" class="labs-rise" style="--delay: 0ms" />
-        <Stat angka="60+" label="Ustadz & guru pengajar" class="labs-rise" style="--delay: 100ms" />
-        <Stat angka="30" label="Juz target hafalan tertinggi" class="labs-rise" style="--delay: 200ms" />
-        <Stat angka="15+" label="Prestasi akademik & non-akademik (2024–2025)" class="labs-rise" style="--delay: 300ms" />
-      </dl>
-    </div>
-  </section>
-
-  <!-- Fasilitas -->
-  <section class="section section--alt" id="fasilitas">
+  <!-- 03 · Sehari di Pondok -->
+  <section class="section section--navy" id="kegiatan-harian">
     <div class="container-custom">
       <SectionHead
         nomor="03"
+        label="Rutinitas Santri"
+        judul="Sehari di"
+        judulAksen="Pondok"
+        deskripsi="Lima momen yang membentuk hari santri — dari tahiyatul malam sampai malam penuh bimbingan."
+        ctaLabel="Lihat detail kegiatan"
+        ctaHref="kegiatan-harian/"
+      />
+      <ol class="momen">
+        {momen.map((m, i) => (
+          <li class="momen__item labs-rise" style={`--delay: ${i * 90}ms`}>
+            <span class="momen__no">{String(i + 1).padStart(2, '0')}</span>
+            <div class="momen__body">
+              <h3 class="momen__nama">{m.nama}</h3>
+              <p class="momen__meta">{m.waktu} · {m.cat}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="section-cta">
+        <a class="btn btn--white" href="kegiatan-harian/">
+          Lihat jadwal lengkap
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 · Fasilitas -->
+  <section class="section section--alt" id="fasilitas">
+    <div class="container-custom">
+      <SectionHead
+        nomor="04"
         label="Fasilitas"
         judul="Lingkungan Aman, Nyaman,"
         judulAksen="dan Terpadu"
@@ -153,15 +206,15 @@ const tahun = new Date().getFullYear();
     </div>
   </section>
 
-  <!-- Prestasi terbaru -->
+  <!-- 05 · Prestasi -->
   <section class="section" id="prestasi">
     <div class="container-custom">
       <SectionHead
-        nomor="04"
+        nomor="05"
         label="Prestasi"
-        judul="Santri Kami Berprestasi"
-        judulAksen="2024–2025"
-        deskripsi="Medali nasional & internasional, di bidang akademik, Qur'an, olahraga, dan kepemimpinan."
+        judul="Santri Kami"
+        judulAksen="Berprestasi"
+        deskripsi="Capaian terbaru di tingkat kabupaten, provinsi, nasional, hingga internasional."
         ctaLabel="Semua prestasi"
         ctaHref="prestasi/"
       />
@@ -169,9 +222,10 @@ const tahun = new Date().getFullYear();
         {prestasi.slice(0, 6).map((p, i) => (
           <Card
             judul={p.nama}
-            meta={`${p.kelompok} · ${p.tahun}`}
-            ringkasan={`Tingkat: ${p.tingkat}`}
+            meta={`${p.tingkat} · ${p.tahun}`}
+            ringkasan={p.kelompok}
             href="prestasi/"
+            ariaLabel={`Detail prestasi: ${p.nama}`}
             class="labs-rise"
             style={`--delay: ${i * 100}ms`}
           />
@@ -180,15 +234,48 @@ const tahun = new Date().getFullYear();
     </div>
   </section>
 
-  <!-- Sambutan -->
-  <section class="section section--alt" id="sambutan">
+  <!-- 06 · Kata Wali Santri -->
+  <section class="section section--alt" id="testimoni">
     <div class="container-custom">
       <SectionHead
-        nomor="05"
+        nomor="06"
+        label="Testimoni"
+        judul="Kata"
+        judulAksen="Wali Santri"
+        deskripsi="Yang dirasakan keluarga yang sudah menitipkan anak-anaknya di sini."
+      />
+      <div class="grid grid-3">
+        {testimoni.map((t, i) => (
+          <figure class="testi labs-rise" style={`--delay: ${i * 100}ms`}>
+            <div class="testi__stars" aria-label="Penilaian 5 dari 5" aria-hidden="false">
+              {Array.from({ length: t.rating }).map(() => (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" /></svg>
+              ))}
+            </div>
+            <blockquote class="testi__isi"><p>{t.isi}</p></blockquote>
+            <figcaption class="testi__who">
+              <img src={url(t.foto)} alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <span>
+                <strong>{t.nama}</strong>
+                <span class="testi__asal">{t.asal}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="testi__note">* Nama disingkat untuk menjaga privasi keluarga santri.</p>
+    </div>
+  </section>
+
+  <!-- 07 · Pesan Pimpinan -->
+  <section class="section" id="sambutan">
+    <div class="container-custom">
+      <SectionHead
+        nomor="07"
         label="Sambutan"
         judul="Kata Pengantar"
         judulAksen="Pimpinan Pondok"
-        deskripsi="Dua pemimpin yayasan dan pondok membagikan arah dan harapan bagi keluarga PPM Subulussalam."
+        deskripsi="Dua pemimpin yayasan dan pondok membagikan arah dan harapan bagi keluarga Pondok Pesantren Modern Subulussalam."
         ctaLabel="Tentang kami"
         ctaHref="tentang-kami/"
       />
@@ -202,7 +289,7 @@ const tahun = new Date().getFullYear();
               <p>{p.kutipan}</p>
             </blockquote>
             <figcaption class="sambut__who">
-              <span class="sambut__name">{p.nama}</span>
+              <cite class="sambut__name"><strong>{p.nama}</strong></cite>
               <span class="sambut__jab">{p.jabatan}</span>
             </figcaption>
           </article>
@@ -211,14 +298,14 @@ const tahun = new Date().getFullYear();
     </div>
   </section>
 
-  <!-- Galeri preview -->
-  <section class="section" id="galeri">
+  <!-- 08 · Galeri -->
+  <section class="section section--alt" id="galeri">
     <div class="container-custom">
       <SectionHead
-        nomor="06"
+        nomor="08"
         label="Galeri"
         judul="Momen di"
-        judulAksen="PPM Subulussalam"
+        judulAksen="Pondok"
         deskripsi="Suasana tahfidz, sekolah, asrama, dan kegiatan santri hari-hari."
         ctaLabel="Buka galeri"
         ctaHref="galeri/"
@@ -230,9 +317,29 @@ const tahun = new Date().getFullYear();
           { img: 'images/arsip/praktik-kulinari.webp', alt: 'Praktik life skill kuliner santri', label: 'Life Skill Kuliner' },
           { img: 'images/arsip/kegiatan-upacara.webp', alt: 'Upacara bendera di lingkungan pondok', label: 'Upacara Bendera' },
         ].map((g, i) => (
-          <Card judul={g.label} gambar={g.img} gambarAlt={g.alt} href="galeri/" class="labs-rise" style={`--delay: ${i * 100}ms`} />
+          <Card judul={g.label} gambar={g.img} gambarAlt={g.alt} href="galeri/" ariaLabel={`Buka galeri foto: ${g.label}`} class="labs-rise" style={`--delay: ${i * 100}ms`} />
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- 09 · Pertanyaan Umum -->
+  <section class="section" id="faq">
+    <div class="container-custom faq-wrap">
+      <SectionHead
+        nomor="09"
+        label="FAQ"
+        judul="Pertanyaan"
+        judulAksen="Umum"
+        deskripsi="Hal yang paling sering ditanyakan orang tua sebelum mendaftarkan santri."
+      />
+      <Faq items={faq} />
+      <p class="section-cta">
+        <a class="btn btn--amber" href="penerimaan-santri-baru/">
+          Isi Formulir Pendaftaran
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </a>
+      </p>
     </div>
   </section>
 
@@ -240,42 +347,81 @@ const tahun = new Date().getFullYear();
 </BaseLayout>
 
 <style>
-  /* Agenda / timeline */
-  .agenda { position: relative; display: grid; gap: 1px; }
-  @media (min-width: 768px) { .agenda { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1280px) { .agenda { grid-template-columns: 1fr 1fr 1fr; } }
-  .agenda__item { position: relative; display: flex; gap: 1rem; padding: 1.25rem 1rem; border-top: 1px solid rgb(255 255 255 / 0.1); align-items: flex-start; }
-  .agenda__item:hover { background: rgb(255 255 255 / 0.03); }
-  .agenda__time { font-size: 0.875rem; font-weight: 700; color: var(--c-sky-2); white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
-  .agenda__dot { position: relative; flex-shrink: 0; width: 11px; height: 11px; border-radius: 99px; background: var(--c-navy); border: 2px solid var(--c-sky); margin-top: 5px; }
-  .agenda__name { font-size: var(--fs-base); font-weight: 600; margin: 0 0 0.25rem; }
-  .agenda__cat { font-size: 0.875rem; color: rgb(224 242 254 / 0.7); margin: 0; }
+  /* Trust bar */
+  .trust-bar { background: var(--c-surface, #f8fafc); border-block: 1px solid var(--c-border, #e2e8f0); }
+  .trust-bar__inner { padding-block: 1rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+  .trust-bar__item { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--c-text-strong, #0f172a); }
+  .trust-bar__item svg { color: var(--c-amber, #f59e0b); }
+
+  .section-cta { margin-top: 2.5rem; text-align: center; }
+  .mt-8 { margin-top: 2.5rem; }
+
+  /* Kolom nilai (Madani / Berprestasi / Mandiri) sesuai audit: nomor kecil + nama besar
+     + garis aksen 40px + definisi 15px + kartu isi */
+  .kolom-nilai { display: grid; gap: 1.25rem; }
+  @media (min-width: 768px) { .kolom-nilai { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+  .nilai { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 2rem 1.75rem; border-radius: var(--radius-lg, 1.25rem); border: 1px solid var(--c-border, #e2e8f0); background: var(--c-bg, #fff); transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .nilai:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg, 0 10px 30px rgb(15 23 42 / .08)); }
+  .nilai[data-aksen="emerald"] { border-top: 3px solid var(--c-emerald, #059669); }
+  .nilai[data-aksen="gold"] { border-top: 3px solid var(--c-gold-line, #a8862f); }
+  .nilai[data-aksen="navy"] { border-top: 3px solid var(--c-navy, #0f172a); }
+  .nilai[data-aksen="emerald"]:hover { border-color: var(--c-emerald, #059669); }
+  .nilai[data-aksen="gold"]:hover { border-color: var(--c-gold-line, #a8862f); }
+  .nilai[data-aksen="navy"]:hover { border-color: var(--c-navy, #0f172a); }
+  .nilai__nomor { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.16em; color: var(--c-muted, #475569); }
+  .nilai__nama { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; letter-spacing: -0.02em; margin: 0; color: var(--c-text-strong, #0f172a); }
+  .nilai__garis { display: block; width: 40px; height: 3px; border-radius: 99px; background: var(--c-gold-line, #a8862f); }
+  .nilai__definisi { font-size: 0.9375rem; font-weight: 600; line-height: 1.6; color: var(--c-text-strong, #0f172a); margin: 0 0 0.5rem; }
+  .nilai__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .nilai__kartu { padding: 1rem 1.125rem; border-radius: var(--radius, 0.75rem); background: var(--c-surface, #f1f5f9); }
+  .nilai__kartu-judul { font-size: 0.9375rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--c-text-strong, #0f172a); }
+  .nilai__kartu-teks { font-size: 0.8125rem; line-height: 1.65; color: var(--c-muted, #475569); margin: 0; }
+  .nilai:hover { border-color: var(--c-gold-line, #a8862f); }
+  .nilai:focus-within { outline: 2px solid var(--c-gold, #c9a24a); outline-offset: 2px; }
+
+  /* Momen harian */
+  .momen { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  @media (min-width: 768px) { .momen { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1280px) { .momen { grid-template-columns: repeat(5, 1fr); } }
+  .momen__item { display: flex; gap: 1rem; padding: 1.5rem 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .momen__item:hover { background: rgb(255 255 255 / 0.04); }
+  .momen__no { font-size: 1.75rem; font-weight: 800; color: var(--c-amber, #f59e0b); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .momen__nama { font-size: var(--fs-base, 1rem); font-weight: 600; margin: 0 0 0.375rem; color: #fff; }
+  .momen__meta { font-size: 0.875rem; color: rgb(224 242 254 / 0.7); margin: 0; font-variant-numeric: tabular-nums; }
+
+  /* Testimoni */
+  .testi { position: relative; display: flex; flex-direction: column; gap: 1rem; margin: 0; padding: 1.75rem; border-radius: var(--radius-lg, 1.25rem); border: 1px solid var(--c-border, #e2e8f0); background: var(--c-bg, #fff); }
+  .testi__stars { display: flex; gap: 0.25rem; color: var(--c-amber, #f59e0b); }
+  .testi__isi { margin: 0; font-size: var(--fs-sm, 0.9375rem); line-height: 1.8; color: var(--c-text-strong, #0f172a); }
+  .testi__who { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 0.5rem; }
+  .testi__who img { width: 2.75rem; height: 2.75rem; border-radius: 99px; object-fit: cover; background: var(--c-surface, #f1f5f9); }
+  .testi__who strong { display: block; font-size: var(--fs-sm, 0.9375rem); color: var(--c-text-strong, #0f172a); }
+  .testi__asal { font-size: 0.8125rem; color: var(--c-muted, #475569); }
+  .testi__note { margin: 1.5rem 0 0; font-size: 0.8125rem; color: var(--c-muted, #475569); }
+
+  .faq-wrap { max-width: 46rem; }
 
   /* Kartu program besar */
-  .progcard { position: relative; overflow: hidden; padding: 2rem; border-radius: var(--radius-lg); background: var(--c-bg); border: 1px solid var(--c-border); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
-  .progcard:hover, .progcard:focus-within { border-color: #bae6fd; transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-  /* Sheen: sapuan cahaya halus sekali lewat (kanan ke kiri) saat card di-hover/fokus. */
+  .progcard { position: relative; overflow: hidden; padding: 2rem; border-radius: var(--radius-lg, 1.25rem); background: var(--c-bg, #fff); border: 1px solid var(--c-border, #e2e8f0); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+  .progcard:hover, .progcard:focus-within { border-color: #bae6fd; transform: translateY(-3px); box-shadow: var(--shadow-lg, 0 10px 30px rgb(15 23 42 / 0.08)); }
   .progcard::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
   .progcard:hover::before, .progcard:focus-within::before { animation: progSheen 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
   .progcard > * { position: relative; z-index: 1; }
-  .progcard__icon { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: var(--radius); background: linear-gradient(135deg, var(--c-navy), #0c4a8f); color: #fff; margin-bottom: 1.25rem; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .progcard:hover .progcard__icon { transform: translateY(-3px) scale(1.06); }
-  @keyframes progSheen { to { transform: translateX(110%); } }
-  @media (prefers-reduced-motion: reduce) { .progcard::before { animation: none; } }
-  .progcard__icon :global(svg) { width: 24px; height: 24px; }
-  .progcard__title { font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.75rem; }
-  .progcard__text { color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.7; margin-bottom: 1.25rem; }
-  .progcard__link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--c-sky); }
+  .progcard__title { font-size: var(--fs-xl, 1.25rem); font-weight: 700; margin-bottom: 0.75rem; }
+  .progcard__text { color: var(--c-muted, #475569); font-size: var(--fs-sm, 0.9375rem); line-height: 1.75; margin-bottom: 1.25rem; }
+  .progcard__link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--c-amber, #f59e0b); }
   .progcard__link:hover { text-decoration: none; }
   .progcard__link svg { transition: transform 0.2s; }
   .progcard__link:hover svg { transform: translateX(3px); }
+  @keyframes progSheen { to { transform: translateX(110%); } }
+  @media (prefers-reduced-motion: reduce) { .progcard::before { animation: none; } }
 
   /* Sambutan */
-  .sambut { position: relative; padding: 2rem; border-radius: var(--radius-lg); background: var(--c-bg); border: 1px solid var(--c-border); display: flex; flex-direction: column; gap: 1.25rem; }
-  .sambut__portrait { width: 6rem; height: 6rem; border-radius: var(--radius-lg); overflow: hidden; background: var(--c-surface); flex-shrink: 0; }
+  .sambut { position: relative; padding: 2rem; border-radius: var(--radius-lg, 1.25rem); background: var(--c-bg, #fff); border: 1px solid var(--c-border, #e2e8f0); display: flex; flex-direction: column; gap: 1.25rem; }
+  .sambut__portrait { width: 6rem; height: 6rem; border-radius: var(--radius-lg, 1.25rem); overflow: hidden; background: var(--c-surface, #f1f5f9); flex-shrink: 0; }
   .sambut__portrait img { width: 100%; height: 100%; object-fit: cover; }
-  .sambut__quote { position: relative; margin: 0; padding-left: 1.5rem; border-left: 3px solid var(--c-amber); font-size: var(--fs-base); line-height: 1.7; color: var(--c-text-strong); font-weight: 500; }
+  .sambut__quote { position: relative; margin: 0; padding-left: 1.5rem; border-left: 3px solid var(--c-amber, #f59e0b); font-size: var(--fs-base, 1rem); line-height: 1.75; color: var(--c-text-strong, #0f172a); font-weight: 500; }
   .sambut__who { display: flex; flex-direction: column; gap: 0.25rem; }
-  .sambut__name { font-weight: 700; font-size: var(--fs-lg); }
-  .sambut__jab { font-size: 0.875rem; color: var(--c-muted); }
+  .sambut__name { font-weight: 700; font-size: var(--fs-lg, 1.125rem); font-style: normal; }
+  .sambut__jab { font-size: 0.875rem; color: var(--c-muted, #475569); }
 </style>

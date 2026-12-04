@@ -21,10 +21,10 @@ interface Props {
   chips?: string[];
 }
 const {
-  eyebrow = 'Pondok Modern · Subulussalam, Sumatera Barat',
+  eyebrow = 'Padang Pariaman, Sumatera Barat',
   judulA = 'Pondok Pesantren Modern',
   judulB = 'Subulussalam',
-  subjudul = 'Belajar, Beribadah, Berprestasi.',
+  subjudul = 'Madani, Berprestasi, Mandiri.',
   deskripsi,
   gambar,
   gambarAlt,
@@ -44,24 +44,34 @@ const {
     <!-- Autoplay asli butuh izin browser? Tidak: autoplay diizinkan asal muted+playsinline.
          Gambar jadi poster + fallback kalau video gagal dimuat, jadi tak ada kotak kosong. -->
     {video ? (
-      <video
+          <video
+            class="hero__img"
+            data-parallax
+            src={url(video)}
+            poster={videoPoster ? url(videoPoster) : url(gambar)}
+            autoplay
+            muted
+            playsinline
+            loop
+            preload="metadata"
+            disablepictureinpicture
+            width="1280"
+            height="720"
+            aria-hidden="true"
+          />
+    ) : (
+      <img
         class="hero__img"
         data-parallax
-        src={url(video)}
-        poster={videoPoster ? url(videoPoster) : url(gambar)}
+        src={url(gambar)}
+        srcset={`${url(gambar.replace('.webp', '-800.webp'))} 800w, ${url(gambar.replace('.webp', '-1200.webp'))} 1200w, ${url(gambar)} 1600w`}
+        sizes="(max-width: 639px) 100vw, (max-width: 1279px) 100vw, 1600px"
         alt={gambarAlt}
-        autoplay
-        muted
-        playsinline
-        loop
-        preload="metadata"
-        disablepictureinpicture
-        width="1280"
-        height="720"
-        aria-label={gambarAlt}
+        decoding="async"
+        fetchpriority="high"
+        width="1600"
+        height="1067"
       />
-    ) : (
-      <img class="hero__img" data-parallax src={url(gambar)} alt={gambarAlt} decoding="async" fetchpriority="high" width="1600" height="1067" />
     )}
   </div>
   <div class="hero__fade" aria-hidden="true"></div>
@@ -73,7 +83,7 @@ const {
         <span class="hero__dot"></span>{eyebrow}
       </p>
       <h1 class="hero__title">
-        <span class="hero__title-a">{judulA}</span>
+        <span class="hero__title-a">{judulA}</span>{' '}
         <span class="hero__title-b">{judulB}</span>
       </h1>
       <p class="hero__sub">{subjudul}</p>
@@ -107,6 +117,22 @@ const {
     </div>
   </div>
 </section>
+
+<script>
+  /* Hormati prefers-reduced-motion: hentikan video hero supaya poster tetap terlihat
+    (video tanpa teks, aria-hidden, jadi hentikan tidak memutuskan informasi). */
+  (function () {
+    var v = document.querySelector('video.hero__img');
+    if (!v) return;
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var sync = function () {
+      try { if (mq.matches) { v.pause(); v.currentTime = 0; } else if (v.paused) v.play(); } catch (e) {}
+    };
+    sync();
+    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', sync);
+    else if (typeof mq.addListener === 'function') mq.addListener(sync);
+  })();
+</script>
 
 <style>
   .hero { position: relative; overflow: hidden; background: var(--c-navy); color: var(--c-on-dark); }
@@ -157,6 +183,17 @@ const {
   .hero__content > * {
     animation: heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
   }
+  /* Video: hentikan & tampilkan poster saat pengguna utamakan minimalisir gerak */
+  .hero__img {
+    transition: filter 0.4s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    video.hero__img {
+      background-image: none;
+    }
+    .hero__img { animation: none; }
+  }
+
   .hero__eyebrow { --delay: 80ms; }
   .hero__title { --delay: 200ms; }
   .hero__sub { --delay: 340ms; }

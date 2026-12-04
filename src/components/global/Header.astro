@@ -2,13 +2,13 @@
 import site from '../../data/site.json';
 import navigasi from '../../data/navigation.json';
 import { url } from '../../lib/url.js';
+import Logo from '../ui/Logo.astro';
 ---
 
 <header class="site-header" data-header>
   <nav class="container-custom header-inner" aria-label="Menu utama">
-    <a class="logo" href={url('')} aria-label={`${site.nama} — beranda`}>
-      <img src={url('images/logo.svg')} alt={`Logo ${site.nama}`} width="128" height="36" />
-    </a>
+    <Logo href="" varian="header" />
+    <Logo href="" varian="header-mobile" />
 
     <!-- Navigasi desktop -->
     <ul class="nav-desktop only-desktop">
@@ -92,10 +92,7 @@ import { url } from '../../lib/url.js';
   .site-header.is-scrolled { box-shadow: 0 10px 34px rgb(7 13 36 / 0.14); }
   .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
 
-  .logo { display: inline-flex; align-items: center; transition: transform 0.25s; }
-  .logo:hover { transform: scale(1.04); text-decoration: none; }
-  .logo img { height: 32px; width: auto; object-fit: contain; }
-  @media (min-width: 640px) { .logo img { height: 34px; } }
+  /* Style logo ada di komponen Logo.astro (svg/webp real, varian per penempatan) */
 
   /* Nav desktop */
   .nav-desktop { display: flex; align-items: center; gap: 1.75rem; }

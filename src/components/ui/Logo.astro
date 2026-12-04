@@ -1,0 +1,43 @@
+---
+/*
+  Lockup logo REAL Pondok Pesantren Modern Subulussalam (bukan teks buatan).
+  Pemilihan bentuk file per penempatan:
+   - 'header' (desktop): logo HORIZONTAL pendukung_1 (1612x524) — 1 baris padat,
+     mata terbaca logo + nama tanpa makan tinggi header. Paling eye-catching.
+   - 'header-mobile': logo UTAMA (vertikal, transparan) — tinggi header masih nyaman
+     karena tinggi gambar dibatasi .header__logo max-height 44px.
+   - 'footer': logo UTAMA — vertikal, cocok di kolom identitas footer gelap.
+   - 'og'/'kartu': logo UTAMA — bentuk stand-alone untuk share & kartu.
+  Ganti file asli di repo/logo/, lalu jalankan perintah optimasi (lihat README).
+*/
+interface Props {
+  href?: string;
+  varian?: 'header' | 'header-mobile' | 'footer';
+}
+const { href = '', varian = 'header' } = Astro.props;
+const { url } = await import('../../lib/url.js');
+const imgSrc =
+  varian === 'header' ? url('images/brand/logo-horizontal.webp') : url('images/brand/logo-utama.webp');
+const imgW = varian === 'header' ? 900 : 480;
+const imgH = varian === 'header' ? 295 : 552;
+const imgAlt = 'Logo Pondok Pesantren Modern Subulussalam';
+---
+
+<a class={`logo logo--${varian}`} href={url(href)} aria-label={`Pondok Pesantren Modern Subulussalam — ${varian === 'footer' ? 'ke atas halaman' : 'beranda'}`}>
+  <img src={imgSrc} alt={imgAlt} width={imgW} height={imgH} decoding="async" fetchpriority={varian === 'header' ? 'high' : 'auto'} />
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; text-decoration: none; flex: 0 0 auto; }
+  .logo img { display: block; height: auto; }
+  .logo--header img { width: clamp(140px, 17vw, 190px); max-height: calc(var(--header-h) - 1.25rem); }
+  .logo--header-mobile img { width: 108px; }
+  .logo--header-mobile { max-height: calc(var(--header-h) - 1.25rem); align-items: center; }
+  .logo--footer img { width: 128px; }
+  @media (max-width: 767px) {
+    .logo--header { display: none; }
+  }
+  @media (min-width: 768px) {
+    .logo--header-mobile { display: none; }
+  }
+</style>

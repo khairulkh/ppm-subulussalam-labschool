@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://khairulkh.github.io/ppm-subulussalam-labschool/sitemap-index.xml

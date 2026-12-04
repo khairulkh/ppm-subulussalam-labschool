@@ -9,16 +9,16 @@ import { url } from '../lib/url.js';
 
 <BaseLayout
   judul="Syarat Pendaftaran"
-  deskripsi="Daftar syarat dokumen dan ketentuan pendaftaran santri baru PPM Subulussalam: akta, KK/KTP, rapor, pas foto, surat sehat, dan ketentuan membaca Al-Qur'an."
+  deskripsi="Daftar syarat dokumen dan ketentuan pendaftaran santri baru Pondok Pesantren Modern Subulussalam: akta, KK/KTP, rapor, pas foto, surat sehat, dan ketentuan membaca Al-Qur'an."
 >
   <PageHero
-    eyebrow="PPDB"
+    eyebrow="PSB"
     judul="Syarat Pendaftaran"
     deskripsi="Dokumen disiapkan setelah formulir awal diisi. Berikut daftar persyaratan untuk melengkapi berkas pendaftaran santri baru."
     gambar={url('images/arsip/promo-ppdb.webp')}
     breadcrumb={[
       { label: 'Beranda', href: '' },
-      { label: 'PPDB' },
+      { label: 'PSB' },
       { label: 'Syarat Pendaftaran' },
     ]}
   />
@@ -43,7 +43,7 @@ import { url } from '../lib/url.js';
       <SectionHead nomor="02" label="Langkah" judul="Siap" judulAksen="mendaftar?" deskripsi="Anda dapat langsung mengisi formulir pendaftaran di situs ini, atau menghubungi sekretariat untuk konsultasi lebih dulu." />
       <div class="syarat__cta labs-rise">
         <a class="btn" href={url('form-pendaftaran/')}>Isi Formulir Pendaftaran</a>
-        <a class="btn btn--outline" href={url('penerimaan-santri-baru/')}>Lihat Alur PPDB</a>
+        <a class="btn btn--outline" href={url('penerimaan-santri-baru/')}>Lihat Alur PSB</a>
       </div>
     </div>
   </section>
