@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // site: wajib diisi agar canonical/og:image/sitemap memakai domain produksi, bukan localhost.
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  site: 'https://khairulkh.github.io/ppm-subulussalam-labschool',
+  site: 'https://khairulkh.github.io',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [sitemap()],
