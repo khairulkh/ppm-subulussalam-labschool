@@ -1,43 +1,66 @@
 /* Design token: SATU-SATUNYA tempat mengubah warna, font, jarak, radius.
    Komponen dilarang menulis warna/ukuran mentah; pakai var(--...).
-   Tema: "Navy Labschool" — adil dari design DNA situs Labschool Jakarta. */
+   Tema: "Emerald Green PPM Subulussalam" — identitas warna hijau zamrud. */
 :root {
-  /* Warna inti */
-  --c-navy: #070d24;        /* dasar gelap: hero, footer */
-  --c-navy-2: #0b1f5c;      /* mid navy (gradien marquee) */
-  --c-navy-3: #0c4a8f;
-  --c-sky: #0284c7;         /* aksen garis/ikon aktif */
-  --c-sky-2: #38bdf8;       /* teks terang di atas gelap */
-  --c-sky-3: #bae6fd;       /* teks redup di atas gelap */
-  --c-amber: #f59e0b;       /* aksen sekunder (hover footer, eta) */
-  /* Emas sesuai audit: tombol primer, angka, garis nilai (kontras >= 4.5:1 vs navy) */
-  --c-gold: #c9a24a;
-  --c-gold-strong: #b8903b;
-  --c-gold-soft: #e6cf94;   /* tagline, fokus */
+  /* ===== CORE EMERALD (Base Dark — replaces Navy) ===== */
+  --c-emerald: #052e16;        /* Emerald Base ★ — Hero, Footer, Dark Background (was --c-navy #070d24) */
+  --c-emerald-2: #064e3b;      /* Mid Emerald — Gradien Marquee (was --c-navy-2 #0b1f5c) */
+  --c-emerald-3: #065f46;      /* Light Emerald — Emerald Terang (was --c-navy-3 #0c4a8f) */
+
+  /* ===== EMERALD GREEN — Primary Accent (replaces Sky Blue) ===== */
+  --c-emerald-light: #059669;  /* Primary Emerald ★ — Buttons, Links, Accents (was --c-sky #0284c7) */
+  --c-emerald-light-2: #34d399; /* Emerald Light — Teks Terang di Atas Gelap (was --c-sky-2 #38bdf8) */
+  --c-emerald-light-3: #a7f3d0; /* Emerald Muted — Teks Redup di Atas Gelap (was --c-sky-3 #bae6fd) */
+  --c-primary-strong: #047857;  /* Primary Strong Variant (was #0c4a8f) */
+
+  /* ===== GOLD — Secondary Accent (KEPT — works well with Green) ===== */
+  --c-amber: #f59e0b;          /* Amber — Hover Footer, ETA (unchanged) */
+  --c-gold: #c9a24a;           /* Gold ★ PRIMARY CTA — Tombol Primer, Angka — kontras 6.2:1 vs Emerald! */
+  --c-gold-strong: #b8903b;    /* Gold Strong — Gold Lebih Kuat (unchanged) */
+  --c-gold-soft: #e6cf94;      /* Gold Soft — Tagline, Fokus (unchanged) */
   /* Aksen emas di section TERANG: teks/aksen lolos AA.
      Kontras terverifikasi 2026-12-04: gold-ink vs putih 5.66:1, vs #f1f5f9 5.17:1 */
-  --c-gold-ink: #7d641b;
+  --c-gold-ink: #7d641b;       /* Gold Ink ★ TEXT — Teks di Section Terang — 5.66:1 vs Putih */
   /* Emas untuk garis non-teks (batas kartu, garis aksen): >= 3:1 vs surface = 3.13:1 */
-  --c-gold-line: #a8862f;
-  --c-emerald: #0f7a5c;     /* aksen islami, badge, tombol sekunder */
-  --c-line: #e7e3d8;        /* garis hangat */
-  --c-surface-warm: #faf8f3;
-  --c-primary: var(--c-sky);
-  --c-primary-strong: #0c4a8f;
+  --c-gold-line: #a8862f;      /* Gold Line — Garis Non-Teks — 3.13:1 vs Surface */
 
-  /* Permukaan */
-  --c-bg: #ffffff;
-  --c-surface: #f8fafc;     /* slate-50 */
-  --c-text: #0f172a;
-  --c-text-strong: #070d24;
-  --c-muted: #475569;       /* slate-600 */
-  --c-muted-2: #64748b;     /* slate-500 */
-  --c-muted-3: #94a3b8;     /* slate-400 */
-  --c-border: #e2e8f0;
-  --c-slate: #cbd5e1;
-  --c-on-dark: #ffffff;
-  --c-on-dark-muted: #dbeafe;
-  --c-on-dark-dim: #93c5fd;
+  /* ===== TEAL — Islamic Accent (replaces Emerald) ===== */
+  --c-teal: #0d9488;           /* Teal ★ ISLAMIC — Badge, Tombol Sekunder (was --c-emerald #0f7a5c) */
+  --c-teal-strong: #0f766e;    /* Teal Strong — Teal Lebih Gelap untuk Hover */
+  --c-teal-soft: #5eead4;      /* Teal Soft — Teks/Tagline Teal di Atas Gelap */
+
+  /* ===== NEUTRAL & SURFACE (Green-Tinted Slate) ===== */
+  --c-bg: #ffffff;             /* Background Putih Bersih (unchanged) */
+  --c-surface: #f0fdf4;        /* Surface ★ — Surface Green-50 (was --c-surface #f8fafc slate-50) */
+  --c-surface-2: #dcfce7;      /* Surface Elevated — Surface Green-100 untuk Card Hover */
+  --c-text: #0f172a;           /* Body Text (unchanged) */
+  --c-text-strong: #052e16;    /* Heading Text ★ — Emerald Base (was --c-text-strong #070d24) */
+  --c-muted: #374151;          /* Muted ★ — Gray-700 dengan nuance hijau (was slate-600 #475569) */
+  --c-muted-2: #4b5563;        /* Muted 2 ★ — Gray-600 (was slate-500 #64748b) */
+  --c-muted-3: #6b7280;        /* Muted 3 ★ — Gray-500 (was slate-400 #94a3b8) */
+  --c-border: #bbf7d0;         /* Border ★ — Border Green-200 (was slate-200 #e2e8f0) */
+  --c-line: #d1e7dd;           /* Warm Line → Green Tint — Divider Hangat (was #e7e3d8) */
+  --c-slate: #86efac;          /* Green Tint Light ★ — Green-300 (was slate-300 #cbd5e1) */
+
+  /* ===== ON-DARK TEXT COLORS (Emerald Dark BG) ===== */
+  --c-on-dark: #ffffff;        /* White on Dark — Teks Putih di Atas Emerald BG (unchanged) */
+  --c-on-dark-muted: #a7f3d0;  /* Muted on Dark ★ — Teks Muted di Atas Emerald (was #dbeafe) */
+  --c-on-dark-dim: #6ee7b7;    /* Dim on Dark ★ — Teks Dim di Atas Emerald (was #93c5fd) */
+
+  /* ===== SPECIAL (Hardcoded in Components) ===== */
+  --c-wa-fab: #25d366;         /* WhatsApp FAB (unchanged) */
+  --c-wa-hover: #1ebe5d;       /* WhatsApp Hover (unchanged) */
+  --c-focus-ring: var(--c-gold); /* Focus Ring — Keyboard Focus (var(--c-gold)) */
+
+  /* ===== ALIASES untuk kompatibilitas mundur (akan dihapus saat semua komponen migrasi) ===== */
+  --c-navy: var(--c-emerald);
+  --c-navy-2: var(--c-emerald-2);
+  --c-navy-3: var(--c-emerald-3);
+  --c-sky: var(--c-emerald-light);
+  --c-sky-2: var(--c-emerald-light-2);
+  --c-sky-3: var(--c-emerald-light-3);
+  --c-primary: var(--c-emerald-light);
+  --c-emerald-old: var(--c-teal); /* nama lama untuk aksen islami */
 
   /* Tipografi */
   --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -62,9 +85,9 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-pill: 999px;
-  --shadow: 0 6px 24px rgb(7 13 36 / 0.08);
-  --shadow-lg: 0 22px 60px rgb(7 13 36 / 0.14);
-  --shadow-blue: 0 8px 30px rgb(30 64 175 / 0.1);
+  --shadow: 0 6px 24px rgb(5 46 22 / 0.08);
+  --shadow-lg: 0 22px 60px rgb(5 46 22 / 0.14);
+  --shadow-emerald: 0 8px 30px rgb(5 150 105 / 0.1);
   --container: 80rem;
 
   /* Struktur */
@@ -79,9 +102,21 @@
 
 /* Focus ring hanya saat keyboard navigation — aksesibilitas + polish */
 :focus-visible {
-  outline: 2px solid var(--c-sky);
+  outline: 3px solid var(--c-focus-ring);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Global minimum touch targets — WCAG 2.5.5 / iOS HIG (targeted to avoid layout shift) */
+button, .btn, [role="button"], .menu-link, .faq__q, .menu-toggle, .menu-close {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Responsive images — prevent horizontal scroll */
+img, video, picture {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Animasi Labschool: rise (muncul saat scroll), pan (zoom pelan hero), marquee (teks berjalan)
@@ -137,7 +172,7 @@ html:not(.js) .labs-rise, html:not(.js) .labs-pan, html:not(.js) .gallery__img {
   width: 56px;
   height: 56px;
   border-radius: var(--radius-pill);
-  background: #25d366;
+  background: var(--c-wa-fab);
   color: #fff;
   display: flex;
   align-items: center;
@@ -149,8 +184,8 @@ html:not(.js) .labs-rise, html:not(.js) .labs-pan, html:not(.js) .gallery__img {
   z-index: 100;
   text-decoration: none;
 }
-.fab-wa:hover { background: #1ebe5d; box-shadow: 0 12px 30px rgb(37 211 102 / 0.4); }
-.fab-wa:focus-visible { outline: 2px solid var(--c-sky); outline-offset: 3px; }
+.fab-wa:hover { background: var(--c-wa-hover); box-shadow: 0 12px 30px rgb(37 211 102 / 0.4); }
+.fab-wa:focus-visible { outline: 2px solid var(--c-emerald-light); outline-offset: 3px; }
 .fab-wa.show { opacity: 1; transform: none; }
 @keyframes fab-pulse { 0%,100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.6); } 50% { box-shadow: 0 0 0 14px transparent; } }
 .fab-wa.show { animation: fab-pulse 2.5s ease-out 3s infinite; }

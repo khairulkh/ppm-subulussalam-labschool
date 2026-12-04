@@ -32,8 +32,23 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 svg { flex-shrink: 0; }
 
 /* Skip link */
-.skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: var(--s-4); top: var(--s-4); background: var(--c-bg); color: var(--c-text-strong); padding: var(--s-2) var(--s-4); border-radius: var(--radius-sm); z-index: 200; box-shadow: var(--shadow-lg); }
+.skip-link { 
+  position: absolute; 
+  left: -9999px; 
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.skip-link:focus { 
+  left: var(--s-4); 
+  top: var(--s-4); 
+  background: var(--c-bg); 
+  color: var(--c-text-strong); 
+  border-radius: var(--radius-sm); 
+  z-index: 200; 
+  box-shadow: var(--shadow-lg); 
+}
 :focus-visible { outline: 3px solid var(--c-sky-2); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- Container ---------- */

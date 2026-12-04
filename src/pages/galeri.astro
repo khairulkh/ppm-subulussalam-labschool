@@ -7,40 +7,40 @@ import CTABand from '../components/sections/CTABand.astro';
 import { url } from '../lib/url.js';
 
 const pondok = [
-  { img: 'images/arsip/kegiatan-tahfidz.webp', alt: 'Kegiatan tahfidz santri', label: 'Kegiatan Tahfidz' },
-  { img: 'images/arsip/kegiatan-halaqah.webp', alt: 'Halaqah santri', label: 'Halaqah Santri' },
-  { img: 'images/arsip/kegiatan-upacara.webp', alt: 'Upacara pembiasaan', label: 'Upacara' },
-  { img: 'images/arsip/kegiatan-kunjungan.webp', alt: 'Kunjungan tamu', label: 'Kunjungan Tamu' },
-  { img: 'images/arsip/public-speaking.webp', alt: 'Kegiatan public speaking', label: 'Public Speaking' },
-  { img: 'images/arsip/diskusi-santri.webp', alt: 'Diskusi santri', label: 'Diskusi Santri' },
+  { img: 'images/arsip/kegiatan-tahfidz.webp', alt: 'Santri berhalqah tahfidz di masjid Pondok Pesantren Modern Subulussalam', label: 'Kegiatan Tahfidz' },
+  { img: 'images/arsip/kegiatan-halaqah.webp', alt: 'Santri mengikuti halaqah pembelajaran Al-Qur\'an bersama ustadz', label: 'Halaqah Santri' },
+  { img: 'images/arsip/kegiatan-upacara.webp', alt: 'Santri mengikuti upacara bendera dan pembiasaan nasional di halaman pondok', label: 'Upacara' },
+  { img: 'images/arsip/kegiatan-kunjungan.webp', alt: 'Tamu resmi berkunjung dan berdialog dengan pimpinan Pondok Pesantren Modern Subulussalam', label: 'Kunjungan Tamu' },
+  { img: 'images/arsip/public-speaking.webp', alt: 'Santri berlatih public speaking bahasa Arab dan Inggris di depan umum', label: 'Public Speaking' },
+  { img: 'images/arsip/diskusi-santri.webp', alt: 'Santri berdiskusi kelompok dalam sesi pembelajaran aktif di kelas', label: 'Diskusi Santri' },
 ];
 
 const ekstra = [
-  { img: 'images/arsip/kegiatan-ekstrakurikuler.webp', alt: 'Kegiatan ekstrakurikuler', label: 'Ekstrakurikuler' },
-  { img: 'images/arsip/kegiatan-ekstra.webp', alt: 'Kegiatan ekstra santri', label: 'Ekstra Santri' },
-  { img: 'images/arsip/praktik-olahraga.webp', alt: 'Praktik olahraga', label: 'Praktik Olahraga' },
-  { img: 'images/arsip/panahan.webp', alt: 'Latihan panahan', label: 'Panahan' },
-  { img: 'images/arsip/praktik-kulinari.webp', alt: 'Praktik kulinari', label: 'Kulinari' },
+  { img: 'images/arsip/kegiatan-ekstrakurikuler.webp', alt: 'Santri mengikuti ekstrakurikuler pramuka dan organisasi di lapangan pondok', label: 'Ekstrakurikuler' },
+  { img: 'images/arsip/kegiatan-ekstra.webp', alt: 'Santri berolahraga bola voli dan futsal di lapangan sintetis pondok', label: 'Ekstra Santri' },
+  { img: 'images/arsip/praktik-olahraga.webp', alt: 'Santri praktik olahraga senam dan lari pagi di lingkungan asrama', label: 'Praktik Olahraga' },
+  { img: 'images/arsip/panahan.webp', alt: 'Santri berlatih panahan di arena outdoor Pondok Pesantren Modern Subulussalam', label: 'Panahan' },
+  { img: 'images/arsip/praktik-kulinari.webp', alt: 'Santri putri memasak dan berjualan kuliner di program life skill kewirausahaan', label: 'Kulinari' },
 ];
 
 const lingkungan = [
-  { img: 'images/arsip/lingkungan-2.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
-  { img: 'images/arsip/lingkungan-3.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
-  { img: 'images/arsip/lingkungan-4.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
-  { img: 'images/arsip/lingkungan-5.webp', alt: 'Suasana lingkungan pondok', label: 'Lingkungan Pondok' },
-  { img: 'images/arsip/lab-ipa.webp', alt: 'Lab IPA santri', label: 'Lab IPA' },
-  { img: 'images/foto/perpustakaan.webp', alt: 'Perpustakaan pondok', label: 'Perpustakaan' },
-  { img: 'images/foto/asrama-putra.webp', alt: 'Asrama putra', label: 'Asrama Putra' },
-  { img: 'images/foto/asrama-putri.webp', alt: 'Asrama putri', label: 'Asrama Putri' },
+  { img: 'images/arsip/lingkungan-2.webp', alt: 'Pemandangan kawasan asrama dan masjid Pondok Pesantren Modern Subulussalam dari udara', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lingkungan-3.webp', alt: 'Jalan setapak hijau di lingkungan pondok dengan tanaman rindang di kedua sisi', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lingkungan-4.webp', alt: 'Area parkir dan drop-off santri di depan gerbang utama pondok', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lingkungan-5.webp', alt: 'Taman bermain dan area rekreasi santri di tengah kompleks pondok', label: 'Lingkungan Pondok' },
+  { img: 'images/arsip/lab-ipa.webp', alt: 'Santri praktik percobaan kimia dan fisika di laboratorium IPA modern pondok', label: 'Lab IPA' },
+  { img: 'images/foto/perpustakaan.webp', alt: 'Ruang perpustakaan dengan rak buku penuh dan meja baca santri', label: 'Perpustakaan' },
+  { img: 'images/foto/asrama-putra.webp', alt: 'Kamar asrama putra dengan tempat tidur tingkat dan rak penyimpanan personal', label: 'Asrama Putra' },
+  { img: 'images/foto/asrama-putri.webp', alt: 'Kamar asrama putri nyaman dengan AC, lemari, dan area belajar pribadi', label: 'Asrama Putri' },
 ];
 
 const kegiatanKampus = [
-  { img: 'images/arsip/berita-mti.webp', alt: 'Kegiatan madrasah', label: 'Madrasah' },
-  { img: 'images/arsip/berita-pte.webp', alt: 'Kegiatan pesantren', label: 'Pesantren' },
-  { img: 'images/arsip/pelepasan-alumni.webp', alt: 'Pelepasan alumni', label: 'Alumni' },
-  { img: 'images/arsip/pengumuman-pmb.webp', alt: 'Pengumuman pendaftaran santri baru', label: 'PMB' },
-  { img: 'images/arsip/promo-ppdb.webp', alt: 'Info pendaftaran santri baru', label: 'Info PSB' },
-  { img: 'images/arsip/prestasi-banner.webp', alt: 'Prestasi santri', label: 'Prestasi' },
+  { img: 'images/arsip/berita-mti.webp', alt: 'Santri Madrasah Tsanawiyah dan Aliyah belajar di kelas dengan guru pendamping', label: 'Madrasah' },
+  { img: 'images/arsip/berita-pte.webp', alt: 'Kegiatan pesantren: santri sholat berjamaah di masjid utama pondok', label: 'Pesantren' },
+  { img: 'images/arsip/pelepasan-alumni.webp', alt: 'Acara pelepasan alumni angkatan terbaru di aula Pondok Pesantren Modern Subulussalam', label: 'Alumni' },
+  { img: 'images/arsip/pengumuman-pmb.webp', alt: 'Pengumuman penerimaan santri baru (PMDB) di papan informasi pondok', label: 'PMB' },
+  { img: 'images/arsip/promo-ppdb.webp', alt: 'Brosur pendaftaran santri baru (PSB) dengan info biaya dan kurikulum', label: 'Info PSB' },
+  { img: 'images/arsip/prestasi-banner.webp', alt: 'Banner prestasi santri juara tingkat nasional dan internasional di dinding pondok', label: 'Prestasi' },
 ];
 ---
 

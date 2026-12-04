@@ -29,6 +29,24 @@ capture/
 *.mov
 *.zip
 
+# Screenshot/capture hasil test (bukan aset produksi)
+shot-live/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+!public/**/*.png
+!public/**/*.jpg
+!public/**/*.jpeg
+!public/**/*.webp
+!public/**/*.avif
+!src/**/*.png
+!src/**/*.jpg
+!src/**/*.jpeg
+!src/**/*.webp
+!src/**/*.avif
+
 # OS / editor
 .DS_Store
 Thumbs.db

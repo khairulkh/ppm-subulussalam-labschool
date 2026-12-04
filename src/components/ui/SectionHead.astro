@@ -36,8 +36,8 @@ const { nomor, label, judul, judulAksen, deskripsi, ctaLabel, ctaHref, align = '
 </div>
 
 <style>
-  .shead { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: var(--s-12); position: sticky; top: var(--header-h); z-index: 50; background: var(--c-bg); padding-top: var(--s-3); }
-  @media (min-width: 1024px) { .shead { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: var(--s-16); } }
+  .shead { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: var(--s-12); position: sticky; top: var(--header-h); z-index: 50; background: var(--c-bg); border-radius: 2rem; padding: var(--s-6) var(--s-6) var(--s-3); border: 1px solid var(--c-border, #e2e8f0); }
+  @media (min-width: 1024px) { .shead { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: var(--s-16); padding: var(--s-6) var(--s-8); } }
   .shead:has(+ *) { box-shadow: 0 4px 12px -6px rgb(7 13 36 / 0.15); }
   .shead__main { max-width: 42rem; }
   .shead__eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; color: var(--c-gold-ink); }

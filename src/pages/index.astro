@@ -373,7 +373,7 @@ import { url } from '../lib/url.js';
   .nilai__garis { display: block; width: 40px; height: 3px; border-radius: 99px; background: var(--c-gold-line, #a8862f); }
   .nilai__definisi { font-size: 0.9375rem; font-weight: 600; line-height: 1.6; color: var(--c-text-strong, #0f172a); margin: 0 0 0.5rem; }
   .nilai__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-  .nilai__kartu { padding: 1rem 1.125rem; border-radius: var(--radius, 0.75rem); background: var(--c-surface, #f1f5f9); }
+  .nilai__kartu { padding: 1.5rem 1.5rem; border-radius: 2rem; background: var(--c-surface, #f1f5f9); }
   .nilai__kartu-judul { font-size: 0.9375rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--c-text-strong, #0f172a); }
   .nilai__kartu-teks { font-size: 0.8125rem; line-height: 1.65; color: var(--c-muted, #475569); margin: 0; }
   .nilai:hover { border-color: var(--c-gold-line, #a8862f); }
@@ -402,14 +402,14 @@ import { url } from '../lib/url.js';
   .faq-wrap { max-width: 46rem; }
 
   /* Kartu program besar */
-  .progcard { position: relative; overflow: hidden; padding: 2rem; border-radius: var(--radius-lg, 1.25rem); background: var(--c-bg, #fff); border: 1px solid var(--c-border, #e2e8f0); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+  .progcard { position: relative; overflow: hidden; padding: 2.5rem 2rem; border-radius: 2rem; background: var(--c-bg, #fff); border: 1px solid var(--c-border, #e2e8f0); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; min-height: 280px; display: flex; flex-direction: column; }
   .progcard:hover, .progcard:focus-within { border-color: #bae6fd; transform: translateY(-3px); box-shadow: var(--shadow-lg, 0 10px 30px rgb(15 23 42 / 0.08)); }
   .progcard::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
   .progcard:hover::before, .progcard:focus-within::before { animation: progSheen 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
   .progcard > * { position: relative; z-index: 1; }
   .progcard__title { font-size: var(--fs-xl, 1.25rem); font-weight: 700; margin-bottom: 0.75rem; }
-  .progcard__text { color: var(--c-muted, #475569); font-size: var(--fs-sm, 0.9375rem); line-height: 1.75; margin-bottom: 1.25rem; }
-  .progcard__link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--c-amber, #f59e0b); }
+  .progcard__text { color: var(--c-muted, #475569); font-size: var(--fs-sm, 0.9375rem); line-height: 1.75; margin-bottom: 1.25rem; flex: 1; }
+  .progcard__link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--c-amber, #f59e0b); margin-top: auto; }
   .progcard__link:hover { text-decoration: none; }
   .progcard__link svg { transition: transform 0.2s; }
   .progcard__link:hover svg { transform: translateX(3px); }

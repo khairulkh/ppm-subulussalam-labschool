@@ -24,7 +24,7 @@ const daftar = items ?? (tanya ? [{ q: tanya, a: jawab ?? '' }] : []);
 
 <style>
   .faq { border-bottom: 1px solid var(--c-border); }
-  .faq__q { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) 0; cursor: pointer; font-size: var(--fs-base); font-weight: 600; color: var(--c-text-strong); list-style: none; }
+  .faq__q { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) 0; cursor: pointer; font-size: var(--fs-base); font-weight: 600; color: var(--c-text-strong); list-style: none; min-height: 44px; }
   .faq__q::-webkit-details-marker { display: none; }
   .faq__q:hover { color: var(--c-sky); }
   .faq__q:focus-visible { outline: none; color: var(--c-sky); }
