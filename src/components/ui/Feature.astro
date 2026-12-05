@@ -37,7 +37,7 @@ const { judul, teks, href, linkLabel = 'Lihat detail', class: className = '', st
   .feature__icon { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius); background: #e0f2fe; color: #0369a1; }
   .feature__icon :global(svg) { width: 20px; height: 20px; }
   .feature__title { font-size: var(--fs-lg); font-weight: 700; margin: 0; color: var(--c-text-strong); }
-  .feature__text { margin: 0; font-size: 0.9375rem; color: var(--c-muted); line-height: 1.7; }
+  .feature__text { margin: 0; font-size: 0.9375rem; color: var(--c-muted); line-height: 1.7; text-align: justify; text-justify: inter-word; hyphens: auto; }
   .feature__link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: auto; font-size: 0.875rem; font-weight: 600; color: var(--c-sky); }
   .feature__link:hover { text-decoration: none; }
   .feature__link svg { transition: transform 0.2s; }

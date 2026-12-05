@@ -10,29 +10,42 @@
    - 'og'/'kartu': logo UTAMA — bentuk stand-alone untuk share & kartu.
   Ganti file asli di repo/logo/, lalu jalankan perintah optimasi (lihat README).
 */
+import site from '../../data/site.json';
 interface Props {
   href?: string;
   varian?: 'header' | 'header-mobile' | 'footer';
 }
 const { href = '', varian = 'header' } = Astro.props;
 const { url } = await import('../../lib/url.js');
-const imgSrc =
-  varian === 'header' ? url('images/brand/logo-horizontal.webp') : url('images/brand/logo-utama.webp');
+const imgMap = {
+  'header': site.logo?.header ?? 'images/brand/logo-horizontal.webp',
+  'header-mobile': site.logo?.headerMobile ?? 'images/brand/logo-utama.webp',
+  'footer': site.logo?.footer ?? 'images/brand/logo-utama.webp'
+};
+const imgSrc = url(imgMap[varian]);
 const imgW = varian === 'header' ? 900 : 480;
 const imgH = varian === 'header' ? 295 : 552;
 const imgAlt = 'Logo Pondok Pesantren Modern Subulussalam';
 ---
 
-<a class={`logo logo--${varian}`} href={url(href)} aria-label={`Pondok Pesantren Modern Subulussalam — ${varian === 'footer' ? 'ke atas halaman' : 'beranda'}`}>
+<a class={`logo logo--${varian}`} href={url(href)} aria-label={`Pondok Pesantren Modern Subulussalam — ${varian === 'footer' ? 'ke atas halaman' : 'beranda'}`} style={varian === 'header-mobile' ? `height: calc(var(--header-h) - 1.25rem)` : ''}>
   <img src={imgSrc} alt={imgAlt} width={imgW} height={imgH} decoding="async" fetchpriority={varian === 'header' ? 'high' : 'auto'} />
 </a>
 
 <style>
   .logo { display: inline-flex; align-items: center; text-decoration: none; flex: 0 0 auto; }
-  .logo img { display: block; height: auto; }
-  .logo--header img { width: clamp(140px, 17vw, 190px); max-height: calc(var(--header-h) - 1.25rem); }
-  .logo--header-mobile img { width: 108px; }
-  .logo--header-mobile { max-height: calc(var(--header-h) - 1.25rem); align-items: center; }
+  .logo img { display: block; height: auto; width: auto; }
+  .logo--header img { 
+    max-height: calc(var(--header-h) - 1.25rem); 
+    aspect-ratio: 900 / 295;
+    width: auto;
+  }
+  .logo--header-mobile img { 
+    height: 100%;
+    aspect-ratio: 480 / 552;
+    width: auto;
+  }
+  .logo--header-mobile { align-items: center; }
   .logo--footer img { width: 128px; }
   @media (max-width: 767px) {
     .logo--header { display: none; }

@@ -64,7 +64,8 @@ const { judul, deskripsi, items, kolom = 3, banner = false, cellClass = '', cell
   .gallery__desc { margin: 0; color: var(--c-muted); font-size: var(--fs-sm); }
   .gallery__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
   .gallery__grid { grid-template-columns: 1fr; }
-  @media (min-width: 640px) { .gallery__grid--2 { grid-template-columns: 1fr 1fr; } .gallery__grid--3, .gallery__grid--4 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 480px) { .gallery__grid--2, .gallery__grid--3, .gallery__grid--4 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 768px) { .gallery__grid--3 { grid-template-columns: repeat(3, 1fr); } .gallery__grid--4 { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) {
     .gallery__grid--3 { grid-template-columns: repeat(3, 1fr); }
     .gallery__grid--4 { grid-template-columns: repeat(4, 1fr); }

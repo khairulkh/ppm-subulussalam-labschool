@@ -73,7 +73,7 @@ import { url } from '../lib/url.js';
         {program.map((p, i) => (
           <div class="progcard labs-rise" style={`--delay: ${i * 100}ms`}>
             <h3 class="progcard__title">{p.judul}</h3>
-            <p class="progcard__text">{p.teks}</p>
+            <p class="progcard__text justify">{p.teks}</p>
             <a class="progcard__link" href={url(p.href)}>
               Lihat program
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
@@ -349,8 +349,8 @@ import { url } from '../lib/url.js';
 <style>
   /* Trust bar */
   .trust-bar { background: var(--c-surface, #f8fafc); border-block: 1px solid var(--c-border, #e2e8f0); }
-  .trust-bar__inner { padding-block: 1rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
-  .trust-bar__item { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--c-text-strong, #0f172a); }
+  .trust-bar__inner { padding-block: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+  .trust-bar__item { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: var(--fs-base); font-weight: 600; color: var(--c-text-strong, #0f172a); }
   .trust-bar__item svg { color: var(--c-amber, #f59e0b); }
 
   .section-cta { margin-top: 2.5rem; text-align: center; }
@@ -368,14 +368,14 @@ import { url } from '../lib/url.js';
   .nilai[data-aksen="emerald"]:hover { border-color: var(--c-emerald, #059669); }
   .nilai[data-aksen="gold"]:hover { border-color: var(--c-gold-line, #a8862f); }
   .nilai[data-aksen="navy"]:hover { border-color: var(--c-navy, #0f172a); }
-  .nilai__nomor { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.16em; color: var(--c-muted, #475569); }
+  .nilai__nomor { font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.16em; color: var(--c-muted, #475569); }
   .nilai__nama { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; letter-spacing: -0.02em; margin: 0; color: var(--c-text-strong, #0f172a); }
   .nilai__garis { display: block; width: 40px; height: 3px; border-radius: 99px; background: var(--c-gold-line, #a8862f); }
-  .nilai__definisi { font-size: 0.9375rem; font-weight: 600; line-height: 1.6; color: var(--c-text-strong, #0f172a); margin: 0 0 0.5rem; }
+  .nilai__definisi { font-size: var(--fs-base); font-weight: 600; line-height: 1.6; color: var(--c-text-strong, #0f172a); margin: 0 0 0.5rem; text-align: justify; text-justify: inter-word; hyphens: auto; }
   .nilai__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
   .nilai__kartu { padding: 1.5rem 1.5rem; border-radius: 2rem; background: var(--c-surface, #f1f5f9); }
-  .nilai__kartu-judul { font-size: 0.9375rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--c-text-strong, #0f172a); }
-  .nilai__kartu-teks { font-size: 0.8125rem; line-height: 1.65; color: var(--c-muted, #475569); margin: 0; }
+  .nilai__kartu-judul { font-size: var(--fs-base); font-weight: 700; margin: 0 0 0.25rem; color: var(--c-text-strong, #0f172a); }
+  .nilai__kartu-teks { font-size: var(--fs-sm); line-height: 1.65; color: var(--c-muted, #475569); margin: 0; text-align: justify; text-justify: inter-word; hyphens: auto; }
   .nilai:hover { border-color: var(--c-gold-line, #a8862f); }
   .nilai:focus-within { outline: 2px solid var(--c-gold, #c9a24a); outline-offset: 2px; }
 
@@ -385,19 +385,19 @@ import { url } from '../lib/url.js';
   @media (min-width: 1280px) { .momen { grid-template-columns: repeat(5, 1fr); } }
   .momen__item { display: flex; gap: 1rem; padding: 1.5rem 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.1); }
   .momen__item:hover { background: rgb(255 255 255 / 0.04); }
-  .momen__no { font-size: 1.75rem; font-weight: 800; color: var(--c-amber, #f59e0b); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
-  .momen__nama { font-size: var(--fs-base, 1rem); font-weight: 600; margin: 0 0 0.375rem; color: #fff; }
-  .momen__meta { font-size: 0.875rem; color: rgb(224 242 254 / 0.7); margin: 0; font-variant-numeric: tabular-nums; }
+  .momen__no { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; color: var(--c-amber, #f59e0b); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .momen__nama { font-size: var(--fs-lg); font-weight: 600; margin: 0 0 0.375rem; color: #fff; }
+  .momen__meta { font-size: var(--fs-sm); color: rgb(224 242 254 / 0.7); margin: 0; font-variant-numeric: tabular-nums; }
 
   /* Testimoni */
   .testi { position: relative; display: flex; flex-direction: column; gap: 1rem; margin: 0; padding: 1.75rem; border-radius: var(--radius-lg, 1.25rem); border: 1px solid var(--c-border, #e2e8f0); background: var(--c-bg, #fff); }
   .testi__stars { display: flex; gap: 0.25rem; color: var(--c-amber, #f59e0b); }
-  .testi__isi { margin: 0; font-size: var(--fs-sm, 0.9375rem); line-height: 1.8; color: var(--c-text-strong, #0f172a); }
+  .testi__isi { margin: 0; font-size: var(--fs-base); line-height: 1.8; color: var(--c-text-strong, #0f172a); text-align: justify; text-justify: inter-word; hyphens: auto; }
   .testi__who { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 0.5rem; }
   .testi__who img { width: 2.75rem; height: 2.75rem; border-radius: 99px; object-fit: cover; background: var(--c-surface, #f1f5f9); }
-  .testi__who strong { display: block; font-size: var(--fs-sm, 0.9375rem); color: var(--c-text-strong, #0f172a); }
-  .testi__asal { font-size: 0.8125rem; color: var(--c-muted, #475569); }
-  .testi__note { margin: 1.5rem 0 0; font-size: 0.8125rem; color: var(--c-muted, #475569); }
+  .testi__who strong { display: block; font-size: var(--fs-base); color: var(--c-text-strong, #0f172a); }
+  .testi__asal { font-size: var(--fs-sm); color: var(--c-muted, #475569); }
+  .testi__note { margin: 1.5rem 0 0; font-size: var(--fs-sm); color: var(--c-muted, #475569); }
 
   .faq-wrap { max-width: 46rem; }
 
@@ -420,7 +420,7 @@ import { url } from '../lib/url.js';
   .sambut { position: relative; padding: 2rem; border-radius: var(--radius-lg, 1.25rem); background: var(--c-bg, #fff); border: 1px solid var(--c-border, #e2e8f0); display: flex; flex-direction: column; gap: 1.25rem; }
   .sambut__portrait { width: 6rem; height: 6rem; border-radius: var(--radius-lg, 1.25rem); overflow: hidden; background: var(--c-surface, #f1f5f9); flex-shrink: 0; }
   .sambut__portrait img { width: 100%; height: 100%; object-fit: cover; }
-  .sambut__quote { position: relative; margin: 0; padding-left: 1.5rem; border-left: 3px solid var(--c-amber, #f59e0b); font-size: var(--fs-base, 1rem); line-height: 1.75; color: var(--c-text-strong, #0f172a); font-weight: 500; }
+  .sambut__quote { position: relative; margin: 0; padding-left: 1.5rem; border-left: 3px solid var(--c-amber, #f59e0b); font-size: var(--fs-base, 1rem); line-height: 1.75; color: var(--c-text-strong, #0f172a); font-weight: 500; text-align: justify; text-justify: inter-word; hyphens: auto; }
   .sambut__who { display: flex; flex-direction: column; gap: 0.25rem; }
   .sambut__name { font-weight: 700; font-size: var(--fs-lg, 1.125rem); font-style: normal; }
   .sambut__jab { font-size: 0.875rem; color: var(--c-muted, #475569); }

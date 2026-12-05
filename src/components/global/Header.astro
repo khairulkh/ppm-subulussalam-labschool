@@ -134,7 +134,7 @@ import Logo from '../ui/Logo.astro';
 
   /* Panel menu mobile */
   .menu-mobile {
-    position: fixed; top: var(--header-h); bottom: 0; right: 0; z-index: 130;
+    position: fixed; top: var(--header-h); bottom: 0; right: 0; z-index: 200;
     width: min(19rem, 88vw); padding: var(--s-4);
     background: #fff; box-shadow: -12px 0 40px rgb(7 13 36 / 0.18);
     display: flex; flex-direction: column; gap: var(--s-4);
@@ -159,7 +159,7 @@ import Logo from '../ui/Logo.astro';
   .menu-mobile__foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--s-2); }
   .menu-mobile__foot .btn { width: 100%; }
 
-  .menu-scrim { position: fixed; inset: var(--header-h) 0 0 0; z-index: 120; background: rgb(7 13 36 / 0.45); backdrop-filter: blur(2px); opacity: 0; transition: opacity 0.25s; }
+  .menu-scrim { position: fixed; inset: var(--header-h) 0 0 0; z-index: 150; background: rgb(7 13 36 / 0.45); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
   .menu-scrim.is-open { opacity: 1; }
   .menu-scrim[hidden] { display: none; }
 

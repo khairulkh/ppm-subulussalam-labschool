@@ -25,7 +25,7 @@ h1 { font-size: var(--fs-2xl); }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-lg); }
 h4 { font-size: var(--fs-base); }
-p { margin: 0 0 var(--s-4); color: inherit; }
+p { margin: 0 0 var(--s-4); color: inherit; text-align: justify; text-justify: inter-word; hyphens: auto; }
 ul, ol { margin: 0; padding: 0; }
 li { list-style: none; }
 button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
@@ -60,12 +60,13 @@ svg { flex-shrink: 0; }
 @media (min-width: 640px) { .pad-x { padding-inline: var(--s-6); } }
 
 /* ---------- Section ---------- */
-.section { padding-block: var(--s-16); }
-@media (min-width: 768px) { .section { padding-block: var(--s-20); } }
+.section { padding-block: var(--s-12); }
+@media (min-width: 768px) { .section { padding-block: var(--s-16); } }
+@media (min-width: 1024px) { .section { padding-block: var(--s-20); } }
 .section--alt { background: var(--c-surface); }
 .section--navy { background: var(--c-navy); color: var(--c-on-dark); }
-.section__head { margin-bottom: var(--s-12); }
-@media (min-width: 768px) { .section__head { margin-bottom: var(--s-16); } }
+.section__head { margin-bottom: var(--s-8); }
+@media (min-width: 768px) { .section__head { margin-bottom: var(--s-12); } }
 .section__head p { color: var(--c-muted); max-width: 56ch; }
 
 /* ---------- Grid ---------- */
@@ -94,6 +95,7 @@ svg { flex-shrink: 0; }
 .center { text-align: center; }
 .right { text-align: right; }
 .left { text-align: left; }
+.justify { text-align: justify; text-justify: inter-word; hyphens: auto; }
 .tnum { font-variant-numeric: tabular-nums; }
 .track { letter-spacing: 0.15em; text-transform: uppercase; }
 .nowrap { white-space: nowrap; }
@@ -152,6 +154,18 @@ svg { flex-shrink: 0; }
 
 /* ---------- Angka (statistik) ---------- */
 .stat-num { font-size: clamp(2.25rem, 1.6rem + 2vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+@media (max-width: 480px) { .stat-num { font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.25rem); } }
+
+/* ---------- Pagination ---------- */
+.pagination { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.pagination a, .pagination span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 var(--s-3); border-radius: var(--radius); font-size: var(--fs-sm); font-weight: 600; color: var(--c-text-strong); background: var(--c-surface); border: 1px solid var(--c-border); text-decoration: none; }
+.pagination a:hover { background: var(--c-sky); color: #fff; border-color: var(--c-sky); }
+.pagination .current { background: var(--c-navy); color: var(--c-on-dark); border-color: var(--c-navy); }
+.pagination .dots { background: transparent; border-color: transparent; color: var(--c-muted); pointer-events: none; }
+
+/* ---------- Article Card Text ---------- */
+.card__body { font-size: var(--fs-base); line-height: 1.7; color: var(--c-text); text-align: justify; text-justify: inter-word; hyphens: auto; }
+.card__meta { font-size: var(--fs-sm); color: var(--c-muted); }
 
 /* ---------- Efek ---------- */
 .rise { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }

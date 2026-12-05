@@ -1,0 +1,54 @@
+---
+// Admin CMS entry point - serves Decap CMS with inline config
+// Akses: http://localhost:4321/admin/
+// TANPA layout (standalone page)
+---
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PPM Subulussalam - CMS</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js" integrity="sha384-8Q9q9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9p9" crossorigin="anonymous" is:inline></script>
+</head>
+<body>
+  <script is:inline>
+    CMS.init({
+      config: {
+        backend: { name: 'test-repo' },
+        media_folder: 'public/images/brand',
+        public_folder: '/images/brand',
+        collections: [{
+          name: 'brand',
+          label: 'Brand & Logo',
+          files: [{
+            name: 'site',
+            label: 'Site Config',
+            file: 'src/data/site.json',
+            fields: [
+              {label: 'Nama Website', name: 'nama', widget: 'string'},
+              {label: 'Nama Panjang', name: 'namaPanjang', widget: 'string'},
+              {label: 'Nama Baris 1', name: 'namaBaris1', widget: 'string'},
+              {label: 'Nama Baris 2', name: 'namaBaris2', widget: 'string'},
+              {label: 'Tagline', name: 'tagline', widget: 'string'},
+              {label: 'Website URL', name: 'website', widget: 'string'},
+              {label: 'Telepon', name: 'telepon', widget: 'string'},
+              {label: 'Email', name: 'email', widget: 'string'},
+              {label: 'Alamat', name: 'alamat', widget: 'text'},
+              {label: 'Instagram', name: 'instagram', widget: 'string'},
+              {label: 'YouTube', name: 'youtube', widget: 'string'},
+              {label: 'Facebook', name: 'facebook', widget: 'string'},
+              {label: 'TikTok', name: 'tiktok', widget: 'string'},
+              {label: 'Maps Embed URL', name: 'mapsEmbed', widget: 'string'},
+              {label: 'Logo Header (Desktop)', name: 'logo.header', widget: 'image', required: false},
+              {label: 'Logo Header Mobile', name: 'logo.headerMobile', widget: 'image', required: false},
+              {label: 'Logo Footer', name: 'logo.footer', widget: 'image', required: false}
+            ]
+          }]
+        }]
+      }
+    });
+  </script>
+</body>
+</html>

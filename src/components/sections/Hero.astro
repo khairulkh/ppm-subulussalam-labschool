@@ -87,7 +87,7 @@ const {
         <span class="hero__title-b">{judulB}</span>
       </h1>
       <p class="hero__sub">{subjudul}</p>
-      {deskripsi && <p class="hero__desc">{deskripsi}</p>}
+      <p class="hero__desc text-justify">{deskripsi}</p>
 
       {ctaLabel && (
         <div class="hero__cta">
@@ -144,31 +144,31 @@ const {
   @media (max-width: 1023px) { .hero__fade { background: linear-gradient(to bottom, rgb(7 13 36 / 0.7), rgb(7 13 36 / 0.95)); } }
   .hero__glow { position: absolute; bottom: -10rem; left: 25%; width: 60%; height: 20rem; border-radius: 99px; background: rgb(14 165 233 / 0.2); filter: blur(120px); pointer-events: none; }
 
-  .hero__inner { position: relative; z-index: 1; display: flex; min-height: 78svh; align-items: flex-end; padding: 9rem 0 2.5rem; }
+  .hero__inner { position: relative; z-index: 1; display: flex; min-height: 65svh; align-items: flex-end; padding: 7rem 0 2rem; }
   @media (min-width: 1024px) { .hero__inner { min-height: calc(100svh - var(--header-h) - 3.25rem); align-items: center; padding: var(--header-h) var(--s-4) 2.5rem; } }
 
   .hero__content { max-width: 42rem; }
-  .hero__eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--c-sky-2); margin-bottom: 1.25rem; }
+  .hero__eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--c-sky-2); margin-bottom: 1rem; }
   .hero__dot { display: inline-block; width: 6px; height: 6px; border-radius: 99px; background: var(--c-sky-2); }
 
-  .hero__title { font-size: clamp(2.5rem, 2rem + 2.2vw, 3.75rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 800; }
+  .hero__title { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 800; }
   .hero__title-a { display: block; color: #fff; }
   .hero__title-b { display: block; background: linear-gradient(to right, #7dd3fc, #e0f2fe); background-clip: text; color: transparent; }
 
-  .hero__sub { margin-top: 1rem; font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.01em; color: rgb(255 255 255 / 0.92); margin-bottom: 0; }
-  .hero__desc { margin-top: 1rem; max-width: 34rem; font-size: 1.0625rem; color: rgb(224 242 254 / 0.75); margin-bottom: 0; }
+  .hero__sub { margin-top: 0.75rem; font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.01em; color: rgb(255 255 255 / 0.92); margin-bottom: 0; }
+  .hero__desc { margin-top: 0.75rem; max-width: 34rem; font-size: 1rem; color: rgb(224 242 254 / 0.75); margin-bottom: 0; text-align: justify; text-justify: inter-word; hyphens: auto; }
 
-  .hero__cta { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero__cta { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .btn__arrow { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 99px; background: var(--c-navy); color: #fff; transition: transform 0.2s; }
   .btn--white:hover .btn__arrow { transform: translateX(2px); }
 
-  .hero__stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.15); }
-  .hero__stats div { display: flex; flex-direction: column; gap: 0.25rem; }
-  .hero__stat-num { font-size: var(--fs-2xl); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
-  .hero__stat-label { font-size: 0.875rem; color: rgb(224 242 254 / 0.7); }
+  .hero__stats { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.15); }
+  .hero__stats div { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .hero__stat-num { font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .hero__stat-label { font-size: 0.8125rem; color: rgb(224 242 254 / 0.7); white-space: nowrap; }
 
-  .hero__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
-  .hero__chips li { border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.05); border-radius: 99px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; color: rgb(224 242 254 / 0.85); backdrop-filter: blur(4px); }
+  .hero__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .hero__chips li { border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.05); border-radius: 99px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; color: rgb(224 242 254 / 0.85); backdrop-filter: blur(4px); white-space: nowrap; }
 
   @keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .hero__img { animation: none; } }

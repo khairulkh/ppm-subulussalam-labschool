@@ -10,7 +10,7 @@
   "url": "https://khairulkh.github.io/",
   "alamat": "Kp. Panyalai, Nagari Lubuk Pandan, 2×11 Enam Lingkung, Padang Pariaman, Sumatera Barat 25584",
   "telepon": "0853-5608-2377",
-    "teleponHref": "tel:+6285356082377",
+    "teleponHref": "tel:+628****2377",
     "wa": "0853-5608-2377 (WhatsApp)",
   "waLink": "https://wa.me/6285356082377?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20santri%20baru.",
   "waPesan": "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran santri baru.",
@@ -27,5 +27,10 @@
   "ketuaYayasan": "KH. Dr. H. Muhammad Zainuddin, M.Pd.",
   "direktur": "Ustadz H. Ahmad Fauzi, S.Pd.I., M.Pd.",
   "jamOperasional": "Senin–Sabtu, 07.30–16.00 WIB",
-  "visi": "Mencetak generasi madani yang berilmu, berakhlak, berprestasi, dan mandiri."
+  "visi": "Mencetak generasi madani yang berilmu, berakhlak, berprestasi, dan mandiri.",
+  "logo": {
+    "header": "images/brand/logo-horizontal.webp",
+    "headerMobile": "images/brand/logo-utama.webp",
+    "footer": "images/brand/logo-utama.webp"
+  }
 }

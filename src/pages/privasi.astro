@@ -118,19 +118,19 @@ import { url } from '../lib/url.js';
     section:nth-of-type(even) { background: var(--c-surface); }
 
     .ringkas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); counter-reset: ringkas; }
-    .ringkas li { position: relative; padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); font-size: 0.9375rem; color: var(--c-text-strong); }
-    .ringkas li::before { counter-increment: ringkas; content: counter(ringkas); display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--c-navy); color: #fff; font-size: 0.75rem; font-weight: 700; margin-right: var(--s-3); vertical-align: middle; }
+    .ringkas li { position: relative; padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); font-size: var(--fs-base); color: var(--c-text-strong); }
+    .ringkas li::before { counter-increment: ringkas; content: counter(ringkas); display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--c-navy); color: #fff; font-size: var(--fs-xs); font-weight: 700; margin-right: var(--s-3); vertical-align: middle; }
     .ringkas strong { color: var(--c-navy); }
 
     .blok { padding: var(--s-6); border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-bg); margin-bottom: var(--s-5); }
     .blok__judul { font-size: var(--fs-base); font-weight: 700; margin: 0 0 var(--s-3); color: var(--c-navy); }
-    .blok__teks { margin: 0; font-size: 0.9375rem; color: var(--c-text-strong); line-height: 1.75; }
+    .blok__teks { margin: 0; font-size: var(--fs-base); color: var(--c-text-strong); line-height: 1.75; }
     .blok__teks a { color: var(--c-sky); font-weight: 600; }
 
     .pakai { margin: 0; padding-left: 1.15rem; display: grid; gap: var(--s-3); }
-    .pakai li { font-size: 0.9375rem; color: var(--c-text-strong); line-height: 1.7; }
+    .pakai li { font-size: var(--fs-base); color: var(--c-text-strong); line-height: 1.7; }
 
-    .hubungi { font-size: 0.9375rem; color: var(--c-text-strong); }
+    .hubungi { font-size: var(--fs-base); color: var(--c-text-strong); }
     .hubungi a { color: var(--c-sky); font-weight: 600; }
   </style>
 </BaseLayout>

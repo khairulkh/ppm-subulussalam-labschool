@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/global.css';
 import '../scripts/scroll-reveal.js';
 import '../scripts/parallax.js';
 import Header from '../components/global/Header.astro';
@@ -62,6 +63,7 @@ const ogImage = image ? absolut(image, site.website) : absolut(url('images/og-im
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500&family=Amiri:wght@400&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500&family=Amiri:wght@400&display=swap" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -222,4 +224,35 @@ const ogImage = image ? absolut(image, site.website) : absolut(url('images/og-im
   .scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: rgb(7 13 36 / 0.06); z-index: 90; }
   .scroll-progress > div { height: 100%; width: 0; background: linear-gradient(to right, var(--c-sky), #22d3ee); transition: width 0.1s linear; }
   main { display: block; min-height: 40vh; }
+
+  /* FAB WhatsApp */
+  .fab-wa {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 60;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 16px rgb(37 211 102 / 0.4), 0 0 0 4px rgb(255 255 255 / 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.9);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .fab-wa.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .fab-wa:hover { background: #1db954; }
+  .fab-wa:focus-visible { outline: 3px solid #25d366; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .fab-wa { transition: none; }
+  }
 </style>

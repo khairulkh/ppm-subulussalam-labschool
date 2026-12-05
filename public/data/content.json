@@ -1,0 +1,365 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-04",
+  "site": {
+    "title": "Pondok Pesantren Modern Subulussalam — Padang Pariaman",
+    "description": "Pondok Pesantren Modern Subulussalam, Padang Pariaman — Madani, Berprestasi, Mandiri. Tahfidz 3–30 juz, bilingual Arab & Inggris, kurikulum terpadu.",
+    "url": "https://khairulkh.github.io/",
+    "ogImage": "images/og-image.webp",
+    "themeColor": "#052e16"
+  },
+  "profil": {
+    "nama": "Pondok Pesantren Modern Subulussalam",
+    "namaPanjang": "Pondok Pesantren Modern Subulussalam",
+    "namaBaris1": "PONDOK PESANTREN MODERN",
+    "namaBaris2": "Subulussalam",
+    "tagline": "Madani, Berprestasi, Mandiri",
+    "deskripsi": "Pondok Pesantren Modern Subulussalam, Padang Pariaman — Madani, Berprestasi, Mandiri. Tahfidz 3–30 juz, bilingual Arab & Inggris, kurikulum terpadu.",
+    "alamat": "Kp. Panyalai, Nagari Lubuk Pandan, 2×11 Enam Lingkung, Padang Pariaman, Sumatera Barat 25584",
+    "telepon": "0853-5608-2377",
+    "teleponHref": "tel:+628****2377",
+    "wa": "0853-5608-2377 (WhatsApp)",
+    "waLink": "https://wa.me/6285356082377?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20santri%20baru.",
+    "waPesan": "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran santri baru.",
+    "email": "pesantrenmodernsubulussalam@gmail.com",
+    "emailHref": "mailto:pesantrenmodernsubulussalam@gmail.com",
+    "sosmed": [
+      { "platform": "instagram", "url": "https://instagram.com/ppmsubulussalam", "label": "Instagram" },
+      { "platform": "youtube", "url": "https://youtube.com/@ppmsubulussalam", "label": "YouTube" },
+      { "platform": "facebook", "url": "https://facebook.com/ppmsubulussalam", "label": "Facebook" },
+      { "platform": "tiktok", "url": "https://tiktok.com/@ppmsubulussalam", "label": "TikTok" }
+    ],
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Pondok+Pesantren+Modern+Subulussalam+Padang+Pariaman",
+    "mapsEmbed": "https://www.google.com/maps?q=Pondok%20Pesantren%20Modern%20Subulussalam%2C%20Lubuk%20Pandan%2C%20Padang%20Pariaman&output=embed",
+    "tahunBerdiri": 1974,
+    "ketuaYayasan": "KH. Dr. H. Muhammad Zainuddin, M.Pd.",
+    "direktur": "Ustadz H. Ahmad Fauzi, S.Pd.I., M.Pd.",
+    "jamOperasional": "Senin–Sabtu, 07.30–16.00 WIB",
+    "visi": "Mencetak generasi madani yang berilmu, berakhlak, berprestasi, dan mandiri.",
+    "sejarah": {
+      "singkat": "Pondok Pesantren Modern Subulussalam mulai dari mushala dan halaqah kecil di kampung selepar huruf; hari ini menjadi pondok terpadu dengan ratusan santri, puluhan guru, dan sejumlah prestasi.",
+      "milestone": [
+        { "tahun": "1974", "judul": "Lahir di lembah minoritas", "teks": "Almarhum Ibu Hj. Dasril memperkarakan mushala 3x6 meter sebagai titik awal pengajian anak-anak kampung tentang iman dan ibadah." },
+        { "tahun": "1976", "judul": "Lembaga pendidikan pertama", "teks": "Berkembang menjadi Madrasah Ibtidaiyah (MI) dengan program membaca, menulis, dan hafalan Qur'an ringan." },
+        { "tahun": "1985", "judul": "Masuk jenjang menengah", "teks": "Mendirikan Madrasah Tsanawiyah (MTs) dan asrama putra: pendidikan diniyah + kurikulum nasional mulai terpadu." },
+        { "tahun": "1998", "judul": "Prestasi & pengakuan daerah", "teks": "Santri Pondok Pesantren Modern Subulussalam meraih Juara I MTQ kabupaten dan prestasi olimpiade matematika tingkat provinsi." },
+        { "tahun": "2005", "judul": "Program Tahfizul Qur'an 30 Juz", "teks": "Program Tahfizul Qur'an 30 Juz resmi dibuka menyeimbang bakat hafalan santri, didukung kelas Takhasus dan kaderisasi penghafal Qur'an." },
+        { "tahun": "2015", "judul": "MA & ekosistem modern", "teks": "Didirikan MA dengan ekstrakurikuler lengkap, lab, dan program bilingual; disusul lembaga formal tarbiyah Bandung." },
+        { "tahun": "2021", "judul": "Program Terpadu & UKBI", "teks": "Kurikulum disatukan dalam satu Program Terpadu; UKBI terus menghasilkan alumni berkepala dingin, berkata indah, siap kerja & kuliah." },
+        { "tahun": "2024–2025", "judul": "350+ santri, 60+ pendidik", "teks": "Pondok Pesantren Modern Subulussalam tumbuh menjadi 350+ santri, 60+ pendidik, dengan prestasi akademik dan non-akademik yang terus bertambah." }
+      ]
+    },
+    "pilar": [
+      { "nama": "madani (Bertauhid & Berakhlak Mulia)", "teks": "Santri yang mengesakan Allah, menjalankan syariat, berakhlak seperti Rasulullah ﷺ, menjadi khalifah di bumi." },
+      { "nama": "Mandiri (Berjiwa Wirausaha & Tanggung Jawab)", "teks": "Santri punya life skill nyata, mengelola keuangan, mandiri finansial, menciptakan lapangan kerja." },
+      { "nama": "Berprestasi (Unggul Akademik, Olahraga, Seni, Keagamaan)", "teks": "Santri berprestasi tingkat kabupaten, provinsi, nasional, hingga internasional — bukti kualitas pendidikan." }
+    ],
+    "misi": [
+      "Menyelenggarakan pendidikan terintegrasi: Madrasah (Kurikulum Merdeka + STEAM + UTBK) + Kepondokan (Tahfidz 30 Juz, Kitab Kuning, Bahasa) + Life Skill (9 pilih 1 wajib). Setiap santri lulus dengan ijazah MA/MTs, hafalan Qur'an, skill kerja, dan portfolio prestasi.",
+      "Membangun karakter madani melalui asuh tarbiyah 24 jam: Musyrif/Musyrifah per kamar, sholat berjama'ah wajib, wird harian, halaqah Qur'an, konseling spiritual & psikologis — internalisasi nilai Islam menjadi kepribadian.",
+      "Mengembangkan kemandirian santri melalui kewirausahaan nyata: produk hidroponik, peternakan, kulinari, desain, dan multimedia dijual ke pasar nyata; santri mengelola keuangan dan melaporkan laba rugi. Lulusan siap jadi job creator, bukan job seeker.",
+      "Mencetak prestasi berkelanjutan: coaching olahraga (silat, panahan, futsal, basket, renang), bimbingan olimpiade (Matematika, IPA, Informatika, Bahasa), dan pengembangan seni (nasyid, tari, teater, kaligrafi, videografi). Target minimal 10 prestasi nasional per tahun.",
+      "Mewujudkan good governance pesantren: manajemen keuangan transparan, SDM berkualitas, fasilitas terawat, mitra industri & perguruan tinggi, serta alumni network aktif."
+    ],
+    "nilaiInti": [
+      { "huruf": "S", "nama": "Shiddiq", "arti": "Jujur" },
+      { "huruf": "A", "nama": "Amanah", "arti": "Terpercaya" },
+      { "huruf": "N", "nama": "Asih", "arti": "Kasih Sayang" },
+      { "huruf": "T", "nama": "Tawadhu'", "arti": "Rendah Hati" },
+      { "huruf": "R", "nama": "Riyadah", "arti": "Berkarya" },
+      { "huruf": "I", "nama": "Istiqomah", "arti": "Konsisten" }
+    ],
+    "tujuan": [
+      "Mencetak generasi madani yang memahami, mengamalkan, dan menghadapi Ibnul Maslamah dengan iman, ilmu, dan akhlak.",
+      "Menghasilkan santri yang mandiri dan cakap dalam kehidupan pondok maupun bermasyarakat.",
+      "Membedah model pendidikan Pondok Pesantren Modern: atau separuh bebas, separuh tradisional.",
+      "Mengoptimalkan penguatan pembinaan karakter lembaga pesantren sebagai basis kader pemimpin masa depan.",
+      "Mendidik santri menjadi manusia yang Beriman, Berilmu, Berakhlak (BIB).",
+      "Menerbitkan sumber daya manusia yang mampu membaca zaman, menghadapi perubahan, dan memakmurkan bumi."
+    ]
+  },
+  "berita": [
+    {
+      "slug": "matrikulasi-santri-baru-1447h",
+      "judul": "Matrikulasi Santri Baru 1447 H Resmi Dibuka",
+      "tanggal": "2026-07-13",
+      "kategori": "Kegiatan",
+      "ringkas": "Sebanyak 120 santri baru mengikuti pekan orientasi: rutinitas pondok, tahsin intensif, dan pembiasaan akhlak sebelum masuk kelas reguler.",
+      "gambar": "images/arsip/kegiatan-upacara.webp",
+      "isi": [
+        "Pekan matrikulasi santri baru tahun ajaran 1447 H resmi dibuka di lapangan pondok dengan apel pembukaan yang dipimpin langsung oleh pimpinan pondok.",
+        "Selama satu pekan, santri baru membiasakan diri dengan rutinitas harian: bangun dini hari, tahajud berjamaah, tahfidz pagi, kajian kitab, hingga kegiatan ekstrakurikuler malam.",
+        "Program tahsin intensif menjadi fokus utama matrikulasi ini, karena sebagian santri baru datang dengan kemampuan membaca Al-Qur'an yang belum merata.",
+        "Selain ilmu, peserta matrikulasi juga dibiasakan pada adab pondok: saling menghormati guru, menjaga kebersihan lingkungan, dan mengenal struktur organisasi santri.",
+        "Matrikulasi ditutup dengan muktamar santri baru yang ditandai penyerahan atribut pondok dan ujian praktik membaca Al-Qur'an."
+      ]
+    },
+    {
+      "slug": "juara-umum-festival-tahfidz",
+      "judul": "Santri Pondok Pesantren Modern Subulussalam Raih Juara Umum Festival Tahfidz",
+      "tanggal": "2026-06-02",
+      "kategori": "Prestasi",
+      "ringkas": "Tim delegasi pondok keluar sebagai juara umum pada festival tahfidz tingkat kabupaten dengan kuliah 3 juz dan unggul pada cabang tilawah.",
+      "gambar": "images/arsip/prestasi-banner.webp",
+      "isi": [
+        "Delegasi santri Pondok Pesantren Modern Subulussalam keluar sebagai juara umum pada festival tahfidz tingkat kabupaten yang diikuti puluhan pesantren dan madrasah se-kawasan.",
+        "Delegasi pondok memboyong juara 1 pada cabang tilawah, juara 2 pada cabang tahfidz 3 juz, serta juara 3 pada cabang tartil.",
+        "Persiapan dilakukan selama tiga bulan dengan jadwal latihan harian setelah shalat Isya, di bawah bimbingan ustadz hafidz di malaikat.",
+        "Perlu dikedepankan bahwa keberkahan hafalan ini menjadi bukti bahwa metode setoran berjenjang, istiqomah setiap hari lebih efektif dibanding hafalan mendadak menjelang lomba.",
+        "Pimpinan pondok menyampaikan apresiasi atas prestasi ini dan mendorong santri untuk mengikuti kompetisi berikutnya dengan tetap menjaga niat ibadah."
+      ]
+    },
+    {
+      "slug": "agenda-open-house-calon-wali-santri",
+      "judul": "Agenda Open House Calon Wali Santri Dibuka Setiap Sabtu",
+      "tanggal": "2026-05-18",
+      "kategori": "PSB",
+      "ringkas": "Calon wali santri dapat berkunjung ke pondok setiap Sabtu pukul 09.00–15.00 untuk melihat fasilitas, bertanya program, dan berkonsultasi dengan wakil direktur.",
+      "gambar": "images/arsip/kegiatan-kunjungan.webp",
+      "isi": [
+        "Pondok membuka agenda open house rutin setiap Sabtu bagi calon wali santri yang ingin melihat langsung suasana pondok sebelum memutuskan mendaftar.",
+        "Agenda dimulai dengan pengenalan sekolah oleh wakil direktur kurikulum, dilanjutkan tur fasilitas, dan ditutup sesi konsultasi per jenjang.",
+        "Calon wali dipersilakan melihat asrama, ruang halaqah, lab, koperasi santri, serta area ekstrakurikuler secara langsung.",
+        "Kunjungan dapat dijadwalkan melalui nomor WhatsApp sekretariat agar wakil direktur dan musyrif tersedia saat kedatangan.",
+        "Kami tetap menyarankan kunjungan langsung karena banyak pertanyaan yang terjawab lebih baik melalui percakapan dibanding brosur."
+      ]
+    }
+  ],
+  "program": [
+    { "judul": "Kepondokan (Diniyah)", "teks": "Tahsin & tahfidz 3–30 juz, kitab kuning, bahasa Arab, pembinaan ibadah dan akhlak.", "href": "kepondokan/", "ikon": "book" },
+    { "judul": "Madrasah (Akademik)", "teks": "Kurikulum nasional MTs & MA, matrikulasi santri baru, bimbel UTBK, kelas olimpiade.", "href": "akademik/", "ikon": "school" },
+    { "judul": "Life Skill", "teks": "Kewirausahaan, kuliner, literasi digital, public speaking (Imam Muda), kepemimpinan organisasi.", "href": "program-unggulan/", "ikon": "compass" }
+  ],
+  "keunggulan": [
+    { "judul": "Penguatan Tauhid & Akhlak Karimah", "teks": "Pendidikan karakter berlandaskan tauhid dan keteladanan Rasulullah ﷺ." },
+    { "judul": "Guru sebagai Teladan", "teks": "Metode uswatun hasanah: guru hadir sebagai panutan, bukan sekadar pengajar." },
+    { "judul": "Tahfidz dengan Pemahaman", "teks": "Target 3 juz (MTs) hingga 30 juz (MA Takhasus), disertai pemahaman makna." },
+    { "judul": "Bilingual Arab & Inggris", "teks": "Pembelajaran bahasa intensif sebagai bekal studi lanjut dan pergaulan global." },
+    { "judul": "Kepemimpinan & Organisasi", "teks": "OSIS, MPM, Rohis, Pramuka, Paskibraka — latihan memimpin secara nyata." },
+    { "judul": "Life Skill & Kewirausahaan", "teks": "Kuliner, agrobisnis hidroponik, dan literasi digital untuk kemandirian setelah lulus." }
+  ],
+  "fasilitas": [
+    { "nama": "Lab Komputer", "teks": "Perangkat dan internet untuk praktik digital, desain, dan riset santri.", "foto": "images/foto/lab-komputer.webp", "alt": "Santri praktik di lab komputer Pondok Pesantren Modern Subulussalam" },
+    { "nama": "Laboratorium IPA", "teks": "Peralatan praktikum fisika, kimia, dan biologi.", "foto": "images/foto/lab-kimia.webp", "alt": "Laboratorium IPA siswa madrasah" },
+    { "nama": "Perpustakaan", "teks": "5.000+ koleksi buku, jurnal, dan perpustakaan digital.", "foto": "images/foto/perpustakaan.webp", "alt": "Perpustakaan pondok pesantren modern" },
+    { "nama": "Masjid", "teks": "Kapasitas 300+ jamaah, pusat ibadah dan kajian.", "foto": "images/foto/masjid.webp", "alt": "Masjid Pondok Pesantren Modern Subulussalam" },
+    { "nama": "Asrama Putra & Putri", "teks": "Terpisah, dengan musyrif pendamping 24 jam.", "foto": "images/foto/asrama-putra.webp", "alt": "Asrama santri putra" },
+    { "nama": "Lapangan & Area Hidroponik", "teks": "Olahraga, upacara, dan praktik agrobisnis.", "foto": "images/foto/lapangan-olahraga.webp", "alt": "Lapangan olahraga santri pondok" }
+  ],
+  "prestasi": [
+    { "tahun": "2025", "tingkat": "Internasional", "jenjang": "MA", "nama": "Medali Emas ISC Matematika" },
+    { "tahun": "2025", "tingkat": "Nasional", "jenjang": "MA", "nama": "Medali Emas Kejurnas Pencak Silat" },
+    { "tahun": "2025", "tingkat": "Provinsi", "jenjang": "MA", "nama": "Juara 3 KSM & OSN Biologi" },
+    { "tahun": "2024", "tingkat": "Kabupaten", "jenjang": "MA", "nama": "Perwakilan Paskibraka Kab. Padang Pariaman" },
+    { "tahun": "2025", "tingkat": "Provinsi", "jenjang": "MTs", "nama": "Juara 1 English Speech Contest Provinsi Sumbar" },
+    { "tahun": "2024", "tingkat": "Regional", "jenjang": "MTs", "nama": "Juara 1 Olimpiade Bahasa Arab 7 Kabupaten" }
+  ],
+  "testimoni": [
+    { "nama": "Wali Santri Putra", "asal": "Padang", "foto": "images/foto/rutin-halaqah.webp", "isi": "Yang paling kami cari bukan nilanya saja, tapi pembinaan akhlak. Di sini anak kami belajar shalat berjamaah, disiplin, dan mulai berani tampil pidato bahasa Inggris. Laporannya transparan, jadi kami tenang.", "rating": 5 },
+    { "nama": "Wali Santri Putri", "asal": "Bukittinggi", "foto": "images/foto/rutin-tahfidz.webp", "isi": "Anak saya masuk dengan bacaan Al-Qur'an yang masih terbata-bata. Setahun kemudian ia sudah hafal 5 juz dan menghafal materi ulangan tanpa harus didesak. Ustadz-ustadznya sabar dan komunikatif.", "rating": 5 },
+    { "nama": "Orang Tua Alumni", "asal": "Pariaman", "foto": "images/foto/wisuda-tahfidz.webp", "isi": "Sekolah di sini menuntut disiplin, tapi niatnya benar-benar untuk kesiapan anak. Putri saya lulus masuk universitas negeri favorit. Kompetisi bidang olahraga yang sering dimenangkan anak-anak membuktikan binaannya konsisten.", "rating": 5 }
+  ],
+  "pimpinan": [
+    { "nama": "KH. Dr. H. Muhammad Zainuddin, M.Pd.", "jabatan": "Pendiri & Ketua Yayasan Pondok Pesantren Modern Subulussalam", "foto": "images/foto/sambutan-ketua.webp", "kutipan": "Kami ingin melahirkan generasi yang cerdas intelektual sekaligus kokoh spiritual — melalui pendidikan modern berbasis pesantren." },
+    { "nama": "Ustadz H. Ahmad Fauzi, S.Pd.I., M.Pd.", "jabatan": "Direktur Pondok & Kepala Madrasah Aliyah", "foto": "images/foto/sambutan-direktur.webp", "kutipan": "Mendidik generasi Qur'an di era digital adalah amanah besar. Kami menjawabnya dengan satu ekosistem yang aman dan kondusif." }
+  ],
+  "faq": [
+    { "q": "Kapan pendaftaran dibuka?", "a": "Pendaftaran dibuka dalam beberapa gelombang setiap tahun. Jadwal gelombang terbaru ada di halaman PSB." },
+    { "q": "Berapa biaya masuk dan bulanan?", "a": "Rincian biaya dan program beasiswa tersedia di halaman PSB, atau tanyakan langsung via WhatsApp." },
+    { "q": "Apakah santri boleh membawa HP?", "a": "HP dititipkan ke bagian pengasuhan; komunikasi dengan orang tua terjadwal setiap pekan." },
+    { "q": "Kapan jadwal kunjungan orang tua?", "a": "Kunjungan dijadwalkan setiap bulan pada hari Ahad." },
+    { "q": "Apakah ada tes masuk?", "a": "Ya: tes baca Al-Qur'an, akademik dasar, serta wawancara santri dan orang tua." }
+  ],
+  "akademik": {
+    "sekilas": "Pondok Pesantren Modern Subulussalam memadukan Kurikulum Merdeka + penguatan STEAM + persiapan UTBK/PT & Olimpiade untuk jenjang MTs dan MA, dengan muatan kepondokan sebagai ciri khas pesantren modern.",
+    "landasan": [
+      { "judul": "Kurikulum Merdeka", "teks": "Mengadopsi Kurikulum Merdeka Kemendikbudristek: pembelajaran bermakna, diferensiasi, Pancasila, dan Profil Pelajar Pancasila." },
+      { "judul": "Penguatan STEAM", "teks": "Science, Technology, Engineering, Arts, Mathematics — Lab IPA, Lab Komputer, Robotik, Desain, Matematika Terapan." },
+      { "judul": "Persiapan Perguruan Tinggi", "teks": "Bimbel UTBK/PT intensif, konseling karir, simulasi UTBK berkala, dan program mentoring alumni." }
+    ],
+    "mataPelajaran": [
+      { "kelompok": "Wajib Nasional", "mapel": [
+        { "nama": "Pendidikan Agama Islam & Budi Pekerti", "ket": "Diintegrasikan kepondokan" },
+        { "nama": "Pendidikan Pancasila", "ket": "Profil Pelajar Pancasila" },
+        { "nama": "Bahasa Indonesia", "ket": "Literasi, apresiasi sastra" }
+      ]},
+      { "kelompok": "MIPA & IPS", "mapel": [
+        { "nama": "Matematika", "ket": "+ Matematika Lanjutan (MA IPA)" },
+        { "nama": "IPA (Fisika, Kimia, Biologi)", "ket": "Lab praktik wajib" },
+        { "nama": "IPS (Sejarah, Geografi, Sosiologi, Ekonomi)", "ket": "MA: Pilihan IPS/IPA" }
+      ]},
+      { "kelompok": "Bahasa", "mapel": [
+        { "nama": "Bahasa Inggris", "ket": "Bilingual program" },
+        { "nama": "Bahasa Arab", "ket": "Maharah 4 keterampilan" },
+        { "nama": "Bahasa Daerah (Minang)", "ket": "Pelestarian budaya" },
+        { "nama": "Mandarin (Opsional)", "ket": "Ekstrakurikuler bahasa" }
+      ]}
+    ],
+    "kepondokan": [
+      { "blok": "Blok 1: Qur'an & Hadits (Inti Utama)", "butir": [
+        { "nama": "Tahfidzul Qur'an", "ket": "MTs: target 3 Juz (minimal), berkelanjutan dari Juz 30, 29, 28 · MA: target 4 Juz + Khataman 30 Juz · MA/Takhasus: 10–30 Juz" },
+        { "nama": "Ilmu Al-Qur'an & Hadits", "ket": "Tafsir tematik, musthalah hadits, dan aplikasi kehidupan" }
+      ]},
+      { "blok": "Blok 2: Bahasah & Kitab Kuning", "butir": [
+        { "nama": "Nahwu, Sharaf, Shorof", "ket": "Jurumiyah, Alfiyah, dan Imrithi sebagai pintu masuk" },
+        { "nama": "Kitab Kuning", "ket": "Taqrib, Fathul Muin, Sullam, dan kitab akhlak" }
+      ]},
+      { "blok": "Blok 3: Tauhid & Fiqh", "butir": [
+        { "nama": "Aqidah & Tauhid", "ket": "Tauhid yang lurus dan keberkahan-Nya dalam hidup" },
+        { "nama": "Fiqh Ibadah & Muamalah", "ket": "Ibadah sehari-hari dan muamalah santri" }
+      ]},
+      { "blok": "Blok 4: Adab & Karakter", "butir": [
+        { "nama": "Adab & Tasawuf", "ket": "Ta'lim al-Muta'allim dan kitab akhlak" },
+        { "nama": "Akhlak sosial", "ket": "Penanaman adab kepada guru, sesama, dan masyarakat" }
+      ]}
+    ],
+    "jenjang": [
+      { "nama": "Madrasah Tsanawiyah (MTs)", "usia": "Kelas 7–9", "target": "Hafalan 3 Juz + akademik Kurikulum Merdeka", "ket": "Asrama putra dan putri terpisah, pengawasan ustadz/ah 24 jam." },
+      { "nama": "MA (MA)", "usia": "Kelas 10–12", "target": "Hafalan 4 Juz + Khataman 30 Juz", "ket": "Peminatan IPS/IPA, persiapan UTBK, bimbel intensif." },
+      { "nama": "MA / Takhasus", "usia": "Program khusus", "target": "Hafalan 10–30 Juz", "ket": "Kelas takhasus bagi santri berkecepatan hafalan di atas rata-rata." }
+    ]
+  },
+  "ekstrakurikuler": [
+    { "nama": "Pramuka", "teks": "Latihan kepemimpinan, kemandirian, dan survival." },
+    { "nama": "Paskibraka", "teks": "Perwakilan sekolah di tingkat kabupaten dan provinsi." },
+    { "nama": "Pencak Silat", "teks": "Juara kejuaraan tingkat nasional & Sumatera Barat." },
+    { "nama": "Panahan", "teks": "Latihan fokus dan ketenangan, mengikuti Piala Gubernur." },
+    { "nama": "Nasyid & Seni", "teks": "Seni vokal islami dan tampil di berbagai kegiatan." },
+    { "nama": "Kaligrafi", "teks": "Seni tulis indah dan dekorasi pondok." },
+    { "nama": "Jurnalistik", "teks": "Media sekolah, berita, dan dokumentasi kegiatan." },
+    { "nama": "Robotik", "teks": "Creativity, koding, dan mini-comp santri." },
+    { "nama": "Futsal & Bola Voli", "teks": "Ekstra olahraga dengan kompetisi antarkelas." },
+    { "nama": "Public Speaking", "teks": "Imam muda, pidato bahasa Arab & Inggris." },
+    { "nama": "Hidroponik", "teks": "Praktik pertanian modern di lahan pondok." },
+    { "nama": "Entrepreneurship", "teks": "Life skill kewirausahaan: kuliner, craft, digital." }
+  ],
+  "kompetensi": {
+    "sekilas": "Enam kompetensi inti dibawa setiap lulusan Pondok Pesantren Modern Subulussalam ke kehidupan selanjutnya — bukan hanya nilai rapor, tetapi kemampuan nyata untuk melanjutkan studi, bekerja, dan berkontribusi.",
+    "kompetensi": [
+      { "nama": "Spiritual", "judul": "Religius & madani", "poin": [
+        "Menghafal 30 juz Al-Qur'an (MA) / 15 juz (MTs) dengan tajwid benar",
+        "Menjelaskan nilai-nilai tauhid, ibadah, dan akhlak Islam",
+        "Terbiasa wirid, zikir, doa, dan tilawah setiap hari",
+        "Mampu menjadi imam, khatib, atau dai kampus/komunitas"
+      ]},
+      { "nama": "Akademik", "judul": "Cerdas Akademik & Sains", "poin": [
+        "Menguasai Kurikulum Merdeka: Matematika, IPA, IPS, Bahasa, Fikih",
+        "Lulus Ujian Madrasah dengan nilai di atas rata-rata nasional",
+        "Terbiasa riset, eksperimen, dan menulis karya ilmiah sederhana",
+        "Lolos seleksi PTN favorit melalui jalur UTBK/SNBT atau mandiri"
+      ]},
+      { "nama": "Bahasa", "judul": "Fasih Bahasa Arab & Inggris", "poin": [
+        "Berkomunikasi aktif dalam bahasa Arab dalam kehidupan harian",
+        "Memahami kitab kuning dasar: Nahwu, Shorof, Fiqih, Tauhid",
+        "Percakapan, presentasi, dan debat dalam bahasa Inggris",
+        "Persiapan TOEFL dan sertifikasi bahasa asing"
+      ]},
+      { "nama": "Kemandirian", "judul": "Keterampilan Hidup & Wirausaha", "poin": [
+        "Menguasai minimal satu life skill produk: hidroponik, coding, desain, kulinari, dan lainnya",
+        "Membaca laporan keuangan sederhana dan menghitung laba rugi usaha",
+        "Berkomunikasi dengan pembeli, pemasok, dan mitra kerja",
+        "Berani membuka usaha mandiri setelah lulus maupun saat studi"
+      ]},
+      { "nama": "Karakter", "judul": "Karakter & Kepemimpinan", "poin": [
+        "Jujur, amanah, disiplin, dan bertanggung jawab",
+        "Menyampaikan gagasan dengan sopan, terstruktur, dan yakin",
+        "Memimpin kelompok, organisasi, dan kegiatan sosial",
+        "Aktif mengabdi kepada masyarakat sekitar pesantren"
+      ]},
+      { "nama": "Digital", "judul": "Literasi Digital & Teknologi", "poin": [
+        "Menggunakan perkantoran, desain, dan presentasi secara mandiri",
+        "Mengenali etika bermedia sosial dan pemanfaatan internet sehat",
+        "Mampu mengoperasikan perangkat dan aplikasi produktivitas",
+        "Memanfaatkan teknologi untuk karya, riset, dan dakwah"
+      ]}
+    ],
+    "profilIdeal": {
+      "judul": "Profil Ideal Lulusan",
+      "teks": "Santri Pondok Pesantren Modern Subulussalam: Madani (taqwa), Mandiri (life skill, wirausaha, tanggung jawab), Berprestasi (akademik, olahraga, seni, keagamaan), berjiwa sosial, tegas berpendapat, dan lolos PTN atau usaha mandiri.",
+      "poin": [
+        { "nama": "madani", "ket": "Bertauhid & berakhlak" },
+        { "nama": "Mandiri", "ket": "Skill & usaha" },
+        { "nama": "Berprestasi", "ket": "Akademik & medali" },
+        { "nama": "Berjiwa sosial", "ket": "Peduli masyarakat" }
+      ]
+    }
+  },
+  "maknaSantri": {
+    "sekilas": "Memahami arti, sejarah, dan etika menjadi santri — penuntut ilmu keislaman di pesantren modern.",
+    "definisi": {
+      "judul": "Santri Itu Apa?",
+      "bahasa": "Secara bahasa, santri berarti murid atau anak didik di pesantren.",
+      "istilah": "Secara istilah, santri adalah tholibul 'ilmi — penuntut ilmu — yang menghuni asrama pondok pesantren, menjalankan kajian Islam, ilmu umum, dan pendidikan karakter di bawah asuhan kiai atau ustadz.",
+      "santriPpm": "Di Pondok Pesantren Modern Subulussalam, santri bukan hanya label penghafal Al-Qur'an. Santri adalah manusia pembelajar sepanjang hayat: membaca Al-Qur'an di pagi hari, kitab kuning di siang hari, buku sains di malam hari, dan berkarya nyata melalui life skill.",
+      "insanKamil": "Kami mengajarkan santri untuk menjadi insan kamil: faqihuddina (mendalam agama), faqihuddaur (memahami zamannya), dan fiqhuna (membaca realitas dunia dengan mata iman).",
+      "kutipan": { "teks": "\"Bacalah, karena bacaan itu permulaan ilmu.\"", "sumber": "Al-Qur'an" },
+      "tigaSumberBaca": [
+        { "nama": "Al-Qur'an", "waktu": "Pagi & malam" },
+        { "nama": "Kitab Kuning", "waktu": "Siang hari" },
+        { "nama": "Sains & Teknologi", "waktu": "Malam hari" }
+      ]
+    },
+    "etimologi": {
+      "judul": "Sejarah & Etimologi",
+      "nama": "Santri",
+      "arti": "Murid pesantren, penuntut ilmu keislaman di bawah asuhan kiai/ustadz.",
+      "linguistik": [
+        { "nama": "Bahasa Jawa", "ket": "Santri atau santren, bermakna orang yang mendalami ilmu agama" },
+        { "nama": "Bahasa Minang", "ket": "Anak pesantren — penghafal Qur'an, penuntut ilmu di surau" },
+        { "nama": "Bahasa Arab", "ket": "Tholibul 'ilmi (penuntut ilmu)" }
+      ],
+      "poin": [
+        { "nama": "Arti harfiah & istilah", "ket": "Murid vs. penuntut ilmu terpimpin" },
+        { "nama": "Peran santri dalam masyarakat", "ket": "Agen perubahan sosial" },
+        { "nama": "Etika sopan santun santri", "ket": "Adab sebelum ilmu" }
+      ]
+    },
+    "filosofiNama": {
+      "judul": "Filosofi Nama Subulussalam",
+      "ayat": "QS Al-Ma'idah: 16",
+      "teks": "Allah menunjuki orang yang mengikuti rida-Nya ke jalan-jalan keselamatan. Pondok Pesantren Modern Subulussalam mengadopsi arti ini sebagai kompas: setiap langkah pendidikan harus menuntun ke keslamatan dunia & akhirat.",
+      "poin": [
+        { "nama": "Subul as-salam", "ket": "Jalan keselamatan" },
+        { "nama": "QS Al-Maidah ayat 16", "ket": "Landasan teks" },
+        { "nama": "Kompas pendidikan", "ket": "Alur setiap program" },
+        { "nama": "Tujuan akhir", "ket": "Keslamatan diri & masyarakat" }
+      ]
+    },
+    "adab": {
+      "judul": "Adab & Karakter",
+      "subJudul": "Kode Etik Santri",
+      "teks": "Sebelum ilmu, dibentuk adab. Sopan santun, jujur, amanah, rendah hati, saling mengingatkan, menjauhi ghibah, menjaga pandangan, disiplin waktu, taat aturan pesantren.",
+      "poin": [
+        { "nama": "Adab kepada guru & sesama", "ket": "Sopan santun harian" },
+        { "nama": "Jujur & amanah", "ket": "Dasar akhlak" },
+        { "nama": "Disiplin & tanggung jawab", "ket": "Pembiasaan rutinitas" },
+        { "nama": "Lingkungan yang saling menasehati", "ket": "Muhasabah bersama" }
+      ]
+    }
+  },
+  "kegiatanHarian": [
+    { "waktu": "03.50", "nama": "Tahajjud & Sholat Subuh Berjamaah", "cat": "Ibadah malam & berjamaah" },
+    { "waktu": "05.15", "nama": "Tahfidz Pagi", "cat": "Setoran hafalan baru" },
+    { "waktu": "08.00", "nama": "Sekolah MTs & MA", "cat": "Kurikulum nasional" },
+    { "waktu": "16.15", "nama": "Ekstrakurikuler", "cat": "Olahraga & organisasi" },
+    { "waktu": "18.30", "nama": "Kitab & Tahfidz Malam", "cat": "Bimbingan kitab kuning" }
+  ],
+  "syaratPendaftaran": [
+    "Fotokopi akta kelahiran calon santri.",
+    "Fotokopi kartu keluarga (KK) & KTP orang tua/wali.",
+    "Fotokopi ijazah/rapor terakhir (2 semester terbaru).",
+    "Pas foto 3x4 sebanyak 3 lembar.",
+    "Surat keterangan sehat dari puskesmas/dokter.",
+    "Materai Rp10.000 untuk formulir pendaftaran.",
+    "Membaca Al-Qur'an dasar (bagi yang sudah mampu); calon santri yang belum dibimbing tahsin sesuai jenjang.",
+    "Tidak sedang dalam status terputus sekolah atau sering melanggar norma pondok sebelum gabung."
+  ],
+  "alurPPDB": [
+    { "nomor": "01", "judul": "Isi Formulir Pendaftaran", "teks": "Lengkapi data calon santri & orang tua secara online melalui Form Pendaftaran di situs ini." },
+    { "nomor": "02", "judul": "Konsultasi & Survei", "teks": "Tim pondok menghubungi calon wali santri untuk konsultasi program, kuota, dan tahfidz target." },
+    { "nomor": "03", "judul": "Wawancara Santri & Wali", "teks": "Kedatangan ke pondok: wawancara membaca Al-Qur'an, wawancara wali, dan melihat fasilitas." },
+    { "nomor": "04", "judul": "Tes Potensi Akademik", "teks": "Tes membaca (Qur'an & bahasa), kemampuan dasar, untuk rekomendasi jenjang MTs / MA." },
+    { "nomor": "05", "judul": "Pengumuman & Daftar Ulang", "teks": "Pengumuman hasil penerimaan, lalu daftar ulang, seragam, dan matrikulasi santri baru." },
+    { "nomor": "06", "judul": "Matrikulasi Santri Baru", "teks": "Pekan orientasi: rutinitas pondok, tahsin, Bahasa Arab/Inggris dasar, dan pembiasaan akhlak." }
+  ]
+}

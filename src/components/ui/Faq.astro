@@ -35,5 +35,5 @@ const daftar = items ?? (tanya ? [{ q: tanya, a: jawab ?? '' }] : []);
   .faq[open] .faq__icon::before, .faq[open] .faq__icon::after { background: #fff; }
   .faq[open] .faq__icon::after { transform: translateY(-50%) rotate(0); }
   .faq__a { padding: 0 0 var(--s-5); }
-  .faq__a p { margin: 0; max-width: 52rem; color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.7; }
+  .faq__a p { margin: 0; max-width: 52rem; color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.7; text-align: justify; text-justify: inter-word; hyphens: auto; }
 </style>

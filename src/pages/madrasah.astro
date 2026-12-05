@@ -64,11 +64,11 @@ const barisJenjang = akademik.jenjang.map((j) => [j.nama, j.usia, j.target, j.ke
   .jenjang--alt { background: var(--c-surface); }
   .jenjang__inner { display: grid; gap: var(--s-8); align-items: center; }
   @media (min-width: 1024px) { .jenjang__inner { grid-template-columns: 1fr 0.9fr; gap: var(--s-14); } }
-  .jenjang__label { display: inline-block; padding: 0.15rem 0.65rem; border-radius: var(--radius-pill); background: var(--c-sky-3); color: var(--c-navy); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .jenjang__label { display: inline-block; padding: 0.15rem 0.65rem; border-radius: var(--radius-pill); background: var(--c-sky-3); color: var(--c-navy); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .jenjang__nama { font-size: var(--fs-2xl); font-weight: 800; letter-spacing: -0.02em; margin: var(--s-4) 0 var(--s-4); color: var(--c-navy); }
   .jenjang__ket { color: var(--c-muted); line-height: 1.8; max-width: 34rem; margin: 0 0 var(--s-6); }
   .jenjang__fakta { display: grid; gap: var(--s-4); margin: 0; }
   .jenjang__fakta > div { display: flex; justify-content: space-between; gap: var(--s-6); padding: var(--s-5); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); }
-  .jenjang__fakta dt { font-size: 0.8125rem; color: var(--c-muted); }
-  .jenjang__fakta dd { margin: 0; font-weight: 700; color: var(--c-navy); text-align: right; font-size: 0.9375rem; }
+  .jenjang__fakta dt { font-size: var(--fs-xs); color: var(--c-muted); }
+  .jenjang__fakta dd { margin: 0; font-weight: 700; color: var(--c-navy); text-align: right; font-size: var(--fs-base); }
 </style>

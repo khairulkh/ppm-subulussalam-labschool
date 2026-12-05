@@ -133,8 +133,8 @@ const direktur = pimpinan[1];
   @media (min-width: 1024px) { .sambutan__item { grid-template-columns: 14rem 1fr; gap: var(--s-10); } }
   .sambutan__foto { position: relative; }
   .sambutan__foto img { width: 100%; height: auto; border-radius: var(--radius-lg); aspect-ratio: 6 / 7; object-fit: cover; object-position: top; }
-  .sambutan__jab { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-sky); margin-bottom: var(--s-2); }
-  .sambutan__nama { font-size: var(--fs-2xl); font-weight: 700; margin: 0 0 var(--s-2); }
+  .sambutan__jab { display: inline-block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-sky); margin-bottom: var(--s-2); }
+  .sambutan__nama { font-size: var(--fs-xl); font-weight: 700; margin: 0 0 var(--s-2); }
   .sambutan__gelar { margin: 0 0 var(--s-5); font-size: var(--fs-sm); color: var(--c-muted); max-width: 34rem; }
   .sambutan__quote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--c-amber); font-size: var(--fs-base); font-weight: 500; color: var(--c-text-strong); line-height: 1.7; }
 
@@ -146,9 +146,9 @@ const direktur = pimpinan[1];
   .misi__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
   .misi__list li { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-3) 0; border-bottom: 1px solid var(--c-border); }
   .misi__list li:last-child { border-bottom: 0; }
-  .misi__badge { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: var(--radius); background: var(--c-navy); color: #fff; font-weight: 700; font-size: 0.875rem; }
+  .misi__badge { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: var(--radius); background: var(--c-navy); color: #fff; font-weight: 700; font-size: var(--fs-sm); }
   .misi__list strong { display: block; font-size: var(--fs-base); font-weight: 700; color: var(--c-text-strong); }
-  .misi__list span { display: block; font-size: 0.8125rem; color: var(--c-muted); }
+  .misi__list span { display: block; font-size: var(--fs-xs); color: var(--c-muted); }
 
   /* Sejarah timeline */
   .sejarah__timeline { list-style: none; margin: var(--s-10) 0 0; padding: 0; display: grid; gap: var(--s-8); position: relative; }
@@ -162,7 +162,7 @@ const direktur = pimpinan[1];
     .timeline:not(.timeline--right) { padding-right: var(--s-8); border-right: 2px solid var(--c-border); grid-column: 1; }
     .timeline:not(.timeline--right)::after { right: -1px; }
   }
-  .timeline__tahun { display: inline-block; margin-bottom: var(--s-3); padding: 0.125rem 0.625rem; border-radius: var(--radius-pill); background: var(--c-navy); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; }
+  .timeline__tahun { display: inline-block; margin-bottom: var(--s-3); padding: 0.125rem 0.625rem; border-radius: var(--radius-pill); background: var(--c-navy); color: #fff; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.02em; }
   .timeline__judul { font-size: var(--fs-lg); font-weight: 700; margin: 0 0 var(--s-2); }
   .timeline__teks { margin: 0; color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.65;}
 
